@@ -1,5 +1,11 @@
 # Estado verificable del proyecto
 
+## CP-014 · 19 de diciembre de 2026, 22:29 UTC
+
+G05.1 en `fix/portada-y-paseo`, a partir del [portal corregido](https://github.com/ridgarou/gta-getafe-v2/commit/2a69765). El [contraste de 2003](https://commons.wikimedia.org/wiki/File:Plaza_de_Getafe.jpg) complementa las vistas de 2002 y 2014. La plaza w93651763 recupera los dos jardines de OSM, el vaso cuadrado de la fuente en n12072162081 y los paseos diferenciados. El pórtico tiene paso de aproximación libre y cinco jardineras ajustadas al MDT. Posición de farolas, bancos y especies estimadas. Ver [VR-0003](../Mapping/VISUAL_REFERENCE_REQUESTS.md). No se incluyen imágenes externas en el proyecto.
+
+Primero se validó e437700_n4461900. Durante la revisión, el GLB intermedio `bf76a31de48be0e88fce3ff0bf21ace86fbdc43f5b6bcf18a4d7eeefe1451a84` pasó Khronos y las cinco etapas, 1.523,24 m. Se inspeccionaron dos cámaras en Blender y se ajustó el adoquín de la plaza a los ejes. Pasaron 81 pruebas Python y 11 de Node. Siguiente control, `python -m WorldBuilder generate --work .world/alpha2 --cell e437800_n4461900` al alinear el canal de calle Madrid. Pendiente comprobar la región y el paquete final en Actions.
+
 ## CP-013 · 19 de diciembre de 2026, 22:22 UTC
 
 G05.1 activo. [#17](https://github.com/ridgarou/gta-getafe-v2/pull/17) integrada tras [CI](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50546328081) en [7744ff6](https://github.com/ridgarou/gta-getafe-v2/commit/7744ff6d492a1af396a599462d21988ef8476b29). En `fix/portada-y-paseo` se corrigió [VR-0001](../Mapping/VISUAL_REFERENCE_REQUESTS.md) sobre el segmento de 5,42 m del anillo exterior de r13844099. El umbral, la vista de la tercera parada y el frente de w405341898 se ajustan a la nueva esquina. El ala larga conserva el patio y queda libre del portal. Pendiente el contraste opcional de aspecto actual. Alpha.1 se conserva intacta.

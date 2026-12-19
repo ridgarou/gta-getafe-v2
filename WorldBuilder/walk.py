@@ -5,8 +5,9 @@ import shapely as sh
 from shapely import Polygon
 
 from .geo import FOOT, pieces
-from .landmarks import HOSPITAL_WIDTH, THRESHOLD_DEPTH
+from .landmarks import HOSPITAL_WIDTH, THRESHOLD_DEPTH, planters
 from .mesh import Frame
+from .streetscape import FOUNTAIN_ANGLE, FOUNTAIN_SIDE, footprint
 
 STEP = 0.5
 
@@ -15,25 +16,42 @@ def obstacles(world, decor, manual):
     for f in world.of("building", "part", "water"):
         yield f.shape
     for p, t, _, kind in decor.props:
-        if kind == "plaza":
-            for y in (-10.9, 10.6):
-                yield sh.box(p.x - 6, p.y + y - 1.42, p.x + 6, p.y + y + 1.42)
+        if kind == "garden":
+            yield decor.gardens[t["garden"]]
+        elif kind == "palm":
+            yield p.buffer(1.47)
+        elif kind == "basin":
+            yield footprint(p, FOUNTAIN_ANGLE, FOUNTAIN_SIDE, FOUNTAIN_SIDE)
         elif t.get("amenity") == "fountain":
             yield p.buffer(2.5)
         elif t.get("amenity") == "bench":
-            yield sh.box(p.x - 1, p.y - 0.33, p.x + 1, p.y + 0.33)
+            yield footprint(p, t.get("turn", 0), 2.0, 0.66)
         else:
             yield p.buffer(0.17)
     for model in manual.get("models", {}).values():
         frame = Frame(None, model["anchor"], model["right"])
         ext = {
-            "townhall": (0, -1.62, 40.5, 2.1),
+            "townhall": (0, -0.8, 40.95, 2.1),
             "cathedral": (0, -1.43, 24.8, 1),
             "theatre": (0, -2.14, 30, 1),
             "hospital": (0, -THRESHOLD_DEPTH, HOSPITAL_WIDTH, 0.1),
         }
         x, y, u, v = ext[model["recipe"]]
         yield Polygon([frame.p(a, b, 0)[:2] for a, b in [(x, y), (u, y), (u, v), (x, v)]])
+        if model["recipe"] == "townhall":
+            for center in planters(frame):
+                yield Polygon(
+                    [
+                        center.p(a, b, 0)[:2]
+                        for a, b in ((-0.53, -0.53), (0.53, -0.53), (0.53, 0.53), (-0.53, 0.53))
+                    ]
+                )
+            yield Polygon(
+                [
+                    frame.p(a, b, 0)[:2]
+                    for a, b in ((40.65, -8.2), (52.95, -8.2), (52.95, -6.8), (40.65, -6.8))
+                ]
+            )
 
 
 def raster(world, decor, manual):

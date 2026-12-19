@@ -10,7 +10,7 @@
       "height": 14.6,
       "levels": 4,
       "category": "cívico",
-      "references": ["ayuntamiento-2014", "reloj-2014", "ayuntamiento-2002"],
+      "references": ["ayuntamiento-2014", "reloj-2014", "ayuntamiento-2002", "plaza-fuente-2003"],
       "view": [11,-102, 1.8, -23,-94, 10.1]
     },
     "w384574582": {
@@ -56,6 +56,17 @@
       "references": ["hospitalillo-2005"]
     }
   },
-  "squares": {"w93651763":"constitucion"},
+  "plaza": {
+    "id": "w93651763",
+    "gardens": ["w1484565534", "w1484565535"],
+    "walks": ["w28072948","w28747132","w407180859"],
+    "fountain": "n12072162081",
+    "palm": "n13611703735",
+    "lamps": [[1.8,-90.5],[-11.75,-119],[-13.6,-86],[10.9,-117]],
+    "benches": [[10.8,-91, -90],[10.8,-100,-90],[10.8,-112,-90]],
+    "trees": [[12.2,-88.2],[12.2,-94.5],[12.2,-103.7],[12.2,-113.9],[12.2,-121.4]],
+    "shrubs": [[-2.0,-87.5],[-6.3,-119.5],[-3.4,-119.2]],
+    "references": ["ayuntamiento-2014","ayuntamiento-2002","plaza-fuente-2003"]
+  },
   "avenues": ["Calle Madrid"]
 }

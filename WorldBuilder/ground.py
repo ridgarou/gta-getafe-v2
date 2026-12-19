@@ -13,6 +13,9 @@ from .mesh import WHITE, Mesh, triangulate
 # El orden resuelve las intersecciones. Nunca se apilan superficies coplanares.
 SURFACES = [
     ("water", "solid", "5c9ca3", 1),
+    ("garden", "grass", "d7ebbb", 3),
+    ("walkway", "paving", "daa498", 2),
+    ("civic", "paving", "fffdf9", 4),
     ("square", "plaza", WHITE, 4),
     ("avenue", "madrid", WHITE, 4),
     ("asphalt", "asphalt", WHITE, 5),
@@ -42,7 +45,7 @@ def material(f):
 
 
 class Ground:
-    def __init__(self, world, terrain):
+    def __init__(self, world, terrain, manual=None):
         self.terrain = terrain
         self.roads = world.of("road")
         self.network = sh.STRtree([r.shape for r in self.roads])
@@ -53,8 +56,18 @@ class Ground:
             self.names.append(kind)
             shapes.append(g)
 
+        plaza = (manual or {}).get("plaza", {})
         for f in world.of("square", "green", "water", "parking"):
-            add(material(f), f.shape)
+            if f.kind == "green" and f.id in plaza.get("gardens", []):
+                add("garden", f.shape)
+            elif f.kind == "square" and f.id == plaza.get("id"):
+                # Los paseos de adoquín se recortan por la plaza sin cubrir la zona del pórtico.
+                for path in self.roads:
+                    if path.id in plaza["walks"]:
+                        add("walkway", f.shape.intersection(path.shape.buffer(2.6)))
+                add("civic", f.shape)
+            else:
+                add(material(f), f.shape)
         for f in self.roads:
             width = f.attrs["width_m"] / 2
             g = f.shape.buffer(width, quad_segs=3, join_style="round")

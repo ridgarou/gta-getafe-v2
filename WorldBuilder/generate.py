@@ -31,6 +31,7 @@ MODULES = [
     "materials",
     "mesh",
     "street",
+    "streetscape",
     "walk",
     "generate",
 ]
@@ -148,7 +149,8 @@ def mapdata(world, manual):
     ]
     places = [
         {"name": f.tags.get("name", ""), "kind": f.kind, "rings": loops(g)}
-        for f in world.of("square", "green", "water")
+        for kind in ("square", "green", "water")
+        for f in world.of(kind)
         for g in pieces(f.shape)
     ]
     return {
@@ -230,7 +232,7 @@ def generate(world, terrain, graph, report, work, study=False, cell=None, rebuil
     out = base if not cell else base / "cells" / cell
     cache = work / "cells" / r.id / ("study" if study else "osm")
     dependencies = dependency_index(world, terrain, manual)
-    ground = Ground(world, terrain)
+    ground = Ground(world, terrain, manual)
     buildings = Buildings(world, terrain, models, manual.get("frontages"))
     decor = Decor(world, terrain, manual)
     images = textures()

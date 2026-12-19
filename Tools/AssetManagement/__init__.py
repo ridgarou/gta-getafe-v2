@@ -126,6 +126,7 @@ def verify(work, *, local_only=False):
     area = read(inventory["hitos-centro"])
     models = area["models"]
     recipes = [*models.values(), *area.get("frontages", {}).values()]
+    recipes.extend(area[k] for k in ("plaza", "promenade") if k in area)
     names = {f["id"] for f in models.values()}
     if len(names) != len(models) or any(
         not f.get("references") or not set(f["references"]) <= ids for f in recipes

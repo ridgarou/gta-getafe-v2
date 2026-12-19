@@ -8,15 +8,17 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 import numpy as np
-from shapely import LineString, Point
+from shapely import LineString, Point, Polygon, box
 
 from Tests.centro import FIXTURE, canonical_input, encode, prepare
 from WorldBuilder import landmarks
 from WorldBuilder.buildings import Buildings
 from WorldBuilder.core import ROOT, Invalid, Region, read
 from WorldBuilder.geo import extract, pieces
+from WorldBuilder.ground import Ground
 from WorldBuilder.mesh import Frame, Mesh, linear
 from WorldBuilder.network import build, connectivity
+from WorldBuilder.street import Decor
 from WorldBuilder.walk import obstacles
 
 
@@ -104,6 +106,47 @@ class Centro(unittest.TestCase):
                 {},
                 {"w405341898": {"style": "ochre", "start": [0, 0], "end": [0, 1]}},
             )
+
+    def test_civic_gardens_and_dimensional_collision(self):
+        plan = self.manual["plaza"]
+        decor = Decor(self.world, self.ground, self.manual)
+        blocks = list(obstacles(self.world, decor, self.manual))
+        # La geometría de ambos jardines procede de la capa verde, sin rectángulos añadidos.
+        gardens = [f for f in self.world.of("green") if f.id in plan["gardens"]]
+        self.assertEqual(len(gardens), 2)
+        for f in gardens:
+            self.assertTrue(any(g.equals(f.shape) for g in blocks))
+        basin = next(f for f in self.world.of("prop") if f.id == plan["fountain"])
+        square = next(g for g in blocks if g.covers(basin.shape))
+        self.assertAlmostEqual(square.area, 5.3**2, places=4)
+        self.assertAlmostEqual(square.centroid.distance(basin.shape), 0, places=4)
+        self.assertFalse(any(g.covers(Point(-5, -111.9)) for g in blocks))
+        # No se debe cerrar el acceso bajo la marquesina con la primera jardinera.
+        model = self.manual["models"]["w839255755"]
+        frame = Frame(None, model["anchor"], model["right"])
+        self.assertFalse(any(g.covers(Point(*frame.p(6.6, -1.45, 0)[:2])) for g in blocks))
+        for pot in landmarks.planters(frame):
+            self.assertTrue(any(g.covers(Point(pot.x, pot.y)) for g in blocks))
+        for key in ["palm", "fountain", "gardens"]:
+            with self.subTest(key=key), self.assertRaises(Invalid):
+                wrong = plan | {key: ["w1"] if key == "gardens" else "n1"}
+                Decor(self.world, self.ground, self.manual | {"plaza": wrong})
+
+    def test_gardens_visible_in_ground_and_detail(self):
+        terrain = SimpleNamespace(at=lambda x, y: 0.0, sample=lambda x, y: np.zeros_like(x))
+        decor = Decor(self.world, terrain, self.manual)
+        area = box(-15, -125, 10, -80)
+        base = Ground(self.world, terrain, self.manual).cell(area)
+        detail = Mesh()
+        decor.cell(detail, area)
+        expected = sum(g.area for g in decor.gardens.values())
+        inner = sum(g.buffer(-0.19, join_style="mitre").area for g in decor.gardens.values())
+        for mesh, rise, area in [(base, 0, expected), (detail, 0.38, inner)]:
+            triangles = mesh.batches["grass"].triangles
+            self.assertGreater(len(triangles), 0)
+            self.assertTrue(all(abs(p[2] - rise) < 1e-5 for tri in triangles for p in tri))
+            projected = sum(Polygon(tri).area for tri in triangles)
+            self.assertAlmostEqual(projected, area, delta=0.12)
 
     def test_preserve_local_osm(self):
         with TemporaryDirectory() as d:

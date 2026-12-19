@@ -3,6 +3,7 @@
 import math
 
 from .mesh import WHITE, Frame
+from .streetscape import topiary
 
 IVORY = "ede7d8"
 DARK = "33383a"
@@ -49,11 +50,21 @@ def flags(f, x, y, z, count):
             f.front(u - 0.32, y - 0.022, z + 2.68, 0.61, 0.66, "e7ba32")
 
 
+def planters(f):
+    for j in range(5):
+        yield f.sub(12.4 + j * 6.04, -1.34)
+
+
 def townhall(f):
     # Frente de piedra con dos hileras de ocho huecos y volumen superior retranqueado.
     f.box(20.4, 1.15, -0.85, 40.5, 2.4, 6.12, "d9cebb", "stone", 5)
     f.box(20.4, 0.95, 5.2, 40.8, 3.05, 9.52, "f1efea", "stone", 4.2)
-    f.box(20.4, -0.31, 5.02, 41.05, 0.96, 0.35, IRON)
+    f.box(20.4, -0.31, 4.77, 41.05, 1.03, 0.51, "3a3b3e")
+    f.box(20.4, -0.65, 5.28, 41.05, 0.4, 0.06, "81807b")
+    for j in range(1, 38):
+        f.front(0.03 + j * 1.07, -0.583, 5.34, 0.017, 9.34, "b6b5b1")
+    for j in range(1, 10):
+        f.front(20.4, -0.588, 5.32 + j * 0.94, 40.8, 0.018, "aaa9a4")
     f.box(20.4, -0.06, 14.68, 40.87, 1.05, 0.14, "bdb5a8")
     f.box(20, 5, 14.72, 34.4, 10.8, 1.69, GLASS)
     f.box(20, 5, 16.42, 35.6, 11.63, 0.18, "444b52")
@@ -67,25 +78,49 @@ def townhall(f):
             f.front(x, -0.59, h, 2.16, 2.05, "d1cebd")
             f.front(x, -0.621, h + 0.055, 2.01, 1.92, "223945")
             f.front(x, -0.65, h + 0.12, 1.88, 1.79, "6d9199")
-            shutter = [1.54, 1.78, 1.72, 1.21, 1.75, 1.78, 1.69][(i + row * 2) % 7]
+            shutter = [0.09, 1.68, 0.22, 0.94, 0.05, 0.18, 1.72][(i + row * 2) % 7]
+            if shutter < 0.3:
+                f.front(x, -0.655, h + 0.11, 1.89, 1.79, ["466478", "3d5667", "526878"][(i + row) % 3])
+                f.front(x + 0.58, -0.663, h + 0.11, 0.044, 1.74, "2a3840")
             f.box(x, -0.66, h + 1.91 - shutter, 1.91, 0.083, shutter, "b6c8c0")
-            for j in range(5):
-                f.front(x, -0.715, h + 1.83 - (j + 0.5) * shutter / 5, 1.89, 0.025, "8b9994")
+            if shutter > 0.3:
+                for j in range(10):
+                    f.front(x, -0.715, h + 1.89 - (j + 0.5) * shutter / 10, 1.89, 0.016, "8b9994")
             f.box(x, -0.63, h - 0.04, 2.18, 0.27, 0.11, "d6d3c8")
-    f.front(21.3, -0.08, 3.16, 34.28, 1.84, "274052")
-    for i in range(6):
-        x = 6.4 + i * 6.04
-        f.box(x, -0.31, -0.3, 0.97, 0.94, 5.34, "e5dac4", "stone")
-        f.box(x, -1.07, -0.12, 0.83, 0.82, 1.3, "985537")
-        f.cylinder(x, -1.07, 1.17, 0.42, 2.46, "45613c", 0.12, n=8)
-        f.front(x + 2.4, -0.091, 1.87, 0.93, 0.87, GLASS)
-    f.front(6.6, -0.61, 5.21, 4.91, 9.42, "346287")
-    f.front(6.6, -0.09, 0.06, 4.67, 4.85, "243846")
+    f.front(24.6, -0.08, 3.45, 28.06, 1.31, "274052")
+    for x in range(11, 39):
+        f.front(x, -0.1, 3.45, 0.053, 1.31, "172934")
+    for j in range(5):
+        x = 12.4 + j * 6.04
+        f.box(x, -0.31, -0.3, 0.97, 0.94, 5.07, "e5dac4", "stone")
+        f.front(x + 2.4, -0.091, 2.39, 0.93, 0.79, "24343f")
+        f.front(x + 2.4, -0.1, 2.452, 0.826, 0.67, GLASS)
+    # Pórtico despejado. El vidrio del acceso queda flanqueado por soportes cilíndricos.
+    f.front(6.6, -0.61, 5.34, 4.91, 9.29, "346287")
+    f.front(6.6, -0.09, -0.04, 4.67, 4.81, "202832")
+    for i, x in enumerate((5.27, 6.16, 7.04, 7.93)):
+        f.front(x, -0.114, 0.49, 0.84, 4.14, ["334950", "446167", "405966", "344c57"][i])
+        f.box(x, -0.15, 0.51, 0.86, 0.054, 0.56, "323539")
+        if i in (1, 2):
+            f.box(x, -0.174, 1.79, 0.87, 0.06, 0.224, "87847d")
+            f.box(x + (0.32 if i == 1 else -0.32), -0.234, 1.54, 0.038, 0.075, 0.78, "d5cdb9")
+    for h in (1.07, 3.54, 4.53):
+        f.box(6.6, -0.14, h, 4.09, 0.06, 0.059, "202832")
+    for x in (4.59, 8.61):
+        f.cylinder(x, -0.51, -0.44, 0.206, 5.21, "44494c", n=14)
+        f.cylinder(x, -0.51, 4.59, 0.246, 0.18, "323840", n=14)
+    for x in (2.42, 10.48):
+        f.box(x, -0.107, 2.44, 0.94, 0.051, 0.57, "a68a51")
+        for i in range(4):
+            f.front(x, -0.135, 2.52 + 0.094 * i, 0.58 - 0.1 * (i % 2), 0.018, "665537")
     f.box(6.6, -1.93, 5.24, 5.55, 3.14, 1.37, "46444a")
-    f.box(6.6, -1.79, 4.98, 5.47, 3.26, 0.26, "282933")
+    f.box(6.6, -1.68, 4.77, 5.47, 3.49, 0.47, "282933")
     bay = f.sub(6.6, -0.4, 0, 45)
     bay.box(-0.07, -0.07, 8.35, 3.4, 3.4, 5.65, "2d6088")
     bay.box(-0.07, -0.07, 13.97, 3.5, 3.5, 0.18, "aaa99b")
+    for side in (bay, bay.sub(0, 0, turn=-90)):
+        for x in (-0.8, 0, 0.8):
+            side.box(x, -1.795, 8.36, 0.029, 0.035, 5.6, "20344b")
     for h in (9.85, 11.35, 12.85):
         bay.box(-0.07, -0.07, h, 3.42, 3.42, 0.041, "234160")
     f.box(22.5, -0.69, 5.55, 3.44, 0.32, 1.69, "d4d0c0")
@@ -430,5 +465,9 @@ def create(mesh, terrain, model):
     point = model["anchor"]
     f = Frame(mesh, point, model["right"], terrain.at(*point))
     RECIPES[model["recipe"]](f)
+    if model["recipe"] == "townhall":
+        for j, pot in enumerate(planters(f)):
+            pot.z = terrain.at(pot.x, pot.y)
+            topiary(pot, j * 61)
     if model["recipe"] == "hospital":
         hospital_wing(mesh, terrain, model)
