@@ -4,14 +4,14 @@ La primera unidad publicable es un kilómetro cuadrado real. El [catálogo](GOAL
 
 | Fase | Hito | Estado | Resultado y condición de paso |
 |---|---|---|---|
-| 0 · Fundamentos | [1](https://github.com/ridgarou/gta-getafe-v2/milestone/1) | G01 completado | Repositorio, guías, CI pública y continuidad validados. Distribución aún en fase 1. [#3](https://github.com/ridgarou/gta-getafe-v2/issues/3) |
-| 1 · Generación | v0.1.0-alpha.1 | Piloto probado, publicación pendiente | G02–G04 y G05.1. Entregar escena, entradas públicas, visor, evidencias y SHA descargables. [#1](https://github.com/ridgarou/gta-getafe-v2/issues/1) y [#2](https://github.com/ridgarou/gta-getafe-v2/issues/2) |
+| 0 · Fundamentos | [1](https://github.com/ridgarou/gta-getafe-v2/milestone/1) | G01 completado | Repositorio, guías, CI pública y continuidad validados. Distribución técnica verificada. [#3](https://github.com/ridgarou/gta-getafe-v2/issues/3) |
+| 1 · Generación | [v0.1.0-alpha.1](https://github.com/ridgarou/gta-getafe-v2/releases/tag/v0.1.0-alpha.1) | Publicada el 19 de diciembre de 2026 | G02–G04 y G05.1. Escena, entradas públicas, visor, evidencias y SHA descargables. [#1](https://github.com/ridgarou/gta-getafe-v2/issues/1) y [#2](https://github.com/ridgarou/gta-getafe-v2/issues/2) |
 | 2a · Unreal | [2 · v0.2.0](https://github.com/ridgarou/gta-getafe-v2/milestone/2) | Bloqueo de motor | G05.2 depende de licencia, máquina e importación con orientación y colisión contrastadas. [#4](https://github.com/ridgarou/gta-getafe-v2/issues/4) y [#6](https://github.com/ridgarou/gta-getafe-v2/issues/6) |
 | 2b · Centro a pie | [3 · v0.3.0](https://github.com/ridgarou/gta-getafe-v2/milestone/3) | Pendiente | G06 requiere G05.2 y paquete arrancado en Windows x64, cámara, iluminación, movimiento y opciones. [#7](https://github.com/ridgarou/gta-getafe-v2/issues/7) |
-| 2c · Identidad | v0.4.0 | Primeras referencias solicitadas | G07. Aumentar calidad de las fachadas y negocios, comparación reproducible y preservación de recetas. [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) |
+| 2c · Identidad | v0.4.0 | Tres series recibidas para orientación | G07. Aumentar calidad de las fachadas y negocios, comparación reproducible y preservación de recetas. [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) |
 | 3 · Movilidad | v0.5–0.6 | Pendiente | G08–G09. Conducir y probar un cruce tras validar calle, sentidos y colisión |
 | 4 · Ciudad viva | v0.6.x | Pendiente | G10–G11. Peatones, ambiente y densidad variable medidos |
-| 5 · Expansión | v0.7.0 | Pendiente | G12. Otra región sin costuras, trazabilidad ni partidas perdidas. Repetir por el municipio |
+| 5 · Expansión | v0.7.0 | Pendiente | G12. Otra región con trazabilidad y sin costuras ni pérdidas de partidas. Repetir por el municipio |
 | 6 · Actividades | v0.8–0.9 | Pendiente | G13–G14. Interior y misión recuperables por datos. Ampliar gradualmente los sistemas de la [especificación](PROJECT_SPEC.md) |
 | 7 · Beta | v0.9.x | Pendiente | G15. Matriz de hardware, calidad y estabilidad, compatibilidad de partidas y correcciones |
 | 8 · Estable | v1.0.0 | Pendiente | G16. Instalación limpia y actualizable, cobertura y jugabilidad revisadas, licencias y publicación verificadas |

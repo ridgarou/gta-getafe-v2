@@ -12,6 +12,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 DEVELOPMENT = Path("Docs/Development")
 STATUS = DEVELOPMENT / "PROJECT_STATUS.md"
+RELEASE = DEVELOPMENT / "LAST_TECHNICAL_RELEASE.json"
 VIEWS = Path("Docs/Mapping/VISUAL_REFERENCE_REQUESTS.md")
 REQUIRED = (
     "AGENTS.md",
@@ -24,6 +25,7 @@ REQUIRED = (
     "SECURITY.md",
     "THIRD_PARTY_NOTICES.md",
     STATUS,
+    RELEASE,
     VIEWS,
     DEVELOPMENT / "NEXT_STEPS.md",
     DEVELOPMENT / "KNOWN_ISSUES.md",
@@ -42,6 +44,118 @@ def query(*args):
     return subprocess.check_output(args, cwd=ROOT, text=True, timeout=35, stderr=subprocess.PIPE).strip()
 
 
+def read_release(root=ROOT):
+    """Registro de confianza versionado después de la descarga pública."""
+    release = json.loads((root / RELEASE).read_text(encoding="utf-8"))
+    assets = release["assets"]
+    if (
+        not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+(?:-(?:alpha|beta|rc)\.[0-9]+)?", release["version"])
+        or not re.fullmatch(r"[a-f0-9]{40}", release["commit"])
+        or not isinstance(release["prerelease"], bool)
+        or not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", release["published_at"])
+        or not isinstance(assets, dict)
+        or not {
+            "manifest.json",
+            "SHA256SUMS.txt",
+            "Getafe-Centro.html",
+            "Getafe-Mapa.zip",
+            "Getafe-Fuentes.zip",
+            "THIRD_PARTY_NOTICES.md",
+            "INSTRUCCIONES.md",
+        }
+        <= assets.keys()
+    ):
+        raise ValueError("Identidad o inventario de entrega incorrecto")
+    for name, row in assets.items():
+        if (
+            not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name)
+            or not re.fullmatch(r"[a-f0-9]{64}", row["sha256"])
+            or type(row["bytes"]) is not int
+            or row["bytes"] <= 0
+        ):
+            raise ValueError(f"Tamaño, nombre o SHA no válido en {name}")
+    return release
+
+
+def check_published(release):
+    # Consultar la etiqueta concreta aunque la publicación ya no esté entre las cinco recientes.
+    version = release["version"]
+    base = "repos/" + REPO
+    ref = json.loads(query("gh", "api", base + "/git/ref/tags/" + version))
+    if ref["object"]["type"] != "commit" or ref["object"]["sha"] != release["commit"]:
+        raise ValueError("La etiqueta no apunta al commit publicado")
+    remote = json.loads(query("gh", "api", base + "/releases/tags/" + version))
+    if (
+        remote["draft"]
+        or remote["tag_name"] != version
+        or remote["target_commitish"] != release["commit"]
+        or remote["prerelease"] != release["prerelease"]
+        or remote["published_at"] != release["published_at"]
+    ):
+        raise ValueError("La publicación no corresponde al registro de la entrega")
+    assets = release["assets"]
+    if len(remote["assets"]) != len(assets) or {a["name"] for a in remote["assets"]} != assets.keys():
+        raise ValueError("Inventario de adjuntos distinto en GitHub")
+    for item in remote["assets"]:
+        row = assets[item["name"]]
+        if (
+            item["state"] != "uploaded"
+            or item["size"] != row["bytes"]
+            or item["digest"] != "sha256:" + row["sha256"]
+        ):
+            raise ValueError("Adjunto remoto distinto en GitHub: " + item["name"])
+
+
+def check_download(root, release):
+    """Validar la copia pública, si está presente, con el verificador del repositorio."""
+    version = release["version"]
+    path = root / ".world" / "downloads" / version
+    if any(p.is_symlink() for p in (path, path.parent, path.parent.parent)):
+        raise ValueError("Ruta de entrega con enlace simbólico")
+    if not path.exists():
+        return "ausente"
+    assets = release["assets"]
+    for name, row in assets.items():
+        file = path / name
+        if file.is_symlink() or not file.is_file() or file.stat().st_size != row["bytes"]:
+            raise ValueError("Adjunto local incompleto o inseguro: " + name)
+    # Solo se ejecuta el verificador del repositorio, nunca el de la descarga.
+    try:
+        receipt = json.loads(
+            query(
+                sys.executable,
+                "Tools/Packaging/getafe.py",
+                "verify",
+                "--dir",
+                str(path),
+                "--version",
+                version,
+                "--manifest-sha256",
+                assets["manifest.json"]["sha256"],
+            )
+        )
+    except subprocess.CalledProcessError as err:
+        raise ValueError(
+            "Falló la verificación local de la entrega. Conservar la caché y revisar sus sumas."
+        ) from err
+    if (
+        receipt["commit"] != release["commit"]
+        or receipt["version"] != version
+        or (set(receipt["verified"]) | {"manifest.json", "SHA256SUMS.txt"} != assets.keys())
+    ):
+        raise ValueError("Inventario local distinto a la entrega")
+    manifest = json.loads((path / "manifest.json").read_bytes())
+    for name, row in manifest["files"].items():
+        if row["sha256"] != assets[name]["sha256"] or row["bytes"] != assets[name]["bytes"]:
+            raise ValueError("El registro contradice el manifiesto en " + name)
+    if (
+        hashlib.sha256((path / "SHA256SUMS.txt").read_bytes()).hexdigest()
+        != assets["SHA256SUMS.txt"]["sha256"]
+    ):
+        raise ValueError("Las sumas locales no coinciden con las publicadas")
+    return "verificada"
+
+
 def inspect_docs(root=ROOT):
     errors = []
     for name in REQUIRED:
@@ -50,6 +164,10 @@ def inspect_docs(root=ROOT):
             errors.append(f"{name} ausente o incompleto")
     if errors:
         return {}, errors
+    try:
+        read_release(root)
+    except (OSError, ValueError, TypeError, KeyError) as err:
+        errors.append(f"{RELEASE} incorrecto: {err}")
     goals = (root / "GOALS.md").read_text(encoding="utf-8")
     status = (root / STATUS).read_text(encoding="utf-8")
     rows = re.findall(r"^\| (G\d+(?:\.\d+)?) · [^|]+\| (\w+) \| (.+)$", goals, re.M)
@@ -60,6 +178,8 @@ def inspect_docs(root=ROOT):
         states[name] = state
     if not states:
         errors.append("Falta el catálogo de Goals")
+    if list(states.values()).count("Active") > 1:
+        errors.append("Solo puede haber un Goal activo en el catálogo")
     cps = re.findall(r"^## CP-(\d{3,}) · (.+)$", status, re.M)
     ids = [int(c[0]) for c in cps]
     if not ids or ids != sorted(set(ids), reverse=True):
@@ -145,7 +265,7 @@ def github_state():
         "pulls": ("pulls?state=open", "map({number,title,html_url,sha:.head.sha})"),
         "issues": (
             "issues?state=open&per_page=100",
-            "map(select(.pull_request==null)|{number,title,html_url})",
+            'map({number,title,html_url,milestone:.milestone.number,pr:has("pull_request")})',
         ),
         "milestones": ("milestones?state=all", "map({number,title,state,open_issues})"),
         "runs": (
@@ -167,6 +287,14 @@ def github_state():
             out[name] = json.loads(query("gh", "api", "repos/" + REPO + "/" + endpoint, "--jq", jq))
         except (OSError, ValueError, subprocess.SubprocessError) as err:
             out[name] = {"unknown": type(err).__name__}
+    # GitHub puede conservar un contador desactualizado al cerrar incidencias.
+    # Contrastar con la lista de pendientes solo si la página viene completa.
+    issues = out["issues"]
+    if isinstance(issues, list):
+        if len(issues) < 100 and isinstance(out["milestones"], list):
+            for m in out["milestones"]:
+                m["open_in_query"] = [i["number"] for i in issues if i["milestone"] == m["number"]]
+        out["issues"] = [i for i in issues if not i["pr"]]
     return out
 
 
@@ -174,7 +302,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Solo comprobar los documentos y referencias")
     parser.add_argument("--github", action="store_true", help="Consultar GitHub por gh, solo lectura")
-    parser.add_argument("--verify", action="store_true", help="Verificar entradas, GLB y HTML disponibles")
+    parser.add_argument(
+        "--verify", action="store_true", help="Verificar entradas, GLB, HTML y entrega técnica disponibles"
+    )
     args = parser.parse_args()
     state, errors = inspect_docs()
     if not args.check:
@@ -184,11 +314,41 @@ def main():
         if any(isinstance(v, dict) and "unknown" in v for v in state["github"].values()):
             errors.append("Información remota incompleta. Contrastar con el complemento de GitHub.")
     if args.verify:
-        state["cache"] = verify_cache()
-        for key in ("sources", "model"):
-            v = state["cache"][key]
-            if isinstance(v, dict) and v["mismatches"]:
-                errors.append("Hash no válido en " + key)
+        failures = (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError)
+        try:
+            state["cache"] = verify_cache()
+            for key in ("sources", "model"):
+                v = state["cache"][key]
+                if isinstance(v, dict) and v["mismatches"]:
+                    errors.append("Hash no válido en " + key)
+        except failures as err:
+            errors.append(f"Error al comprobar la caché: {err}")
+        try:
+            record = read_release()
+        except failures as err:
+            if not any(str(RELEASE) in e for e in errors):
+                errors.append(f"Registro de entrega: {err}")
+        else:
+            state["release"] = info = {
+                "version": record["version"],
+                "commit": record["commit"],
+                "manifest_sha256": record["assets"]["manifest.json"]["sha256"],
+                "assets": len(record["assets"]),
+                "bytes": sum(r["bytes"] for r in record["assets"].values()),
+                "github": "sin consultar",
+            }
+            try:
+                info["local"] = check_download(ROOT, record)
+            except failures as err:
+                info["local"] = "sin verificar"
+                errors.append(f"Descarga local: {err}")
+            if args.github:
+                try:
+                    check_published(record)
+                    info["github"] = "etiqueta y adjuntos cotejados"
+                except failures as err:
+                    info["github"] = "sin verificar"
+                    errors.append(f"Entrega en GitHub: {err}")
     state["errors"] = errors
     print(json.dumps(state, ensure_ascii=False, indent=2))
     return int(bool(errors))
