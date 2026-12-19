@@ -4,7 +4,7 @@ La primera unidad publicable es un kilómetro cuadrado real. El [catálogo](GOAL
 
 | Fase | Hito | Estado | Resultado y condición de paso |
 |---|---|---|---|
-| 0 · Fundamentos | [1](https://github.com/ridgarou/gta-getafe-v2/milestone/1) | En curso | Repositorio y CI pública activos. Consolidar G01, seguridad y continuidad. [#3](https://github.com/ridgarou/gta-getafe-v2/issues/3) |
+| 0 · Fundamentos | [1](https://github.com/ridgarou/gta-getafe-v2/milestone/1) | G01 completado | Repositorio, guías, CI pública y continuidad validados. Distribución aún en fase 1. [#3](https://github.com/ridgarou/gta-getafe-v2/issues/3) |
 | 1 · Generación | v0.1.0-alpha.1 | Piloto probado, publicación pendiente | G02–G04 y G05.1. Entregar escena, entradas públicas, visor, evidencias y SHA descargables. [#1](https://github.com/ridgarou/gta-getafe-v2/issues/1) y [#2](https://github.com/ridgarou/gta-getafe-v2/issues/2) |
 | 2a · Unreal | [2 · v0.2.0](https://github.com/ridgarou/gta-getafe-v2/milestone/2) | Bloqueo de motor | G05.2 depende de licencia, máquina e importación con orientación y colisión contrastadas. [#4](https://github.com/ridgarou/gta-getafe-v2/issues/4) y [#6](https://github.com/ridgarou/gta-getafe-v2/issues/6) |
 | 2b · Centro a pie | [3 · v0.3.0](https://github.com/ridgarou/gta-getafe-v2/milestone/3) | Pendiente | G06 requiere G05.2 y paquete arrancado en Windows x64, cámara, iluminación, movimiento y opciones. [#7](https://github.com/ridgarou/gta-getafe-v2/issues/7) |

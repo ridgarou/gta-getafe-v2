@@ -1,5 +1,9 @@
 # Estado verificable del proyecto
 
+## CP-004 · 19 de diciembre de 2026, 12:16 UTC
+
+G01 completado. G05.1 sigue activo. Fase 1 en `feature/distribucion-tecnica` sobre [26d17b9](https://github.com/ridgarou/gta-getafe-v2/commit/26d17b9c6e748aa931a9713b3ae1ae8a1519ce54). La [PR #11](https://github.com/ridgarou/gta-getafe-v2/pull/11) pasó la [ejecución 50486174344](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50486174344) en 78a2162. El checkout limpio validó 33 pruebas Python, once de Node y la coherencia de los documentos. Las consultas de npm audit y pip-audit sobre las versiones fijadas no encontraron vulnerabilidades conocidas. Sin cambios en la región, el HTML o las solicitudes desde CP-003. Sigue pendiente empaquetar y volver a descargar los archivos públicos.
+
 ## CP-003 · 19 de diciembre de 2026, 12:08 UTC
 
 G05.1 activo en el hilo y catálogo, fase 1. `feature/continuidad` sobre [88ad303](https://github.com/ridgarou/gta-getafe-v2/commit/88ad3030c21bac92de52a322f5967323ab2e9ead), una copia de trabajo. [PR #10](https://github.com/ridgarou/gta-getafe-v2/pull/10) integrada tras [CI 50485059270](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50485059270) correcta en 402705f. Sin release todavía. Siete issues abiertas. #1–3 para distribución del piloto, #4 requiere Unreal, [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) registra las dos solicitudes visuales, #6 mantiene abierta la licencia propia y #7 requiere Windows.

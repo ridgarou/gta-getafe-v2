@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "region": "getafe-centro",
+  "generator": "0.1.0-alpha.1",
+  "assets": [
+    {
+      "id": "osm-centro",
+      "version": "2026.12.19",
+      "license": "ODbL-1.0",
+      "mode": "redistributable",
+      "origin": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A90%5D%5Bdate%3A%222026-12-19T06%3A00%3A00Z%22%5D%3B%0A%28%0A+way%5B~%22%5E%28building%7Cbuilding%3Apart%7Chighway%7Clanduse%7Cleisure%7Cnatural%7Camenity%7Cshop%7Ctourism%7Chistoric%7Cplace%7Carea%3Ahighway%7Crailway%7Cwaterway%7Cman_made%7Cbarrier%29%24%22~%22.%22%5D%2840.3007469%2C-3.7390767%2C40.3116466%2C-3.7248398%29%3B%0A+rel%5Btype%3Dmultipolygon%5D%2840.3007469%2C-3.7390767%2C40.3116466%2C-3.7248398%29%3B%0A+node%5B~%22%5E%28highway%7Cnatural%7Camenity%7Cshop%7Ctourism%7Chistoric%7Cplace%7Cman_made%7Crailway%7Cleisure%7Cbarrier%29%24%22~%22.%22%5D%2840.3007469%2C-3.7390767%2C40.3116466%2C-3.7248398%29%3B%0A%29%3B%0A%28._%3B%3E%3B%29%3B%0Aout+body+qt%3B%0A",
+      "path": "sources/getafe-centro/osm.json",
+      "sha256": "7b5bda5d2d1eafbf1c537442e1e4353140e86d95281a931d4347cec73419bc3d",
+      "requires": []
+    },
+    {
+      "id": "mdt05-centro",
+      "version": "2026.12.19",
+      "license": "CC-BY-4.0",
+      "mode": "redistributable",
+      "origin": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x(437280,438320)&subset=y(4461480,4462520)&format=image/tiff",
+      "path": "sources/getafe-centro/mdt.tif",
+      "sha256": "16bc3aa16bb0082bffc0858f4614a7bd0a4c9c87051a584e180ef42f9570ffc1",
+      "requires": []
+    },
+    {
+      "id": "hitos-centro",
+      "version": "0.1.0-alpha.1",
+      "license": "LicenseRef-Project",
+      "mode": "original",
+      "origin": "https://github.com/ridgarou/gta-getafe-v2",
+      "path": "Assets/Original/getafe-centro.json",
+      "sha256": "03a790cefdddf6c45d3754452f824d1c844dfc4ce014af82e22161615bedde37",
+      "requires": [
+        "osm-centro",
+        "mdt05-centro"
+      ]
+    },
+    {
+      "id": "postales-centro",
+      "version": "0.1.0-alpha.1",
+      "license": "LicenseRef-Project",
+      "mode": "original",
+      "origin": "https://github.com/ridgarou/gta-getafe-v2",
+      "path": "Viewer/route.json",
+      "sha256": "c0eac112e54fa09297a40d8c060de97f7b5f3fff9e1e95146a28b9d8e4a248cb",
+      "requires": [
+        "hitos-centro"
+      ]
+    },
+    {
+      "id": "three-notice",
+      "version": "0.187.0",
+      "license": "MIT",
+      "mode": "redistributable",
+      "origin": "https://github.com/mrdoob/three.js/blob/r187/LICENSE",
+      "path": "Assets/Licenses/three-MIT.txt",
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "requires": []
+    }
+  ]
+}
