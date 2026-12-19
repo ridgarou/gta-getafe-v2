@@ -57,6 +57,18 @@
       "path": "Assets/Licenses/three-MIT.txt",
       "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
       "requires": []
+    },
+    {
+      "id": "comercios-centro",
+      "version": "0.1.0-alpha.1",
+      "license": "LicenseRef-Project",
+      "mode": "original",
+      "origin": "https://github.com/ridgarou/gta-getafe-v2",
+      "path": "Assets/Original/comercios.json",
+      "sha256": "40b65601d47fddaaf667c84f6338f7a07b69d7d8923bd5ec3e185e7261362f52",
+      "requires": [
+        "osm-centro"
+      ]
     }
   ]
 }

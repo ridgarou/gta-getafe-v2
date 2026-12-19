@@ -9,6 +9,7 @@ from shapely import Point
 from . import landmarks
 from .core import Invalid, digest
 from .geo import FOOT, pieces
+from .materials import SHOP_ROWS
 from .mesh import WHITE, Frame, triangulate
 
 PALETTE = ("f2e3cc", "ffe4c5", "ebccad", "fff9ed", "e8d0bb", "f8ecdf", "e6bca3", "f4e3c9")
@@ -163,14 +164,24 @@ class Buildings:
                 floors = max(1, levels - 1)
                 if front or ring != poly.exterior:
                     if cafe:
-                        wall(
-                            zbase - 0.18,
-                            ground,
-                            WHITE,
-                            "shops" if rng % 2 else "stores",
-                            (max(1, round(length / 6)), 0.5),
-                            (0, (rng // 8 % 2) * 0.5),
-                        )
+                        # Los módulos contiguos alternan diseños ficticios. El ID real del
+                        # comercio queda fuera de esta asignación visual aproximada.
+                        count = max(1, round(length / 6))
+                        for bay in range(count):
+                            slot = (rng + bay * 3) % SHOP_ROWS
+                            p, q = bay / count, (bay + 1) / count
+                            left = (a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p)
+                            right = (a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q)
+                            wall(
+                                zbase - 0.18,
+                                ground,
+                                WHITE,
+                                "shops",
+                                (1, 1 / SHOP_ROWS),
+                                (0, slot / SHOP_ROWS),
+                                left,
+                                right,
+                            )
                         wall(zmin, zbase - 0.18, "998677")
                     else:
                         wall(zmin, ground, tint, "entry", (max(0.5, bays / 2), 1))

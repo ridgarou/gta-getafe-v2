@@ -55,7 +55,7 @@ class Assets(unittest.TestCase):
 
     def test_offline_assets_and_links(self):
         result = verify(self.work, local_only=True)
-        self.assertEqual(len(result), 3)
+        self.assertEqual(len(result), 4)
         self.assertEqual(
             result["three-notice"].read_bytes(), (ROOT / "Assets/Licenses/three-MIT.txt").read_bytes()
         )

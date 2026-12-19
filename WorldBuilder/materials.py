@@ -2,11 +2,32 @@
 
 import io
 import random
+import re
+import unicodedata
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from .core import ROOT, Invalid, read
+
 SIZE = 512
+SHOP_ROWS = 8
+SHOP_FILE = ROOT / "Assets/Original/comercios.json"
+
+
+def commercial_catalogue():
+    data = read(SHOP_FILE)
+    rows = data["facades"]
+    if data["schema"] != 1 or data["usage"] != "fictional" or len(rows) != SHOP_ROWS:
+        raise Invalid("Revisar el catálogo y su uso autorizado")
+    if len({s["id"] for s in rows}) != len(rows):
+        raise Invalid("ID comercial duplicado")
+    for s in rows:
+        if not re.fullmatch(r"#[a-fA-F0-9]{6}", s["color"]) or not all(
+            re.fullmatch("[A-ZÁÉÍÓÚ0-9 ]{1,24}", s[key]) for key in ("name", "subtitle")
+        ):
+            raise Invalid("Rótulo incompatible con el alfabeto o los colores del piloto")
+    return rows
 
 
 def tint(color, t):
@@ -87,11 +108,25 @@ def facade(d, kind):
 
 
 def label(d, xy, text, size, fill):
-    d.text(xy, text, font=ImageFont.load_default(size=size), fill=fill, anchor="mm", stroke_width=1)
+    # La fuente compacta de Pillow carece de vocales acentuadas. Dibujar la tilde por separado
+    # evita depender de las fuentes instaladas en la máquina o de archivos externos.
+    font = ImageFont.load_default(size=size)
+    plain = "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c))
+    d.text(xy, plain, font=font, fill=fill, anchor="mm", stroke_width=int(size >= 16))
+    left = xy[0] - font.getlength(plain) / 2
+    for i, c in enumerate(text):
+        if c in "ÁÉÍÓÚ":
+            x = left + font.getlength(plain[:i]) + font.getlength(plain[i]) / 2
+            y = xy[1] + font.getbbox(plain[i], anchor="mm")[1] - max(2, round(size * 0.0625))
+            d.line(
+                (x - size * 0.04, y, x + size * 0.095, y - max(2, round(size * 0.11))),
+                fill=fill,
+                width=max(2, round(size * 0.075)),
+            )
 
 
 def shop(d, names):
-    courses(d, (204, 193, 175), 128, 64, 2, 6, False)
+    # Atlas vertical con bandas sin letras compartidas entre los módulos.
     for i, (name, small, color) in enumerate(names):
         y = i * 256
         d.rectangle((5, y + 32, 507, y + 251), fill="#443f38")
@@ -126,9 +161,10 @@ def surface(name):
     if name in ("brick", "ochre", "ivory"):
         facade(d, name)
     elif name == "shops":
-        shop(d, [("LA TAHONA", "PAN Y DULCES", "#843b32"), ("CAFÉ DEL SUR", "DESAYUNOS", "#245348")])
-    elif name == "stores":
-        shop(d, [("LA ESQUINA", "LIBROS Y PAPEL", "#2c435d"), ("ALAMEDA", "FLORES", "#986844")])
+        im = Image.new("RGB", (512, 256 * SHOP_ROWS), "#cdc1af")
+        d = ImageDraw.Draw(im)
+        records = commercial_catalogue()
+        shop(d, [(s["name"], s["subtitle"], s["color"]) for s in records])
     elif name == "entry":
         courses(d, (218, 209, 187), 128, 64, 2, 5, False)
         for i in range(2):
@@ -206,7 +242,6 @@ def textures():
             "ochre",
             "ivory",
             "shops",
-            "stores",
             "entry",
             "roof",
             "plaza",

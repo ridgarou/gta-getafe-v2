@@ -15,7 +15,7 @@ from .core import IGN_CREDIT, OSM_CREDIT, ROOT, Invalid, canonical, digest, log,
 from .geo import pieces
 from .glb import GLB, verify
 from .ground import Ground
-from .materials import textures
+from .materials import SHOP_FILE, textures
 from .mesh import Mesh
 from .street import Decor
 from .walk import STEP, raster
@@ -36,9 +36,14 @@ MODULES = [
 ]
 
 
-def code_fingerprint():
+def code_fingerprint(*, geometry_only=False):
     base = Path(__file__).parent
-    return digest(canonical({name: sha(base / f"{name}.py") for name in MODULES}))
+    sources = {name: sha(base / f"{name}.py") for name in MODULES}
+    # El orden y los nombres de las superficies sí afectan a los lotes. La rotulación,
+    # en cambio, se aplica al recrear las texturas en el empaquetado del GLB.
+    if not geometry_only:
+        sources["shops"] = sha(SHOP_FILE)
+    return digest(canonical(sources))
 
 
 def pack(layers):
@@ -165,7 +170,7 @@ def dependency_index(world, terrain, manual):
         canonical(
             [
                 VERSION,
-                code_fingerprint(),
+                code_fingerprint(geometry_only=True),
                 r.seed,
                 r.origin,
                 r.bounds,

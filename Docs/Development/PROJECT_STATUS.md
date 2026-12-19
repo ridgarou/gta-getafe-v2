@@ -1,5 +1,11 @@
 # Estado verificable del proyecto
 
+## CP-005 · 19 de diciembre de 2026, 12:25 UTC
+
+G05.1 activo, fase 1 en `feature/distribucion-tecnica`. [090ad9b](https://github.com/ridgarou/gta-getafe-v2/commit/090ad9b) incorporó el Asset Manager. Se verifican seis entradas tras añadir `Assets/Original/comercios.json`. Se corrigió el texto acentuado, se separaron ocho escaparates ficticios y se detalló el acceso del Hospitalillo según la vista de 2005. VR-0001 y VR-0002 siguen solicitadas.
+
+La escena de CP-001 queda como referencia anterior. La nueva tiene SHA-256 `5f3f6fdf957475c7dfef9ed9807610b396440cd88e67751dda571b9bc2b0c87e`, 76.356.520 bytes, 885.563 triángulos, 16 materiales y 298 mallas confirmadas en Blender 5.2.6 LTS. Validador glTF sin advertencias ni errores. El control de cinco paradas recorrió 1.523,80 m. El HTML tiene SHA-256 `3f5a7512a0433a97eebc98cb7d635f7296a5be8b1ef8d09dd37262a1eb279170`. Comprobar el resultado de los nuevos renders, las pruebas de navegador y la construcción de los paquetes antes de publicarlos.
+
 ## CP-004 · 19 de diciembre de 2026, 12:16 UTC
 
 G01 completado. G05.1 sigue activo. Fase 1 en `feature/distribucion-tecnica` sobre [26d17b9](https://github.com/ridgarou/gta-getafe-v2/commit/26d17b9c6e748aa931a9713b3ae1ae8a1519ce54). La [PR #11](https://github.com/ridgarou/gta-getafe-v2/pull/11) pasó la [ejecución 50486174344](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50486174344) en 78a2162. El checkout limpio validó 33 pruebas Python, once de Node y la coherencia de los documentos. Las consultas de npm audit y pip-audit sobre las versiones fijadas no encontraron vulnerabilidades conocidas. Sin cambios en la región, el HTML o las solicitudes desde CP-003. Sigue pendiente empaquetar y volver a descargar los archivos públicos.

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "usage": "fictional",
+  "description": "Nombres de ambientación para el piloto. Sin asignación ni correspondencia declarada con locales reales.",
+  "facades": [
+    {"id":"pan","name":"LA TAHONA","subtitle":"PAN Y DULCES","color":"#843b32"},
+    {"id":"cafe","name":"CAFÉ DEL SUR","subtitle":"DESAYUNOS","color":"#245348"},
+    {"id":"libros","name":"LA ESQUINA","subtitle":"LIBROS Y PAPEL","color":"#2c435d"},
+    {"id":"flores","name":"ALAMEDA","subtitle":"FLORES","color":"#986844"},
+    {"id":"bici","name":"RADIO 28","subtitle":"TALLER DE BICICLETAS","color":"#865035"},
+    {"id":"ropa","name":"HILO DE ABRIL","subtitle":"ARREGLOS","color":"#684460"},
+    {"id":"musica","name":"SURCO 33","subtitle":"MÚSICA Y DISCOS","color":"#473739"},
+    {"id":"hogar","name":"CLARO DE LUNA","subtitle":"DECORACIÓN","color":"#416c7a"}
+  ]
+}

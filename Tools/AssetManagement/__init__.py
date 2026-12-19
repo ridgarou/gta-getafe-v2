@@ -10,6 +10,7 @@ from WorldBuilder.core import ROOT, Invalid, Region, digest, read, save, sha, wr
 MODES = {"original", "redistributable", "compiled-only", "individual", "account", "prohibited"}
 ALLOWED = {"original", "redistributable"}
 PUBLIC = {
+    "comercios-centro": ("Assets/Original/comercios.json", "LicenseRef-Project"),
     "osm-centro": ("sources/getafe-centro/osm.json", "ODbL-1.0"),
     "mdt05-centro": ("sources/getafe-centro/mdt.tif", "CC-BY-4.0"),
     "hitos-centro": ("Assets/Original/getafe-centro.json", "LicenseRef-Project"),
