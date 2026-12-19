@@ -10,6 +10,10 @@ Un generador geográfico y un primer recorrido interactivo por el centro de Geta
 
 ## Pasear por el Centro
 
+**[Descargar el visor HTML · 27,25 MB](https://github.com/ridgarou/gta-getafe-v2/releases/download/v0.1.0-alpha.1/Getafe-Centro.html)** · [Mapa y GLB](https://github.com/ridgarou/gta-getafe-v2/releases/download/v0.1.0-alpha.1/Getafe-Mapa.zip) · [Sumas SHA-256](https://github.com/ridgarou/gta-getafe-v2/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt) · [Versión técnica completa](https://github.com/ridgarou/gta-getafe-v2/releases/tag/v0.1.0-alpha.1)
+
+Solo necesita el HTML para iniciar el paseo. Guarde el archivo y compare el resultado de `Get-FileHash .\Getafe-Centro.html -Algorithm SHA256` en PowerShell con el [registro de la entrega](Docs/Development/LAST_TECHNICAL_RELEASE.json).
+
 El visor HTML reúne la escena 3D y sus datos en un documento local. Abra `Getafe-Centro.html` con un navegador moderno y WebGL 2. Puede caminar con **WASD**, mirar arrastrando, correr con **Mayús**, cambiar de cámara con **V**, abrir el mapa con **M** e iniciar **Postales del Centro** con **R**. La ruta visita la plaza de la Constitución, calle Madrid, Hospitalillo de San José, catedral de la Magdalena y teatro Federico García Lorca. [Controles y prueba sin conexión](Docs/Gameplay/PASEO.md).
 
 | Piloto de 1 km² | Qué representa |

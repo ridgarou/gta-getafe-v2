@@ -1,0 +1,56 @@
+{
+  "version": "v0.1.0-alpha.1",
+  "commit": "70d1f8aef4e0dffce7e0024d0014bd2e33a399b5",
+  "published_at": "2026-12-19T17:33:17Z",
+  "prerelease": true,
+  "assets": {
+    "CHANGELOG.md": {
+      "bytes": 2561,
+      "sha256": "7ad3a68da8e18bb0a9e8df1b6bf3220e0aba6d8685b79b0f67a4de9c00933d3b"
+    },
+    "Calidad.json": {
+      "bytes": 1559,
+      "sha256": "a8ae07ac50f19a880fd4d1cb2a94d14547f810125933c837c65f04e6db280bf6"
+    },
+    "Getafe-Centro.html": {
+      "bytes": 27251334,
+      "sha256": "3f5a7512a0433a97eebc98cb7d635f7296a5be8b1ef8d09dd37262a1eb279170"
+    },
+    "Getafe-Centro.png": {
+      "bytes": 786157,
+      "sha256": "d0e6064001019c6979f4d44eb8ae3c0eb3161f02c409f13e77d9877c3c4b65b5"
+    },
+    "Getafe-Fuentes.zip": {
+      "bytes": 345530,
+      "sha256": "e8c10fc6d1d687231cc98b676c9eb38d65b424971151ca88a606bedab9684eb2"
+    },
+    "Getafe-Mapa.zip": {
+      "bytes": 19578003,
+      "sha256": "97cb4ac5141087314b33249a522732f92e854f00d28803a6fb40d2b682cd7fb1"
+    },
+    "Getafe-Vistas.zip": {
+      "bytes": 25983465,
+      "sha256": "41d686aea1793e39206a214ba36a5f29c4ffc7e7a027b0fd3368003d31bfcbce"
+    },
+    "INSTRUCCIONES.md": {
+      "bytes": 5736,
+      "sha256": "8dcdea9144c9e833547455540fffcba4d9ab45990a115467ec91b87eebd5775c"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 906,
+      "sha256": "b3032a426097c26ea183dac5f67479463bd760e7e4efcbf8fe87b905404a68a2"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "bytes": 2750,
+      "sha256": "000a031feddb1ed6acd985ea0b6c4594ccac6f65cce1f60bc455febfbd743bdc"
+    },
+    "getafe.py": {
+      "bytes": 13193,
+      "sha256": "5823434d637ca73f4d38e3fdaef86ad0ec97549364929330ec76a4b39fbdcacb"
+    },
+    "manifest.json": {
+      "bytes": 6293,
+      "sha256": "0002be7e899f8c43db1d06011b29915aef80e2e3dea0b5d8ea3d5eff185cc650"
+    }
+  }
+}

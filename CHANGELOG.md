@@ -1,6 +1,10 @@
 # Registro de cambios
 
-## v0.1.0-alpha.1 · Getafe World Builder
+## Seguimiento de la publicación
+
+El verificador de recuperación coteja la etiqueta, el inventario de GitHub y la descarga local si existe. Tres solicitudes de referencia recibieron contexto visual. Se detectó una orientación incorrecta de la puerta del Hospitalillo en alpha.1.
+
+## [v0.1.0-alpha.1](https://github.com/ridgarou/gta-getafe-v2/releases/tag/v0.1.0-alpha.1) · 19 de diciembre de 2026 · Getafe World Builder
 
 Primera entrega técnica del generador, el visor sin conexión y los paquetes del Centro.
 

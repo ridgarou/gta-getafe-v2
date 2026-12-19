@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+from Scripts.checkpoint import check_download
 from Tools.Packaging import getafe
 from Tools.Packaging.package import make_zip, public_manifest
 from WorldBuilder.core import digest
@@ -81,6 +82,29 @@ class Distribution(unittest.TestCase):
             self.assertTrue((self.cache / "Getafe-Mapa.zip").is_file())
             with self.assertRaises(ValueError):
                 getafe.download(self.cache, "v1.0.0", ["mapa"], None)
+
+    def test_checkpoint_matches_public_files_and_rejects_tampering(self):
+        record = {
+            "version": self.tag,
+            "commit": self.manifest["commit"],
+            "assets": {
+                p.name: {"sha256": getafe.sha(p), "bytes": p.stat().st_size} for p in self.src.iterdir()
+            },
+        }
+        folder = self.root / ".world/downloads" / self.tag
+        folder.parent.mkdir(parents=True)
+        self.src.rename(folder)
+        self.assertEqual(check_download(self.root, record), "verificada")
+        path = folder / "Getafe-Centro.html"
+        previous = path.read_bytes()
+        path.write_bytes(b"X" * len(previous))
+        with self.assertRaisesRegex(ValueError, "verificación local"):
+            check_download(self.root, record)
+        self.assertEqual(path.read_bytes(), b"X" * len(previous))
+        path.write_bytes(previous)
+        record["assets"]["Getafe-Centro.html"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "contradice"):
+            check_download(self.root, record)
 
     def test_wrong_trust_anchor_or_incomplete_list(self):
         with self.assertRaises(ValueError):
