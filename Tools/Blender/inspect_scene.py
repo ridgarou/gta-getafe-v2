@@ -1,6 +1,7 @@
 """blender -b -t 2 -noaudio -P Tools/Blender/inspect_scene.py -- <scene.glb> [salida] [vistas]."""
 
 import argparse
+import hashlib
 import json
 import math
 import sys
@@ -115,6 +116,39 @@ for record in json.loads(path.with_name("landmarks.json").read_text(encoding="ut
         0,
     )
 
+
+# Pares de control independientes de la versión de landmarks.json. Metros locales.
+# La misma cámara en las dos mallas evita confundir el giro de la puerta con el de la vista.
+def street_camera(x, y, u, v, h, lens):
+    return ((x, y, height(x, y) + 1.8), (u, v, height(u, v) + h), lens, 0)
+
+
+views.update(
+    {
+        "portada": street_camera(103.8, 5.2, 115.43, -0.73, 4.65, 20),
+        "esquina": street_camera(106, 9.6, 117.3, 0.1, 4.2, 21),
+        "lateral": street_camera(124, 5.3, 116.53, 1.75, 4.1, 17),
+        "cruce": street_camera(81.2, 15.2, 74.872, 28.137, 6.18, 17.5),
+        "eje": street_camera(41, -41, 66, -4.4, 3.8, 24),
+        "hacia-plaza": street_camera(35, -49.5, 11.98, -83.3, 3.4, 24),
+        "soportales": street_camera(8.2, -101, -23.7, -94.1, 9.8, 19),
+        "jardines": ((24.5, -120.5, height(0, -95) + 32), (-8, -101, height(-8, -101) + 2.4), 27, 0),
+    }
+)
+
+
+def digest(source):
+    with source.open("rb") as file:
+        return hashlib.file_digest(file, "sha256").hexdigest()
+
+
+receipt = {
+    "engine": "Blender " + bpy.app.version_string + " · Cycles",
+    "scene": digest(path),
+    "width": args.width,
+    "samples": args.samples,
+    "frames": {},
+}
 for view in args.views:
     eye, target, lens, ortho = views[view]
     cam.location = eye
@@ -124,8 +158,33 @@ for view in args.views:
         cam.data.ortho_scale = ortho
     cam.data.lens = lens
     light = Vector((-8, -6, 9) if view == "magdalena" else (7, -6, 9))
+    comparison = view in {
+        "portada",
+        "esquina",
+        "lateral",
+        "cruce",
+        "eje",
+        "hacia-plaza",
+        "soportales",
+        "jardines",
+    }
+    if view in {"portada", "esquina", "lateral"}:
+        # Luz desde el lado de calle Madrid para leer la portada sin contraluz.
+        light = Vector((-6, 3, 10))
+    scene.view_settings.exposure = -0.36 if comparison else -0.59
+    bg.inputs["Strength"].default_value = 0.39 if comparison else 0.22
     sun.rotation_euler = (-light).to_track_quat("-Z", "Y").to_euler()
     scene.render.filepath = str(args.out / (view + ".png"))
     bpy.ops.render.render(write_still=True)
+    receipt["frames"][view] = {
+        "camera": [eye, target, lens, ortho],
+        "light": list(light),
+        "exposure": scene.view_settings.exposure,
+        "sky": bg.inputs["Strength"].default_value,
+        "sha256": digest(Path(scene.render.filepath)),
+    }
+(args.out / "render.json").write_text(
+    json.dumps(receipt, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8"
+)
 if args.save:
     bpy.ops.wm.save_as_mainfile(filepath=str(args.out / "Getafe.blend"), compress=True)

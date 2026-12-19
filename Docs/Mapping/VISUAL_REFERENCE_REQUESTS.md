@@ -4,11 +4,13 @@ Ruta única por el Centro. Se puede empezar en la plaza, seguir por calle Madrid
 
 | ID | Estado | Alta y petición | Recepción | Prioridad | Objetivo, tarea | Resultado y nivel actual |
 |---|---|---|---|---|---|---|
-| VR-0001 | Received | 2026-12-19 | 2026-12-19 | Alta | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | B provisional. Corregir el frente y cotejarlo con una vista propia si está disponible |
-| VR-0002 | Received | 2026-12-19 | 2026-12-19 | Alta | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | C provisional. Verificar el eje peatonal, bajos y encuentro con Leganés |
-| VR-0003 | Received | 2026-12-19 | 2026-12-19 | Media | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | B provisional. Revisar acceso, fuente y jardines |
+| VR-0001 | Implemented | 2026-12-19 | 2026-12-19 | Alta | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | B provisional. Portal en el frente corto, ala y colisión corregidas. Falta contraste opcional |
+| VR-0002 | Implemented | 2026-12-19 | 2026-12-19 | Alta | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | B provisional en el tramo. Canal, bancos, terrazas, mirador, toldos y bajos revisados |
+| VR-0003 | Implemented | 2026-12-19 | 2026-12-19 | Media | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | B provisional. Acceso despejado, vaso cuadrado y jardines cartografiados |
 
 El 19 de diciembre de 2026 se recibieron las tres series, con imágenes a pie de calle de mayo de 2025 y vistas aéreas del servicio de Google. Permiten entender qué zonas señala el titular. Hay perspectivas repetidas, oclusiones y rótulos superpuestos. No se acredita la situación de diciembre de 2026. Se excluyen del repositorio, mediciones, texturas, modelos derivados y distribuciones. Se mantienen los [criterios de licencias](../Licensing/README.md). Las modificaciones se fundamentan en OSM, MDT05, [referencias de procedencia conocida](../../WorldData/references/centro.json) y diseño propio.
+
+El 19 de diciembre pasaron de `Received` a `Implemented` tras regenerar la malla, verificar la colisión, recorrer las cinco etapas y revisar perspectivas equivalentes en Blender. Ver [#18](https://github.com/ridgarou/gta-getafe-v2/pull/18) e [informe de comparación](FidelityReports/PORTADA.md). El estado refleja los cambios propios y conserva pendiente la comprobación de la realidad actual. No otorga permisos sobre el material recibido.
 
 **Solo queda una petición opcional de contraste**, en VR-0001. Las descripciones siguientes conservan la trazabilidad del recorrido original. No hacen falta más capturas de Google ni repetir la serie.
 

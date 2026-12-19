@@ -6,7 +6,8 @@ import random
 import shapely as sh
 from shapely import Point
 
-from .core import digest
+from . import streetscape
+from .core import Invalid, digest
 from .mesh import Frame
 
 METAL = "373f40"
@@ -130,32 +131,33 @@ def street_prop(f, t, seed):
         f.cylinder(0, 0, 0.64, 0.094, 0.046, "dacf9d", n=8)
 
 
-def plaza(f):
-    # Posiciones aproximadas de jardineras de acero y dos hileras de luz, según referencias.
-    for y in (-10.9, 10.6):
-        f.box(0, y, -0.32, 11, 0.84, 0.68, "985933")
-        f.box(0, y, 0.36, 10.82, 0.74, 0.05, "57783a")
-        for dx in (-5.85, 5.85):
-            lamp(f.sub(dx, y))
-        for dx in (-2.8, 2.8):
-            bench(f.sub(dx, y + (0.97 if y < 0 else -0.97), 0, 180 if y < 0 else 0))
-    palm(f.sub(4.2, 10.65))
-
-
 class Decor:
     def __init__(self, world, terrain, manual):
         self.terrain = terrain
         self.props = []
         self.hulls = sh.STRtree([b.shape for b in world.of("building")])
-        self.special = manual
+        plaza = manual.get("plaza", {})
+        self.gardens = {}
         for f in world.of("prop"):
             if f.tags.get("highway") == "crossing":
                 continue
-            self.props.append((f.shape, f.tags, int(digest(f.id.encode())[:7], 16), "osm"))
-        for f in world.of("road"):
+            style = "osm"
+            if f.id == plaza.get("fountain") and f.tags.get("amenity") == "fountain":
+                style = "basin"
+            elif f.id == plaza.get("palm") and f.tags.get("natural") == "tree":
+                style = "palm"
+            self.props.append((f.shape, f.tags, int(digest(f.id.encode())[:7], 16), style))
+        roads = world.of("road")
+        axis = None
+        if plan := manual.get("promenade"):
+            axis = streetscape.Promenade(roads, plan)
+            self.place_promenade(axis)
+        for f in roads:
             if f.tags.get("name") not in manual.get("avenues", []) or f.tags["highway"] != "pedestrian":
                 continue
             for s in range(7, int(f.shape.length), 14):
+                if axis and f.id == plan["id"] and s < axis.length + 9:
+                    continue
                 a = f.shape.interpolate(s)
                 b = f.shape.interpolate(s + 1)
                 angle = math.atan2(b.y - a.y, b.x - a.x)
@@ -171,10 +173,48 @@ class Decor:
                         else {"natural": "tree"}
                     )
                     self.props.append((q, tags, s * 10 + side, "design"))
-        for square in world.of("square"):
-            if manual.get("squares", {}).get(square.id) == "constitucion":
-                self.props.append((Point(-5, -101), {}, 0, "plaza"))
+        if plaza:
+            self.place_square(world, plaza)
         self.tree = sh.STRtree([p[0] for p in self.props])
+
+    def place_promenade(self, axis):
+        slots = {
+            "trees": ("trim", 2.0),
+            "lamps": ("lantern", 1.14),
+            "benches": ("benches", 1.06),
+            "terraces": ("terrace", 1.55),
+            "prunus": ("prunus", 1.82),
+        }
+        for key, (kind, gap) in slots.items():
+            for i, (s, r) in enumerate(axis.plan[key]):
+                p = axis.point(s, r, access=key == "prunus")
+                if len(self.hulls.query(p, predicate="dwithin", distance=gap)):
+                    raise Invalid(f"Revisar el retranqueo de {key} en el metro {s}")
+                tags = {"turn": axis.angle + (180 if r > 0 else 0)}
+                if key == "benches":
+                    tags["amenity"] = "bench"
+                self.props.append((p, tags, i, kind))
+
+    def place_square(self, world, plan):
+        square = next((f.shape for f in world.of("square") if f.id == plan["id"]), None)
+        fixtures = {kind: p for p, _, _, kind in self.props if kind in {"basin", "palm"}}
+        if square is None or len(fixtures) != 2 or not all(square.contains(p) for p in fixtures.values()):
+            raise Invalid("Revisar el recinto, fuente y arbolado de la plaza")
+        self.gardens = {f.id: f.shape for f in world.of("green") if f.id in plan["gardens"]}
+        if len(self.gardens) != len(plan["gardens"]):
+            raise Invalid("Han cambiado los jardines de la plaza")
+        for key, g in self.gardens.items():
+            if not square.covers(g) or g.geom_type != "Polygon" or g.buffer(-0.2).is_empty:
+                raise Invalid("Revisar el borde del jardín " + key)
+            self.props.append((g.representative_point(), {"garden": key}, 0, "garden"))
+        for key in ["lamps", "trees", "benches", "shrubs"]:
+            for index, (x, y, *angle) in enumerate(plan[key]):
+                p = Point(x, y)
+                inside = any(g.covers(p) for g in self.gardens.values())
+                if not square.contains(p) or inside != (key == "shrubs"):
+                    raise Invalid("Revisar mobiliario de la plaza " + key)
+                tags = {"amenity": "bench", "turn": angle[0]} if key == "benches" else {}
+                self.props.append((p, tags, index, key))
 
     def cell(self, m, rect):
         for i in sorted(self.tree.query(rect, predicate="covers")):
@@ -182,8 +222,29 @@ class Decor:
             if p.x == rect.bounds[2] or p.y == rect.bounds[3]:
                 continue
             f = Frame(m, (p.x, p.y), z=self.terrain.at(p.x, p.y))
-            if source == "plaza":
-                plaza(f)
+            if source in ("trim", "prunus"):
+                streetscape.street_tree(f, seed, source == "prunus")
+            elif source == "lantern":
+                streetscape.lantern(f.sub(0, 0, turn=t["turn"]), seed % 3 != 1)
+            elif source == "terrace":
+                streetscape.terrace(f.sub(0, 0, turn=t["turn"]), seed)
+            elif source == "garden":
+                streetscape.bed(m, self.gardens[t["garden"]], self.terrain)
+            elif source == "basin":
+                streetscape.basin(f)
+            elif source == "palm":
+                palm(f)
+                f.cylinder(0, 0, -0.15, 1.43, 0.42, "948878", n=18)
+                f.cylinder(0, 0, 0.27, 1.47, 0.12, "d1c4aa", n=18)
+                f.cylinder(0, 0, 0.39, 1.08, 0.02, "776545", n=18)
+            elif source == "lamps":
+                streetscape.cluster_light(f)
+            elif source == "trees":
+                tree(f, seed, 2.52)
+            elif source == "shrubs":
+                streetscape.canopy(f, seed, 0.91, 0.85, 1.04, cool=True, trim=True)
+            elif source == "benches":
+                bench(f.sub(0, 0, turn=t["turn"]))
             elif source == "design" and t.get("highway"):
                 lamp(f, True)
             elif source == "design":

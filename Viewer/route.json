@@ -4,7 +4,7 @@
   "stops": [
     {"id":"plaza","name":"Plaza de la Constitución","short":"La plaza","xy":[-13,-96],"look":[-25,-95,7],"radius":4.5,"story":"Busca la torre blanca del Ayuntamiento. En la fachada, el vidrio azul interrumpe dos hileras de ventanas."},
     {"id":"madrid","name":"Calle Madrid","short":"Calle Madrid","xy":[41,-41],"look":[61,-10,3.8],"radius":5,"story":"El eje peatonal combina balcones de hierro, toldos y bajos comerciales. Los nombres de los escaparates son ficticios."},
-    {"id":"hospital","name":"Hospitalillo de San José","short":"Hospitalillo","xy":[114,8],"look":[119,0,4],"radius":4,"story":"La puerta de arco y el balcón de forja forman el frente estrecho del edificio. El modelo conserva el patio interior."},
+    {"id":"hospital","name":"Hospitalillo de San José","short":"Hospitalillo","xy":[103.8,5.2],"look":[115.435,-0.727,4.65],"radius":3.5,"story":"El arco de ladrillo, la puerta de madera y el balcón de forja miran hacia calle Madrid. Al doblar la esquina se ve el ala larga del antiguo hospital."},
     {"id":"magdalena","name":"Catedral de la Magdalena","short":"La catedral","xy":[181,-249],"look":[218,-248,15],"radius":6,"story":"El campanario combina ladrillo, paños claros y un chapitel oscuro sobre la portada occidental."},
     {"id":"lorca","name":"Teatro Federico García Lorca","short":"El teatro","xy":[-22,410],"look":[-12,422,6],"radius":5,"story":"La fachada escalonada se reconoce por sus molduras circulares y el volumen de entrada a la derecha."}
   ]
