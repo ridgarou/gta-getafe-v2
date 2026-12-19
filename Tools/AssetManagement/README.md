@@ -7,11 +7,12 @@ python -m Tools.AssetManagement list
 python -m Tools.AssetManagement check
 python -m Tools.AssetManagement fetch
 python -m Tools.AssetManagement fetch --offline --sources RUTA
+python -m Tools.AssetManagement fetch --snapshot
 python -m Tools.AssetManagement verify
 python -m Tools.AssetManagement install
 ```
 
-`check` comprueba el contrato, recetas, referencias y avisos en un checkout sin GIS. Elige una de las dos formas de `fetch`. La primera reutiliza la caché o descarga solo desde los servicios fijados en World Builder. La segunda carga los dos archivos verificados de una carpeta local. `verify` exige también esos bytes. La instalación crea recursos por ID y versión y actualiza `.world/installed/active.json` después de comprobar todos los hashes. Puede repetirse sin reescribir los elementos iguales. El generador usa las entradas originales revisadas y la caché, sin obligar a instalar una segunda copia.
+`check` comprueba el contrato, recetas, referencias y avisos en un checkout sin GIS. Elige una de las tres formas de `fetch`. La primera reutiliza la caché o descarga solo desde los servicios fijados en World Builder. La segunda carga los dos archivos verificados de una carpeta local. La tercera comprueba la [instantánea](../../WorldData/manifests/getafe-centro.snapshot.json) de la versión técnica de fuentes, descarga solo lo que falte y recupera las dos entradas para CI. El ZIP se conserva en `.world/archives` para posteriores repeticiones con `fetch --snapshot --offline`. Se cotejan su tamaño, SHA-256, inventario, hashes internos, consulta, EPSG y cotas antes de aceptar la cartografía. `verify` exige también esos bytes. La instalación crea recursos por ID y versión y actualiza `.world/installed/active.json` después de comprobar todos los hashes. Puede repetirse sin reescribir los elementos iguales. El generador usa las entradas originales revisadas y la caché, sin obligar a instalar una segunda copia.
 
 | Modalidad | Tratamiento |
 |---|---|
