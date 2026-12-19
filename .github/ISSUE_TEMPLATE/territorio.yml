@@ -1,0 +1,23 @@
+name: Mejora de Getafe
+description: Proponer una corrección geográfica o visual con procedencia documentada
+labels: ["area:gis"]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Barrio, calle, ID de modelo o referencia VR
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: Diferencia observada, fecha y forma de comprobar la corrección
+    validations:
+      required: true
+  - type: textarea
+    id: rights
+    attributes:
+      label: Fuente, licencia y permisos disponibles
+      description: No envíes fotos privadas, capturas de Street View, información sensible ni logotipos. Usa enlaces autorizados.
+    validations:
+      required: true
