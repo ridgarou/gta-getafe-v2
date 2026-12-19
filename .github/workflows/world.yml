@@ -1,0 +1,40 @@
+name: Piloto geográfico
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'WorldBuilder/**'
+      - 'WorldData/**'
+      - 'Viewer/**'
+      - 'Assets/**'
+      - 'Tools/AssetManagement/**'
+      - 'Tools/Packaging/**'
+      - 'Docs/Mapping/FidelityReports/**'
+      - 'Scripts/build_pilot.sh'
+      - '.github/workflows/world.yml'
+      - '.github/workflows/stage.yml'
+permissions:
+  contents: read
+concurrency:
+  group: getafe-real
+  cancel-in-progress: false
+
+jobs:
+  acquire:
+    name: Reproducir Getafe Centro
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Reproducir el piloto y probar el paquete técnico completo
+        run: bash Scripts/build_pilot.sh

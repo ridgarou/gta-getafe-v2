@@ -1,0 +1,13 @@
+{
+  "region": "getafe-centro",
+  "municipality": "28065",
+  "slug": "GETAFE",
+  "dataset": "INSPIRE BU",
+  "attribution": "Dirección General del Catastro (Ministerio de Hacienda), autora y propietaria de la información",
+  "license": "https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf",
+  "catalog": "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/28/ES.SDGC.bu.atom_28.xml",
+  "updated": "2026-08-21T00:00:00Z",
+  "acquired": "2026-12-19",
+  "sha256": "ea960f1be188ae4ead79b8a8612604c8d079f06c56ebe7d9d434ab22733ecaa8",
+  "usage": "local-analysis"
+}

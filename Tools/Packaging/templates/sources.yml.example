@@ -1,0 +1,61 @@
+name: Preparar fuentes del Centro
+on:
+  push:
+    branches:
+      - release/fuentes-centro-v1.0.0
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: preparar-fuentes-centro
+  cancel-in-progress: false
+
+jobs:
+  sources:
+    if: github.repository == 'ridgarou/gta-getafe-v2' && github.ref == 'refs/heads/release/fuentes-centro-v1.0.0'
+    name: Comprobar y depositar la instantánea en un borrador
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Exigir revisión probada de una rama propia y borrador sin adjuntos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=pull_request" > "$RUNNER_TEMP/runs.json"
+          jq -e --arg sha "$GITHUB_SHA" --arg repo "$GITHUB_REPOSITORY" '
+            [.workflow_runs[] | select(.head_sha==$sha and .head_repository.full_name==$repo)] as $runs |
+              ([$runs[].path] | index(".github/workflows/ci.yml") != null and index(".github/workflows/security.yml") != null) and
+              all($runs[]; .conclusion=="success")' "$RUNNER_TEMP/runs.json"
+          gh api "repos/$GITHUB_REPOSITORY/releases/489278488" |
+            jq -e '.tag_name=="fuentes-centro-v1.0.0" and .draft and .prerelease and .target_commitish=="5f15daf0e53ac61dc473eabbff3bedc37ac40ba2" and (.assets | length)==0'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: >-
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes
+          -r WorldBuilder/requirements.txt
+      - name: Contrastar la tabla OSM de regresión y completar el relieve con el IGN
+        run: |
+          python -m Tests.centro
+          python -m Tools.AssetManagement fetch
+      - name: Empaquetar solo los seis archivos revisados y probar la recuperación
+        run: |
+          python -m Tools.AssetManagement.snapshot
+          python -m Tools.AssetManagement fetch --snapshot --offline
+      - name: Comprobar el SHA aprobado y adjuntar sin reemplazar ni publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          zip=.world/archives/fuentes-centro-v1.0.0/Getafe-Fuentes.zip
+          echo "e8c10fc6d1d687231cc98b676c9eb38d65b424971151ca88a606bedab9684eb2  $zip" | sha256sum --check
+          gh api "repos/$GITHUB_REPOSITORY/releases/489278488" |
+            jq -e '.tag_name=="fuentes-centro-v1.0.0" and .draft and .prerelease and (.assets | length)==0'
+          gh release upload fuentes-centro-v1.0.0 "$zip" --repo "$GITHUB_REPOSITORY"

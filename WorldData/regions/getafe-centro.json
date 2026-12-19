@@ -1,0 +1,12 @@
+{
+  "id": "getafe-centro",
+  "title": "Getafe Centro",
+  "epsg": 25830,
+  "origin": [437800, 4462000, 625],
+  "bounds": [437300, 4461500, 438300, 4462500],
+  "cell": 100,
+  "seed": 28065,
+  "osm_date": "2026-12-19T06:00:00Z",
+  "dtm": "Elevacion25830_5",
+  "overrides": "getafe-centro"
+}

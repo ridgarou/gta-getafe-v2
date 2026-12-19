@@ -1,0 +1,24 @@
+name: Informar de un fallo
+description: Error reproducible del generador, visor, instalador o juego
+title: "[Fallo] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Para vulnerabilidades utiliza SECURITY.md. Evita rutas personales, credenciales y fotografías de terceros.
+  - type: input
+    id: version
+    attributes:
+      label: Versión o commit, plataforma y herramientas
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Pasos, resultado observado y resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Zona, hashes y evidencia sin datos sensibles

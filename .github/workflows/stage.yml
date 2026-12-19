@@ -1,0 +1,54 @@
+name: Preparar borrador técnico
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: SHA de main aprobado para la versión
+        required: true
+        type: string
+  push:
+    branches: [release/v0.1.0-alpha.1]
+
+permissions: {}
+concurrency:
+  group: getafe-stage
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: >-
+      github.repository == 'ridgarou/gta-getafe-v2' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.expected_sha == github.sha)
+      || (github.event_name == 'push' && github.ref == 'refs/heads/release/v0.1.0-alpha.1'))
+    name: Comprobar main y subir los adjuntos al borrador
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+    steps:
+      - name: Exigir el SHA vigente de main antes de ejecutar el código
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$GITHUB_SHA"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Reproducir el piloto y probar el paquete técnico completo
+        run: bash Scripts/build_pilot.sh
+      - name: Preparar borrador desde una revisión integrada con pruebas aprobadas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m Tools.Packaging.publish stage
+          cat .world/release/SHA256SUMS.txt
+          cat .world/release/manifest.json
