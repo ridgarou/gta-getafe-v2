@@ -114,8 +114,9 @@ def make_zip(path, entries):
     return hashes
 
 
-def collect_gallery(work, model, viewer, notices):
-    record = read(ROOT / "Docs/Mapping/FidelityReports/v0.1.0-alpha.1.json")
+def collect_gallery(model, viewer, notices):
+    report = ROOT / "Docs/Mapping/FidelityReports"
+    record = read(report / "v0.1.0-alpha.1.json")
     require(
         model["files"]["scene.glb"] == record["glb"] and sha(viewer) == record["html"],
         "La galería pertenece a otro modelo o visor",
@@ -125,22 +126,23 @@ def collect_gallery(work, model, viewer, notices):
         "VISTAS.md": ROOT / "Docs/Mapping/FidelityReports/CENTRO.md",
         "evidencia.json": canonical(record) + b"\n",
     }
-    for check in ("smoke.json", "mobile-smoke.json"):
-        proof = read(safe_path(work, "shots-final/" + check))
+    require(record["version"] == TAG and len(record["browser"]) == 2, "Falta el historial de capturas")
+    require(record["credits"] == model["credits"], "La galería requiere los mismos créditos")
+    expected_views = ZIP_MEMBERS["Getafe-Vistas.zip"] - data.keys()
+    require(set(record["images"]) == expected_views, "Inventario de vistas diferente al revisado")
+    for mobile, proof in enumerate(record["browser"]):
         require(
-            proof == record["browser"][int(check.startswith("mobile-"))]
-            and proof["full_test"]
+            proof["full_test"]
             and proof["offline"]
             and not proof["page_errors"]
             and not proof["network_requests"]
             and proof["html"] == record["html"]
-            and proof["mobile_emulation"] == check.startswith("mobile-"),
+            and proof["mobile_emulation"] is bool(mobile),
             "Falta evidencia del visor",
         )
-    for name in sorted(ZIP_MEMBERS["Getafe-Vistas.zip"] - data.keys()):
+    for name in sorted(expected_views):
         group, leaf = name.split("/")
-        directory = {"Visor": "shots-final", "Blender": "gallery", "Antes": "renders-release"}[group]
-        p = safe_path(work, directory + "/" + leaf)
+        p = safe_path(report, "Centro/" + name)
         require(sha(p) == record["images"][name], "Cambio en vista revisada " + name)
         with Image.open(p) as picture:
             expected = (
@@ -211,7 +213,7 @@ def prepare(work, stage, commit, with_gallery):
         "getafe.py": ROOT / "Tools/Packaging/getafe.py",
     }
     if with_gallery:
-        archives["Getafe-Vistas.zip"] = collect_gallery(work, model, viewer, common)
+        archives["Getafe-Vistas.zip"] = collect_gallery(model, viewer, common)
         flat["Getafe-Centro.png"] = archives["Getafe-Vistas.zip"]["Visor/plaza.png"]
     for name, src in flat.items():
         require(src.is_file() and not src.is_symlink(), "Adjunto ausente o inseguro")
