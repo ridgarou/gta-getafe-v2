@@ -1,5 +1,30 @@
 # Estado verificable del proyecto
 
+## CP-003 · 19 de diciembre de 2026, 12:08 UTC
+
+G05.1 activo en el hilo y catálogo, fase 1. `feature/continuidad` sobre [88ad303](https://github.com/ridgarou/gta-getafe-v2/commit/88ad3030c21bac92de52a322f5967323ab2e9ead), una copia de trabajo. [PR #10](https://github.com/ridgarou/gta-getafe-v2/pull/10) integrada tras [CI 50485059270](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50485059270) correcta en 402705f. Sin release todavía. Siete issues abiertas. #1–3 para distribución del piloto, #4 requiere Unreal, [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) registra las dos solicitudes visuales, #6 mantiene abierta la licencia propia y #7 requiere Windows.
+
+El inventario de `Scripts/checkpoint.py` consultó las cinco ramas, PR, issues, hitos, ejecuciones, releases y artefactos, verificó las dos entradas de caché, los diez ficheros del modelo y el hash del HTML. Se conservan las evidencias de CP-001 y CP-002. Se está consolidando la especificación, reglas y documentación. Falta preparar y validar la distribución técnica. El primer paso se mantiene en [NEXT_STEPS](NEXT_STEPS.md).
+
+### Cobertura territorial
+
+| Región | Datos y generación | Modelos y referencias |
+|---|---|---|
+| Centro, ventana piloto | 1 km² a escala métrica, 100 celdas, 33,4555 km de ejes con 159 nombres, 1.511 huellas, 63 partes, 117 patios | Ayuntamiento, catedral, Hospitalillo y teatro específicos provisionales. 12 referencias históricas, 124 puntos comerciales, ninguna fachada actual certificada |
+| Juan de la Cierva | Sin región propia | Pendiente |
+| Las Margaritas | Sin región propia | Pendiente |
+| La Alhóndiga | Sin región propia | Pendiente |
+| San Isidro | Sin región propia | Pendiente |
+| Getafe Norte | Sin región propia | Pendiente |
+| El Bercial | Sin región propia | Pendiente |
+| Sector III | Sin región propia | Pendiente |
+| Buenavista | Sin región propia | Pendiente |
+| Los Molinos | Sin región propia | Pendiente |
+| Perales del Río | Sin región propia | Pendiente |
+| Cerro de los Ángeles, polígonos, accesos, campo y río | Delimitación y fuentes pendientes | Pendiente |
+
+Esta matriz es de planificación. Una huella dentro del recorte no acredita cobertura de un barrio. El portal municipal de mapas de participación devolvió HTTP 503. Verificar límites antes de calcular porcentajes administrativos. Las limitaciones transversales se mantienen en [KNOWN_ISSUES](KNOWN_ISSUES.md).
+
 ## CP-002 · 19 de diciembre de 2026, 12:03 UTC
 
 G05.1 activo. Recuperación publicada en [42ff6ff](https://github.com/ridgarou/gta-getafe-v2/commit/42ff6ff41fcad1d699e2935d1461e18340054549). Comprobados el HTML de CP-001, el paseo y la interfaz táctil en Chromium 156.0.8078.79 desconectado. Se cargaron los dos documentos interceptados en 9,31 y 9,25 s en esta máquina. Movimiento, mapa, pausa y posición persistente pasaron en ambos ensayos. Cero peticiones externas y cero errores de página. Se añadieron cuatro pruebas de obstáculos y costes en `WorldBuilder/tests/test_walk.py`. Pasaron las 28 pruebas Python, Ruff y Prettier. Se incorporaron los tests JS en `ci.yml` y la apertura directa a `world.yml`. Pendiente contrastar el resultado remoto. Se han solicitado [dos grupos de vistas](../Mapping/VISUAL_REFERENCE_REQUESTS.md) para G07.
