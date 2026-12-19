@@ -4,6 +4,10 @@ Un generador geográfico y un primer recorrido interactivo por el centro de Geta
 
 [Descargas](https://github.com/ridgarou/gta-getafe-v2/releases) · [Estado y evidencias](Docs/Development/PROJECT_STATUS.md) · [Hoja de ruta](ROADMAP.md) · [Incidencias](https://github.com/ridgarou/gta-getafe-v2/issues) · [Pruebas](https://github.com/ridgarou/gta-getafe-v2/actions)
 
+[![Postales del Centro en el visor, frente al Ayuntamiento de Getafe](Docs/Mapping/FidelityReports/Centro/Visor/plaza.png)](Docs/Mapping/FidelityReports/Centro/README.md)
+
+[Galería de 22 vistas](Docs/Mapping/FidelityReports/Centro/README.md) · [Comparativa de fachadas](Docs/Mapping/FidelityReports/CENTRO.md) · [Instalación](Tools/Packaging/INSTRUCCIONES.md)
+
 ## Pasear por el Centro
 
 El visor HTML reúne la escena 3D y sus datos en un documento local. Abra `Getafe-Centro.html` con un navegador moderno y WebGL 2. Puede caminar con **WASD**, mirar arrastrando, correr con **Mayús**, cambiar de cámara con **V**, abrir el mapa con **M** e iniciar **Postales del Centro** con **R**. La ruta visita la plaza de la Constitución, calle Madrid, Hospitalillo de San José, catedral de la Magdalena y teatro Federico García Lorca. [Controles y prueba sin conexión](Docs/Gameplay/PASEO.md).
@@ -23,7 +27,7 @@ Con Python 3.12 y Node 24, desde la raíz y con un entorno virtual activado, eje
 
 ```bash
 python -m pip install --only-binary=:all: --require-hashes -r WorldBuilder/requirements.txt
-python -m WorldBuilder download
+python -m Tools.AssetManagement fetch --snapshot
 python -m WorldBuilder validate
 python -m WorldBuilder process
 python -m WorldBuilder generate
@@ -34,6 +38,8 @@ npm run validate --prefix Viewer
 npm run walk --prefix Viewer
 npm run build --prefix Viewer
 ```
+
+La [versión de fuentes del piloto](https://github.com/ridgarou/gta-getafe-v2/releases/tag/fuentes-centro-v1.0.0) evita depender de la disponibilidad de Overpass. Para consultar los proveedores originales usa `python -m WorldBuilder download` en una caché nueva.
 
 La escena está en `.world/output/getafe-centro/scene.glb` y el visor en `.world/viewer/Getafe-Centro.html`. Con las entradas ya descargadas puede usarse `python -m WorldBuilder download --offline --sources RUTA`. Un fallo de hash exige revisar la versión, sin desactivar las comprobaciones. Ver [adquisición, proyección, exportación y caché](Docs/Mapping/PILOT.md).
 

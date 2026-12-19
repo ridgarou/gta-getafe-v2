@@ -21,4 +21,5 @@ Primera entrega técnica del generador, el visor sin conexión y los paquetes de
 
 - CI de Python y JavaScript en GitHub Free, generación en workflow separado, acciones por SHA, políticas de almacenamiento, especificación consolidada y checkpoints.
 - Asset Manager con comprobación de licencias, caché y marcas de instalación. El instalador comprueba el SHA-256 de los ZIP y de cada fichero antes de aceptar una versión. Las instalaciones modificadas se conservan.
+- Se recuperaron las entradas desde la [instantánea del Centro](https://github.com/ridgarou/gta-getafe-v2/releases/tag/fuentes-centro-v1.0.0) y se comprobó la apertura directa sin red en un runner público. Un 502 de Overpass ya no impide reproducir la edición. Se incorporaron la prueba con datos reales y la galería de referencia.
 - Primera versión del formato de partida local. No hay una versión jugable anterior que migrar. Unreal, cooking y distribución de juego permanecen pendientes.

@@ -10,7 +10,10 @@ on:
       - 'Assets/**'
       - 'Tools/AssetManagement/**'
       - 'Tools/Packaging/**'
+      - 'Docs/Mapping/FidelityReports/**'
+      - 'Scripts/build_pilot.sh'
       - '.github/workflows/world.yml'
+      - '.github/workflows/stage.yml'
 permissions:
   contents: read
 concurrency:
@@ -29,38 +32,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - run: >-
-          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes
-          -r WorldBuilder/requirements.txt -r Viewer/test/requirements.txt
-      - name: Restaurar la instantánea autorizada y verificar sus entradas
-        run: python -m Tools.AssetManagement fetch --snapshot
-      - run: python -m Tools.AssetManagement install
-      - run: python -m WorldBuilder process
-      - run: python -m WorldBuilder report
-      - run: python -m WorldBuilder generate
-      - run: python -m WorldBuilder verify
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24'
+          node-version: '24.22.3'
           package-manager-cache: false
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-        working-directory: Viewer
-      - run: npm run validate --prefix Viewer
-      - run: npm run walk --prefix Viewer
-      - run: npm run build --prefix Viewer
-      - name: Abrir el HTML local sin conexión y probar controles y guardado
-        run: python -u Viewer/test/smoke.py .world/viewer/Getafe-Centro.html --file --out .world/shots-final
-      - name: Validar y empaquetar el piloto público
-        run: python -m Tools.Packaging build --output .world/release
-      - name: Comprobar la entrega desde un directorio limpio
-        run: |
-          python -m Tools.Packaging verify --output .world/release
-          python .world/release/getafe.py install --dir .world/release --target .world/installed-test
-          cd .world/release
-          sha256sum -c SHA256SUMS.txt
-      - name: Recuperar las entradas del ZIP instalado sin red
-        run: >-
-          python -m WorldBuilder download --work .world/restore --offline
-          --sources .world/installed-test/v0.1.0-alpha.1/Getafe-Fuentes
-      - name: Comprobar la región extraída
-        run: python -m WorldBuilder verify --folder .world/installed-test/v0.1.0-alpha.1/Getafe-Mapa
+      - name: Reproducir el piloto y probar el paquete técnico completo
+        run: bash Scripts/build_pilot.sh
