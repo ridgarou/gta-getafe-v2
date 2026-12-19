@@ -1,5 +1,11 @@
 # Estado verificable del proyecto
 
+## CP-007 · 19 de diciembre de 2026, 12:35 UTC
+
+G05.1 activo en la [PR #12](https://github.com/ridgarou/gta-getafe-v2/pull/12), rama `feature/distribucion-tecnica` sobre [fb1ce40](https://github.com/ridgarou/gta-getafe-v2/commit/fb1ce407bc343810c949945f4babeb9caabe22bd). La [verificación general](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50487931990) pasó. El [grafo de dependencias](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50487932060) respondió 403. Se sustituyó esa consulta por control directo de 382 hashes de 11 versiones en PyPI y auditoría npm. Ambos pasaron localmente. Pendiente la nueva CI.
+
+Se instaló el paquete inicial dos veces en un destino limpio, se leyeron los ZIP fuera de la caché original y se reconstruyeron sin red las 100 celdas, sin reutilizar ninguna. La comparación binaria de todo el directorio de exportación fue idéntica. [Informe](../Mapping/FidelityReports/CENTRO.md) y [hashes de 22 imágenes](../Mapping/FidelityReports/v0.1.0-alpha.1.json) listos para validar la galería con el paquete. Próximo paso, completar las pruebas de publicación en [NEXT_STEPS](NEXT_STEPS.md).
+
 ## CP-006 · 19 de diciembre de 2026, 12:33 UTC
 
 G05.1 activo en `feature/distribucion-tecnica` tras [e12560e](https://github.com/ridgarou/gta-getafe-v2/commit/e12560e). Se implementaron la distribución técnica, el instalador sin dependencias y el ensayo de instalación offline en el workflow del piloto. Pasaron 51 pruebas Python, incluidas ocho de distribución. Chromium 156.0.8078.79 completó el ensayo de escritorio y el táctil emulado del HTML de CP-005 con intercepción exclusiva del documento, sin peticiones externas ni errores de página. Se generaron doce capturas y continúa el render de la galería. Ambas VR siguen solicitadas.

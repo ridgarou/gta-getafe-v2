@@ -128,7 +128,8 @@ def collect_gallery(work, model, viewer, notices):
     for check in ("smoke.json", "mobile-smoke.json"):
         proof = read(safe_path(work, "shots-final/" + check))
         require(
-            proof["full_test"]
+            proof == record["browser"][int(check.startswith("mobile-"))]
+            and proof["full_test"]
             and proof["offline"]
             and not proof["page_errors"]
             and not proof["network_requests"]
