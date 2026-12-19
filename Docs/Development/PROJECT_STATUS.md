@@ -1,5 +1,11 @@
 # Estado verificable del proyecto
 
+## CP-006 · 19 de diciembre de 2026, 12:33 UTC
+
+G05.1 activo en `feature/distribucion-tecnica` tras [e12560e](https://github.com/ridgarou/gta-getafe-v2/commit/e12560e). Se implementaron la distribución técnica, el instalador sin dependencias y el ensayo de instalación offline en el workflow del piloto. Pasaron 51 pruebas Python, incluidas ocho de distribución. Chromium 156.0.8078.79 completó el ensayo de escritorio y el táctil emulado del HTML de CP-005 con intercepción exclusiva del documento, sin peticiones externas ni errores de página. Se generaron doce capturas y continúa el render de la galería. Ambas VR siguen solicitadas.
+
+La variante privada se reconstruyó al cambiar las recetas. Conserva el análisis de agosto de 2026 con 1.249 alturas basadas en plantas catastrales y 111 tipológicas. Su manifiesto pasó la verificación con 911.667 triángulos. La publicación exige el perfil público de 885.563. Siguiente paso en [NEXT_STEPS](NEXT_STEPS.md), comprobar el paquete completo antes de integrar.
+
 ## CP-005 · 19 de diciembre de 2026, 12:25 UTC
 
 G05.1 activo, fase 1 en `feature/distribucion-tecnica`. [090ad9b](https://github.com/ridgarou/gta-getafe-v2/commit/090ad9b) incorporó el Asset Manager. Se verifican seis entradas tras añadir `Assets/Original/comercios.json`. Se corrigió el texto acentuado, se separaron ocho escaparates ficticios y se detalló el acceso del Hospitalillo según la vista de 2005. VR-0001 y VR-0002 siguen solicitadas.

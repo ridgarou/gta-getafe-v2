@@ -24,6 +24,7 @@ Revisión de documentación oficial del 19 de diciembre de 2026 para un **reposi
 
 - [ci.yml](../../.github/workflows/ci.yml) consolida validaciones de almacenamiento, integridad, estilo, código y tests en PR a develop y main y al integrar en main. El check **Integridad y pruebas** debe existir incluso al cambiar solo documentación.
 - [world.yml](../../.github/workflows/world.yml) se ejecuta en PR que afectan al piloto en main o por solicitud manual. Agrupa adquisición, informes, generación, validación independiente y ensayo del visor para evitar mover grandes artefactos entre jobs.
+- [security.yml](../../.github/workflows/security.yml) revisa las dependencias añadidas por una PR cuando cambian los ficheros de control. Comprueba también el lock completo con npm audit. Los avisos moderados o más graves requieren revisión antes de integrar.
 - Dependabot revisa Actions, Python y npm. Acciones por SHA, checkout sin credenciales persistidas, wheels con hashes, lock de npm y scripts de instalación desactivados. Revisar también [SECURITY](../../SECURITY.md).
 - Las llamadas de administración de reglas y permisos de Actions respondieron HTTP 403. La consulta de rulesets no devolvió reglas. **No se ha verificado protección efectiva**. Hasta disponer de ese permiso, respetar el flujo de PR y comprobar todos los resultados antes de cada merge.
 

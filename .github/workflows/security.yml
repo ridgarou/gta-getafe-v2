@@ -1,0 +1,32 @@
+name: Dependencias
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - '.github/workflows/**'
+      - 'Viewer/package*.json'
+      - '**/requirements*.txt'
+      - 'WorldBuilder/tools.txt'
+      - '**/pyproject.toml'
+permissions:
+  contents: read
+
+jobs:
+  review:
+    name: Revisar cambios de dependencias
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: moderate
+          comment-summary-in-pr: never
+          retry-on-snapshot-warnings: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm audit --prefix Viewer --package-lock-only --audit-level=moderate
