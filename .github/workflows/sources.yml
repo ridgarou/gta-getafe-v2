@@ -41,8 +41,10 @@ jobs:
       - run: >-
           python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes
           -r WorldBuilder/requirements.txt
-      - name: Consultar los proveedores y contrastar las dos fuentes canónicas
-        run: python -m Tools.AssetManagement fetch
+      - name: Contrastar la tabla OSM de regresión y completar el relieve con el IGN
+        run: |
+          python -m Tests.centro
+          python -m Tools.AssetManagement fetch
       - name: Empaquetar solo los seis archivos revisados y probar la recuperación
         run: |
           python -m Tools.AssetManagement.snapshot

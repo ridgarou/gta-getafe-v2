@@ -1,5 +1,11 @@
 # Estado verificable del proyecto
 
+## CP-010 · 19 de diciembre de 2026, 17:18 UTC
+
+G05.1 en `fix/instantanea-centro`. La [PR #14](https://github.com/ridgarou/gta-getafe-v2/pull/14) pasó [CI](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50515933617) y [dependencias](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50515933618) en [f96e335](https://github.com/ridgarou/gta-getafe-v2/commit/f96e3350a833f0b36a030aaffbec3eacaf6b8837). El ZIP del Centro se reconstruyó y recuperó sin conexión desde la caché local. Al [preparar las fuentes en Actions](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50516017211), Overpass resultó inaccesible por red antes de enviar el archivo.
+
+Se incorpora una [prueba espacial derivada](../../Tests/fixtures/centro/README.md) de 1.246.121 bytes sin consultas de red. Se verificaron las 24.997 entidades frente al hash canónico original, patios, vías, conexión peatonal y las tres posiciones VR. Las peticiones siguen pendientes. Próxima comprobación, validar con el runner el relieve y la integridad del borrador antes de su publicación y de integrar #14.
+
 ## CP-009 · 19 de diciembre de 2026, 17:11 UTC
 
 G05.1 sigue activo en el hilo y catálogo. Se recuperó `develop` en [5f15daf](https://github.com/ridgarou/gta-getafe-v2/commit/5f15daf0e53ac61dc473eabbff3bedc37ac40ba2) sin cambios locales, una copia de trabajo, sin generación activa. [#12](https://github.com/ridgarou/gta-getafe-v2/pull/12) integrada tras [CI](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488373978) y [auditoría](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488373979). Se contrastaron las dos entradas de caché, las diez salidas y la galería completa de CP-008. GLB y HTML conservan los hashes de CP-005. La [PR #13](https://github.com/ridgarou/gta-getafe-v2/pull/13) sigue abierta. [Verificación](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488474184) y [dependencias](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488474188) correctas. [Falló la adquisición](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488474200) por un HTTP 502 de Overpass.
