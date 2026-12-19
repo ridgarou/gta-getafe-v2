@@ -1,13 +1,14 @@
 # Referencias visuales solicitadas al propietario
 
-Ruta única por el Centro. Las dos paradas distan unos 90 m en línea recta y se pueden documentar en la misma visita. Las coordenadas WGS84 indican puntos de observación aproximados calculados a partir de los tramos OSM del piloto, en orden latitud y longitud. Elige la posición segura más próxima, siempre en espacio público.
+Ruta única por el Centro. Se puede empezar en la plaza, seguir por calle Madrid y terminar en el Hospitalillo. Los tres puntos se pueden documentar en la misma visita. Las coordenadas WGS84 indican puntos de observación aproximados calculados a partir de los tramos OSM del piloto, en orden latitud y longitud. Elige la posición segura más próxima, siempre en espacio público.
 
 | ID | Estado | Alta y petición | Recepción | Prioridad | Objetivo, tarea | Resultado y nivel actual |
 |---|---|---|---|---|---|---|
 | VR-0001 | Requested | 2026-12-19 | Pendiente | Alta | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | Portada provisional B, faltan dos ángulos para aspirar a A |
 | VR-0002 | Requested | 2026-12-19 | Pendiente | Alta | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | Fachadas C y bajos ficticios, faltan dos vistas para aspirar a B |
+| VR-0003 | Requested | 2026-12-19 | Pendiente | Media | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | Casa consistorial provisional B, falta una vista actual para ajustar el acceso y la plaza |
 
-En ambas solicitudes siguen pendientes todas las vistas. No se han recibido ni aplicado imágenes del propietario. Las [fichas históricas](../../WorldData/references/centro.json) son la base del primer modelo. Ninguna petición impide completar G05.1.
+Siguen pendientes las cinco vistas de las tres solicitudes. No se han recibido ni aplicado imágenes del propietario. Las [fichas históricas](../../WorldData/references/centro.json) son la base del primer modelo. Ninguna petición impide completar G05.1.
 
 ## VR-0001 · Hospitalillo de San José
 
@@ -26,6 +27,14 @@ Las referencias de 2003 y 2005 dejan dudas sobre los locales, toldos, pavimento,
 
 1. Desde el punto indicado, mirando al noreste hacia la intersección del Hospitalillo. Vista general nítida con ambas aceras, cornisas, balcones y bajos próximos, sin zoom digital. Deben apreciarse la separación de vanos y la anchura del pavimento central.
 2. Desde el mismo lugar, girar hacia el suroeste, hacia la plaza. Incluir un módulo completo de escaparate por lado, toldos y farolas. Basta con distinguir formas y colores. Los nombres y logotipos requieren revisión separada.
+
+## VR-0003 · Vista inicial de la Casa Consistorial
+
+**Centro, plaza de la Constitución**, punto 40.305279, −3.731818 en la [plaza peatonal w93651763](https://www.openstreetmap.org/way/93651763), junto al eje [w28747132](https://www.openstreetmap.org/way/28747132). [Google Maps](https://www.google.com/maps/search/?api=1&query=40.305279%2C-3.731818) · [buscar panorama al oeste-noroeste](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.305279%2C-3.731818&heading=283&pitch=0).
+
+El modelo `casa-consistorial` sobre [w839255755](https://www.openstreetmap.org/way/839255755) se ve al empezar el paseo. En las vistas históricas la fuente oculta parte del acceso. Se quiere contrastar el frente de los soportales y la posición actual de los elementos de la plaza. Este punto corresponde a la cámara de Blender, 11 m al este y 102 m al sur del origen local del piloto. Se comprobó contra el área peatonal de OSM.
+
+1. Una foto horizontal propia desde el lado este de la plaza, a la altura de los ojos, mirando hacia el oeste y ligeramente al norte (283°). Intentar abarcar desde el pavimento junto a la fuente hasta el reloj, con los soportales y la esquina acristalada nítidos. Evitar el zoom digital y las personas identificables. Si la fuente tapa el acceso, desplazarse unos pasos lateralmente por la plaza y anotar hacia qué lado. También ayuda una descripción de los cambios desde 2014.
 
 ## Cómo colaborar
 

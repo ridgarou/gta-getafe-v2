@@ -1,5 +1,11 @@
 # Estado verificable del proyecto
 
+## CP-009 · 19 de diciembre de 2026, 17:11 UTC
+
+G05.1 sigue activo en el hilo y catálogo. Se recuperó `develop` en [5f15daf](https://github.com/ridgarou/gta-getafe-v2/commit/5f15daf0e53ac61dc473eabbff3bedc37ac40ba2) sin cambios locales, una copia de trabajo, sin generación activa. [#12](https://github.com/ridgarou/gta-getafe-v2/pull/12) integrada tras [CI](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488373978) y [auditoría](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488373979). Se contrastaron las dos entradas de caché, las diez salidas y la galería completa de CP-008. GLB y HTML conservan los hashes de CP-005. La [PR #13](https://github.com/ridgarou/gta-getafe-v2/pull/13) sigue abierta. [Verificación](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488474184) y [dependencias](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488474188) correctas. [Falló la adquisición](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488474200) por un HTTP 502 de Overpass.
+
+Se crea `fix/instantanea-centro` para desacoplar la reproducción del servicio de origen. Se confirmó que el borrador de fuentes carecía de adjuntos tras recibir un 401 de uploads.github.com desde el entorno local. Pendiente validar su carga mediante Actions y repetir la reproducción completa. [VR-0003](../Mapping/VISUAL_REFERENCE_REQUESTS.md) solicitada para ajustar la plaza de inicio. Ninguna referencia del titular recibida hasta esta revisión.
+
 ## CP-008 · 19 de diciembre de 2026, 12:38 UTC
 
 G05.1 activo, [fd99f54](https://github.com/ridgarou/gta-getafe-v2/commit/fd99f549140a7b115e7416b80ae1845aa434cab2) en `feature/distribucion-tecnica` pasó [CI](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488121034) y [auditoría](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488121026). La entrega local con galería, 12 adjuntos, pasó sumas, doble instalación y recuperación de fuentes. La galería ocupa 25.983.339 bytes. No hay publicación todavía. Se añadieron controles de promoción con GitHub CLI y verificación de una descarga anónima en Actions. Las 58 pruebas Python y once de Node pasaron localmente. Pendientes los checks remotos del nuevo commit, integración y [promoción](../../Tools/Packaging/README.md).
