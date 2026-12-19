@@ -18,6 +18,7 @@ from .ground import Ground
 from .materials import textures
 from .mesh import Mesh
 from .street import Decor
+from .walk import STEP, raster
 
 MODULES = [
     "buildings",
@@ -30,6 +31,7 @@ MODULES = [
     "materials",
     "mesh",
     "street",
+    "walk",
     "generate",
 ]
 
@@ -281,6 +283,20 @@ def generate(world, terrain, graph, report, work, study=False, cell=None, rebuil
                 "terrain.json": canonical(terrain.heightmap()),
                 "graph.json": canonical(graph),
                 "streets.json": canonical([f.serial() for f in world.of("road")]),
+            }
+        )
+    if not cell:
+        nav = raster(world, decor, manual)
+        files["walk.bin"] = nav.tobytes()
+        files["walk.json"] = canonical(
+            {
+                "step": STEP,
+                "width": nav.shape[1],
+                "height": nav.shape[0],
+                "bounds": r.extent.bounds,
+                "axes": ["east", "south"],
+                "unit": "m",
+                "credit": OSM_CREDIT,
             }
         )
     if public and not cell:
