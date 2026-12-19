@@ -30,6 +30,13 @@ jobs:
           python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes
           -r WorldBuilder/requirements.txt -r WorldBuilder/tools.txt
       - run: python -m pip check
-      - run: ruff check WorldBuilder Scripts Tools
-      - run: ruff format --check WorldBuilder Scripts Tools
+      - run: ruff check WorldBuilder Scripts Tools Viewer/test
+      - run: ruff format --check WorldBuilder Scripts Tools Viewer/test
       - run: python -m unittest discover -v
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --prefix Viewer --ignore-scripts --no-audit --no-fund
+      - run: npm run check --prefix Viewer
+      - run: npm test --prefix Viewer

@@ -1,5 +1,9 @@
 # Estado verificable del proyecto
 
+## CP-002 · 19 de diciembre de 2026, 12:03 UTC
+
+G05.1 activo. Recuperación publicada en [42ff6ff](https://github.com/ridgarou/gta-getafe-v2/commit/42ff6ff41fcad1d699e2935d1461e18340054549). Comprobados el HTML de CP-001, el paseo y la interfaz táctil en Chromium 156.0.8078.79 desconectado. Se cargaron los dos documentos interceptados en 9,31 y 9,25 s en esta máquina. Movimiento, mapa, pausa y posición persistente pasaron en ambos ensayos. Cero peticiones externas y cero errores de página. Se añadieron cuatro pruebas de obstáculos y costes en `WorldBuilder/tests/test_walk.py`. Pasaron las 28 pruebas Python, Ruff y Prettier. Se incorporaron los tests JS en `ci.yml` y la apertura directa a `world.yml`. Pendiente contrastar el resultado remoto. Se han solicitado [dos grupos de vistas](../Mapping/VISUAL_REFERENCE_REQUESTS.md) para G07.
+
 ## CP-001 · 19 de diciembre de 2026, 11:59 UTC
 
 G05.1 activo en el catálogo y confirmado activo por Codex a las 12:00 UTC, fase 1 y prototipo de exploración. Único árbol de trabajo en `feature/paseo-centro` sobre [7aeea8e](https://github.com/ridgarou/gta-getafe-v2/commit/7aeea8ef6708e3ec4e6800975cd150115166d461), idéntico a `origin/develop` antes de recuperar 4 ficheros modificados y 17 sin seguimiento. [#8](https://github.com/ridgarou/gta-getafe-v2/pull/8) y [#9](https://github.com/ridgarou/gta-getafe-v2/pull/9) integradas. `main` en 74786d1. Ninguna PR abierta, ejecución pendiente, release ni artefacto publicado. Siete incidencias y tres hitos abiertos. No quedaron trabajos activos de generación.
