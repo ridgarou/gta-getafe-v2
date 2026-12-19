@@ -1,0 +1,21 @@
+# Registro de cambios
+
+## En preparación · v0.1.0-alpha.1
+
+Primera entrega técnica de Getafe World Builder. Pendiente de publicación.
+
+### Funciones y fidelidad geográfica
+
+- [#8](https://github.com/ridgarou/gta-getafe-v2/pull/8) incorpora CLI, manifiesto, fuentes OSM y MDT05, PROJ, recorte métrico, edificios con patios, grafos, informes y comparación privada con Catastro.
+- [#9](https://github.com/ridgarou/gta-getafe-v2/pull/9) incorpora GLB, terreno, volúmenes y cuatro hitos específicos, mobiliario, materiales propios, catálogo de referencias y revisión en Blender.
+- [#10](https://github.com/ridgarou/gta-getafe-v2/pull/10) incorpora el visor HTML local con dos cámaras a pie, vista aérea, calidades, mapa, guía, guardado y cinco paradas. Permite revisar el escenario antes de probarlo en el motor.
+
+### Correcciones y rendimiento
+
+- Se corrigió el YAML de las instalaciones con hashes. Se evitó la evaluación dinámica en el ensayo CSP y el paso diagonal por esquinas cerradas durante el cálculo de rutas.
+- Caché verificable por celdas, simplificación de rutas, sombras estáticas y descarte por distancia. Sin mediciones representativas de FPS en Windows.
+
+### Infraestructura y compatibilidad
+
+- CI de Python y JavaScript en GitHub Free, generación en workflow separado, acciones por SHA, políticas de almacenamiento, especificación consolidada y checkpoints.
+- Primera versión del formato de partida local. No hay una versión jugable anterior que migrar. Unreal, cooking y distribución de juego permanecen pendientes.
