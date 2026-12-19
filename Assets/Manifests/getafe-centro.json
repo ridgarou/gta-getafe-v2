@@ -30,7 +30,7 @@
       "mode": "original",
       "origin": "https://github.com/ridgarou/gta-getafe-v2",
       "path": "Assets/Original/getafe-centro.json",
-      "sha256": "a006a4eb2b2d0084c81f51f18137d33c554ffe4338f9b3227215922cdf151763",
+      "sha256": "9dc37f3e8e501c912845c61cfa32bd52984032543f1b8e5cc29e5d53f714401b",
       "requires": [
         "osm-centro",
         "mdt05-centro"

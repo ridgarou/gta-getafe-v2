@@ -9,16 +9,19 @@ from types import SimpleNamespace
 
 import numpy as np
 from shapely import LineString, Point, Polygon, box
+from shapely.ops import substring
 
 from Tests.centro import FIXTURE, canonical_input, encode, prepare
 from WorldBuilder import landmarks
 from WorldBuilder.buildings import Buildings
 from WorldBuilder.core import ROOT, Invalid, Region, read
+from WorldBuilder.generate import dependency_index
 from WorldBuilder.geo import extract, pieces
 from WorldBuilder.ground import Ground
 from WorldBuilder.mesh import Frame, Mesh, linear
 from WorldBuilder.network import build, connectivity
 from WorldBuilder.street import Decor
+from WorldBuilder.streetscape import Promenade
 from WorldBuilder.walk import obstacles
 
 
@@ -147,6 +150,82 @@ class Centro(unittest.TestCase):
             self.assertTrue(all(abs(p[2] - rise) < 1e-5 for tri in triangles for p in tri))
             projected = sum(Polygon(tri).area for tri in triangles)
             self.assertAlmostEqual(projected, area, delta=0.12)
+
+    def test_madrid_alignment_continues_across_tile_boundary(self):
+        plan = self.manual["promenade"]
+        roads = self.world.of("road")
+        axis = Promenade(roads, plan)
+        self.assertAlmostEqual(axis.length, 125.591, places=3)
+        xy = np.array([axis.point(s, r).coords[0] for s, r in [(0, 0), (47.1, 2.4), (100, -1.7)]])
+        np.testing.assert_allclose(axis.coordinates(xy), [[0, 0], [2.4, 47.1], [-1.7, 100]], atol=1e-6)
+        ground = Ground(self.world, SimpleNamespace(sample=lambda x, y: np.zeros_like(x)), self.manual)
+        seams = []
+        for area in (box(60, -20, 90, 0), box(60, 0, 90, 20)):
+            batch = ground.cell(area).batches["adoquin"]
+            points = np.array(batch.triangles)
+            uv = np.array(batch.uv)
+            middle = np.array(batch.colors)[:, 0] == linear("9ea2a1")[0]
+            seam = middle[:, None] & (np.abs(points[:, :, 1]) < 1e-5)
+            self.assertTrue(seam.any())
+            pos = points[seam][:, :2]
+            coords = axis.coordinates(pos)
+            self.assertLess(float(np.max(abs(coords[:, 0]))), 0.14)
+            np.testing.assert_allclose(uv[seam], (coords + [0.135, 0]) / 2.16, atol=1e-5)
+            seams.append(np.unique(np.round(pos, 3), axis=0))
+        np.testing.assert_array_equal(*seams)
+        with self.assertRaisesRegex(Invalid, "cruce"):
+            Promenade(roads, plan | {"end": "w28072948"})
+
+    def test_free_centre_line_and_leganes_corner(self):
+        axis = Promenade(self.world.of("road"), self.manual["promenade"])
+        decor = Decor(self.world, self.ground, self.manual)
+        blocks = list(obstacles(self.world, decor, self.manual))
+        # Banda de paso modelada de 3 m centrada en los ejes. Sin certificación de campo.
+        for segment in (axis.line, substring(axis.access, 0, 38)):
+            self.assertGreater(min(g.distance(segment) for g in blocks), 1.5)
+        self.assertEqual(sum(kind == "terrace" for *_, kind in decor.props), 5)
+        wrong = self.manual["promenade"] | {"prunus": [[32, -3.3]]}
+        with self.assertRaisesRegex(Invalid, "retranqueo"):
+            Decor(self.world, self.ground, self.manual | {"promenade": wrong})
+        corner = self.manual["frontages"]["w405329924"]
+        with self.assertRaisesRegex(Invalid, "frente peatonal"):
+            Buildings(self.world, self.ground, {}, {"w405329924": corner | {"next": [10, 20]}})
+        mesh = Mesh()
+        landmarks.mirador(mesh, corner, 9.65, 3.55, 3)
+        z = mesh.freeze()["solid"]["p"][:, 1]
+        self.assertGreater(z.min(), 3.2)
+        self.assertGreater(z.max(), 13)
+
+    def test_storefront_base_follows_the_street_instead_of_the_rear_lot(self):
+        axis = Promenade(self.world.of("road"), self.manual["promenade"])
+        street = LineString([(53.675, -29.722), (45.684, -44.431)])
+        terrain = SimpleNamespace(at=lambda x, y: min(2.4, street.distance(Point(x, y))))
+        block = next(f for f in self.world.of("building") if f.id == "w405341893")
+        self.assertGreater(terrain.at(*block.shape.representative_point().coords[0]), 2)
+        mesh = Mesh()
+        Buildings(self.world, terrain, {}, axis=axis).block(mesh, Mesh(), block, block.shape)
+        faces = [
+            t
+            for t in mesh.batches["shops"].triangles
+            if all(street.distance(Point(*p[:2])) < 0.01 for p in t)
+        ]
+        self.assertGreaterEqual(len(faces), 4)
+        for tri in faces:
+            self.assertAlmostEqual(min(p[2] for p in tri), -0.09, places=4)
+            self.assertAlmostEqual(max(p[2] for p in tri), 3.56, places=4)
+
+    def test_promenade_cache_and_silhouettes(self):
+        terrain = SimpleNamespace(at=lambda x, y: 0.0, grid=np.zeros((3, 3)))
+        plan = self.manual["promenade"]
+        before = dependency_index(self.world, terrain, self.manual)
+        after = dependency_index(self.world, terrain, self.manual | {"promenade": plan | {"stone_m": 41.2}})
+        self.assertNotEqual(before(box(0, -100, 100, 0)), after(box(0, -100, 100, 0)))
+        self.assertEqual(before(box(-500, 400, -400, 500)), after(box(-500, 400, -400, 500)))
+        for key, height in [("r13844099", 10), ("w839255755", 30)]:
+            detail, shell = Mesh(), Mesh()
+            landmarks.create(detail, terrain, self.manual["models"][key], mass=shell)
+            self.assertTrue(detail.freeze())
+            self.assertGreater(max(row["p"][:, 1].max() for row in shell.freeze().values()), height)
 
     def test_preserve_local_osm(self):
         with TemporaryDirectory() as d:

@@ -161,6 +161,90 @@ def townhall(f):
         f.cylinder(tx + u, 5.6, 31.12, 0.034, h, IRON, n=5)
 
 
+def sash(f, x, y, z, w, height):
+    f.front(x, y, z, w, height, "e9e5d7")
+    f.front(x, y - 0.017, z + 0.07, w - 0.14, height - 0.14, "41606b")
+    f.front(x, y - 0.03, z + 0.087, 0.065, height - 0.17, IVORY)
+    for k in (0.32, 0.65):
+        f.front(x, y - 0.03, z + k * height, w - 0.14, 0.069, IVORY)
+    f.box(x, y - 0.04, z - 0.063, w + 0.07, 0.21, 0.09, "ddd9ca")
+
+
+def gallery(f, width, top, split, low, levels, right):
+    """Dos fachadas contiguas de ladrillo, moduladas entre las pilastras del cruce."""
+    ivory = "eae2cf"
+    count = max(3, round(width / 3.3))
+    step = width / count
+    f.front(width / 2, -0.01, low, width, split - low, ivory, "stone", (width / 4, (split - low) / 4))
+    f.box(width / 2, -0.057, top - 0.11, width + 0.08, 0.22, 0.23, ivory)
+    f.box(width / 2, -0.065, split - 0.13, width, 0.24, 0.18, "f5eddb")
+    level = (top - split) / (levels - 1)
+    for j in range(count):
+        x = (j + 0.5) * step
+        f.front(x, -0.035, max(low, -0.38), step - 0.49, split - 0.16, "274747" if j % 3 else "2c393f")
+        f.front(x, -0.054, split - 1.11, step - 0.6, 0.58, "52777a")
+        f.box(x, -0.068, split - 1.16, step - 0.47, 0.06, 0.067, "e0d9c5")
+        f.box(x, -0.046, low, 0.071, 0.09, split - low - 0.12, "d0cfc4")
+        outer = j == (count - 1 if right else 0)
+        if outer:
+            f.front(x, -0.12, split - 0.1, step, top - split, IVORY, "stone", (0.8, (top - split) / 4))
+            continue
+        for row in range(levels - 1):
+            z = split + row * level
+            sash(f, x, -0.09, z + level * 0.17, min(1.58, step - 0.5), level * 0.66)
+            f.box(x, -0.056, z + level * 0.85, min(1.69, step - 0.4), 0.18, 0.18, "faf4e5")
+    for row in range(1, levels - 1):
+        f.box(width / 2, -0.09, split + row * level - 0.14, width, 0.25, 0.23, "f9f3e7")
+
+
+def mirador(mesh, row, top, split, levels):
+    """Cuerpo curvo en vuelo y coronación abierta apoyada sobre la cubierta."""
+    x, y = row["end"]
+
+    def normal(target):
+        span = math.dist((x, y), target)
+        return (target[0] - x) / span, (target[1] - y) / span
+
+    u, v = normal(row["start"])
+    p, q = normal(row["next"])
+    base = Frame(mesh, (x, y), (v + q, -u - p))
+    center = base.sub(0, 1.56)
+    count = 16
+    phase = math.pi / count
+    radius = 2.26
+    center.cylinder(0, 0, split - 0.28, radius, top - split + 0.42, IVORY, n=count, phase=phase)
+    level = (top - split) / (levels - 1)
+    for j in range(levels):
+        h = split + level * j
+        center.cylinder(0, 0, h - 0.24, 2.38, 0.14, "ded4bf", 2.4, n=count, phase=phase)
+        center.cylinder(0, 0, h - 0.10, 2.43, 0.14, "f9f3e4", n=count, phase=phase)
+    for i in range(-3, 4):
+        face = center.sub(0, 0, turn=i * 360 / count)
+        for j in range(levels - 1):
+            z = split + j * level
+            if i % 2 == 0:
+                sash(face, 0, -radius, z + 0.37, 0.842, 0.69 * level)
+            else:
+                for k in range(1, 6):
+                    face.front(0, -radius + 0.022, z + k * level / 6, 0.85, 0.035, "bc9e85")
+    # El octógono no toca el suelo ni cambia la huella o el campo de paso.
+    for i in range(8):
+        col = center.sub(0, 0, turn=i * 45)
+        for h, r, d, color in [
+            (0.12, 0.136, 0.18, IVORY),
+            (0.3, 0.071, 2.92, IRON),
+            (3.22, 0.116, 0.15, GOLD),
+        ]:
+            col.cylinder(0, -1.92, top + h, r, d, color, n=8)
+        a, b = col.p(0, -1.92, top), col.p(1.92 / math.sqrt(2), -1.92 / math.sqrt(2), top)
+        beam = Frame(mesh, a[:2], (b[0] - a[0], b[1] - a[1]), top)
+        span = math.dist(a, b)
+        beam.box(span / 2, 0, 3.35, span + 0.13, 0.21, 0.235, "e9e3d3")
+        beam.box(span / 2, 0, 3.56, span + 0.16, 0.28, 0.075, "c8b59b")
+        for h in (0.61, 1.14):
+            beam.box(span / 2, 0, h, span, 0.039, 0.036, IRON)
+
+
 def pitched(f, x, y, z, w, d, rise):
     a, b, c, d0 = [
         f.p(x + dx, y + dy, z)
@@ -461,10 +545,13 @@ def hospital_wing(mesh, terrain, model):
 RECIPES = {"townhall": townhall, "cathedral": cathedral, "theatre": theatre, "hospital": hospital}
 
 
-def create(mesh, terrain, model):
+def create(mesh, terrain, model, *, mass=None):
     point = model["anchor"]
     f = Frame(mesh, point, model["right"], terrain.at(*point))
-    RECIPES[model["recipe"]](f)
+    if mass is not None and model["recipe"] in ("townhall", "hospital"):
+        RECIPES[model["recipe"]](Frame(mass, point, model["right"], f.z))
+    else:
+        RECIPES[model["recipe"]](f)
     if model["recipe"] == "townhall":
         for j, pot in enumerate(planters(f)):
             pot.z = terrain.at(pot.x, pot.y)

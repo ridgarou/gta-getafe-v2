@@ -49,12 +49,27 @@ def draped_eave(mesh, poly, z, roof_mat, color, pitched):
     mesh.plate(inner, z + 0.62, color, roof_mat, 3.8)
 
 
+def frontage_segments(row):
+    yield row["start"], row["end"]
+    if "next" in row:
+        yield row["end"], row["next"]
+
+
+def on_segment(a, b, row):
+    return any(math.dist(a, x) < 0.01 and math.dist(b, y) < 0.01 for x, y in frontage_segments(row))
+
+
 class Buildings:
-    def __init__(self, world, terrain, manual, frontages=None):
+    def __init__(self, world, terrain, manual, frontages=None, axis=None):
         self.terrain = terrain
         self.region = world.region
         self.manual = manual
         self.frontages = frontages or {}
+        self.focus = None
+        self.axis = axis
+        if axis:
+            self.focus = sh.union_all([axis.line.buffer(8.5), axis.access.buffer(9.5)])
+            sh.prepare(self.focus)
         if any(f["recipe"] not in landmarks.RECIPES for f in manual.values()):
             raise Invalid("Receta manual desconocida")
         self.base = world.of("building")
@@ -91,10 +106,15 @@ class Buildings:
             if (
                 not feature
                 or row["style"] not in {"ochre", "brick", "ivory"}
-                or not any(
-                    math.dist(a, row["start"]) < 0.01 and math.dist(b, row["end"]) < 0.01
-                    for poly in pieces(feature.shape)
-                    for a, b in pairwise(sh.orient_polygons(poly).exterior.coords)
+                or row.get("corner") not in {None, "mirador"}
+                or (row.get("corner") and "next" not in row)
+                or not all(
+                    any(
+                        math.dist(a, x) < 0.01 and math.dist(b, y) < 0.01
+                        for poly in pieces(feature.shape)
+                        for a, b in pairwise(sh.orient_polygons(poly).exterior.coords)
+                    )
+                    for x, y in frontage_segments(row)
                 )
             ):
                 raise Invalid("Revisar el frente peatonal " + key)
@@ -137,7 +157,8 @@ class Buildings:
             if model:
                 for poly in pieces(f.shape):
                     self.block(mesh, detail, f, poly, model)
-                landmarks.create(detail, self.terrain, model)
+                # Los perfiles del reloj y la portada se conservan hasta el alcance de edificios.
+                landmarks.create(detail, self.terrain, model, mass=mesh)
             else:
                 for item, shape in shapes(f, self.parts):
                     for poly in pieces(shape):
@@ -178,6 +199,7 @@ class Buildings:
         has_shops = bool(len(self.shops.query(poly, predicate="dwithin", distance=3.0)))
         ground = min(ztop - 0.55, zbase + 3.55)
         ground = max(ground, min(ztop - 0.3, zmax + 1.8))
+        default_split = ground
         for ring in [poly.exterior, *poly.interiors]:
             for a, b in zip(ring.coords, ring.coords[1:], strict=False):
                 length = math.dist(a, b)
@@ -192,16 +214,35 @@ class Buildings:
                     wall(zmin, ztop, body, style if model else "stone", (length / 5, (ztop - zmin) / 5))
                     continue
                 front, busy = self.street_side(a, b)
-                if (
-                    override
-                    and math.dist(a, override["start"]) < 0.01
-                    and math.dist(b, override["end"]) < 0.01
-                ):
+                ground = default_split
+                if override and on_segment(a, b, override):
+                    if override.get("corner") == "mirador":
+                        wall(zmin, ztop, "f7f0e2", "ladrillo", (length / 4.0, (ztop - zmin) / 4))
+                        facade = Frame(detail, a, (b[0] - a[0], b[1] - a[1]), zbase)
+                        landmarks.gallery(
+                            facade,
+                            length,
+                            ztop - zbase,
+                            ground - zbase,
+                            zmin - zbase,
+                            levels,
+                            math.dist(b, override["end"]) < 0.01,
+                        )
+                        continue
                     front, busy = True, True
                 cafe = front and (busy or has_shops or rng % 9 == 0) and length > 3.1
                 bays = max(1, round(length / 3.25))
                 floors = max(1, levels - 1)
                 if front or ring != poly.exterior:
+                    street_level = (
+                        cafe
+                        and self.focus is not None
+                        and self.focus.contains(Point((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))
+                    )
+                    if street_level:
+                        # El solar puede subir varios metros detrás de la tienda.
+                        # La imposta es horizontal. El umbral se ajusta por cada módulo.
+                        ground = min(ztop - 0.42, max(self.terrain.at(*a), self.terrain.at(*b)) + 3.56)
                     if cafe:
                         # Los módulos contiguos alternan diseños ficticios. El ID real del
                         # comercio queda fuera de esta asignación visual aproximada.
@@ -211,8 +252,25 @@ class Buildings:
                             p, q = bay / count, (bay + 1) / count
                             left = (a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p)
                             right = (a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q)
+                            sill = zbase - 0.18
+                            if street_level:
+                                center = ((left[0] + right[0]) / 2, (left[1] + right[1]) / 2)
+                                # Los locales opuestos del paseo alternan rótulos propios.
+                                along = self.axis.line.project(Point(center))
+                                if (
+                                    0 < along < self.axis.length
+                                    and self.axis.line.distance(Point(center)) < 8.5
+                                ):
+                                    side = self.axis.coordinates([center])[0, 0]
+                                    slot = (math.floor(along / 5.9) + (4 if side > 0 else 0)) % SHOP_ROWS
+                                sill = (
+                                    min(self.terrain.at(*point) for point in (left, center, right)) - 0.09
+                                )
+                                wall(zmin, sill, "928374", a=left, b=right)
+                                unit = Frame(detail, left, (b[0] - a[0], b[1] - a[1]), sill)
+                                storefront(unit, length / count, ground - sill, slot)
                             wall(
-                                zbase - 0.18,
+                                sill,
                                 ground,
                                 WHITE,
                                 "shops",
@@ -221,7 +279,8 @@ class Buildings:
                                 left,
                                 right,
                             )
-                        wall(zmin, zbase - 0.18, "998677")
+                        if not street_level:
+                            wall(zmin, zbase - 0.18, "998677")
                     else:
                         wall(zmin, ground, tint, "entry", (max(0.5, bays / 2), 1))
                     if levels > 1:
@@ -233,7 +292,15 @@ class Buildings:
                     if front and length > 3.15:
                         frame = Frame(detail, a, (b[0] - a[0], b[1] - a[1]), zbase)
                         architecture(
-                            frame, length, ztop - zbase, ground - zbase, cafe, busy, bays, levels, rng
+                            frame,
+                            length,
+                            ztop - zbase,
+                            ground - zbase,
+                            cafe and not street_level,
+                            busy,
+                            bays,
+                            levels,
+                            rng,
                         )
                 else:
                     wall(
@@ -243,10 +310,18 @@ class Buildings:
                         "stone" if style != "brick" else "ladrillo",
                         (length / 5, (ztop - zmin) / 5),
                     )
+        if (
+            override
+            and override.get("corner") == "mirador"
+            and poly.distance(Point(override["end"])) < 0.01
+        ):
+            landmarks.mirador(mesh, override, ztop, default_split, levels)
         mesh.plate(poly, zmin, "aaa092", reverse=True)
         roof_tiles = not industrial and rng % 6 != 1 and levels < 6
         if model:
             roof_tiles = model["recipe"] in ("cathedral", "hospital")
+        if override and override.get("corner"):
+            roof_tiles = False
         if roof_tiles:
             roof_mat = "roof"
             top = ("f8d5c3", "f3f0e2", "f6be9e", "ece3cf", "ccc5c2", "ffecc7")[rng % 6]
@@ -266,6 +341,33 @@ class Buildings:
                 if rng % 4 == 0:
                     frame.cylinder(0, 0, 1.56, 0.04, 1.86, "908479", n=5)
                     frame.box(0, 0, 3.17, 1.65, 0.05, 0.06, "8a8177")
+
+
+def storefront(f, w, h, slot):
+    """Marcos en relieve sobre el atlas propio. La lona queda debajo de la rotulación."""
+    for x in (0.008, 0.37, 0.594, 0.992):
+        f.box(x * w, -0.047, -0.08, 0.065, 0.112, h * 0.733 + 0.08, "43403c")
+    f.box(w / 2, -0.063, h * 0.722, w - 0.041, 0.136, 0.064, "3b3c39")
+    f.box(w / 2, -0.113, h * 0.949, w - 0.015, 0.23, 0.083, "e2d4bc")
+    f.box(w * 0.406, -0.105, h * 0.28, 0.042, 0.093, 0.42, "dcbb86")
+    if slot not in (0, 1, 3, 5) or w < 3.0:
+        return
+    z = h * 0.736
+    color = ("95412e", "245746", "56524c", "ead9b9", "864f38", "78365b")[slot]
+    for side in (-1, 1):
+        x = w / 2 + side * (w / 2 - 0.21)
+        f.box(x, -0.453, z - 0.212, 0.043, 0.88, 0.058, "545452")
+    points = (
+        f.p(0.13, -0.91, z - 0.174),
+        f.p(w - 0.13, -0.91, z - 0.174),
+        f.p(w - 0.13, 0, z),
+        f.p(0.13, 0, z),
+    )
+    f.mesh.quad(*points, color)
+    f.mesh.quad(*reversed(points), "b1a68b")
+    f.box(w / 2, -0.91, z - 0.30, w - 0.26, 0.043, 0.133, color)
+    for k in range(1, int((w - 0.18) / 0.42)):
+        f.front(0.06 + k * 0.42, -0.935, z - 0.293, 0.12, 0.126, "e6d9bb")
 
 
 def architecture(f, w, h, split, shop, busy, bays, levels, seed):

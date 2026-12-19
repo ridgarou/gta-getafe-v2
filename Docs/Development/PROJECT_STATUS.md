@@ -1,5 +1,11 @@
 # Estado verificable del proyecto
 
+## CP-015 · 19 de diciembre de 2026, 22:41 UTC
+
+G05.1 activo en [#18](https://github.com/ridgarou/gta-getafe-v2/pull/18). La [CI inicial](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50548068987) pasó sobre [8e8b53b](https://github.com/ridgarou/gta-getafe-v2/commit/8e8b53b697e0ee4c6f4175f5bba05b072d49391d). Se añadió el [tramo peatonal y el encuentro con Leganés](../Mapping/FidelityReports/PORTADA.md) en `fix/portada-y-paseo`. Las tres VR tienen cambios comprobados en modelo. Se corrigieron un árbol que invadía un edificio y un escaparate elevado sobre la acera. La franja libre se comprueba sobre geometría vectorial y la continuidad del eje sobre la malla. Se mantienen los perfiles de la torre, el mirador y el portal hasta el límite de dibujo de edificios.
+
+Khronos validó primero e437800_n4461900 y e437800_n4462000. El GLB intermedio `22df144073982b5e2b4d590dc9a5f7d93582c6cc1b53d006bbb84411dcb55355` tiene 913.634 triángulos, 298 mallas, 17 materiales y cero errores y avisos. Cinco etapas, 1.521,45 m. Solo ocho de los 100 ficheros de geometría de celda difieren de la caché original. La textura de comercios se comparte también fuera del tramo. Ocho cámaras inspeccionadas en Blender durante el desarrollo. Tras ordenar las importaciones, 85 pruebas Python, once de Node, Ruff y Prettier pasaron. Comprobar la CI del último SHA y preparar alpha.2 con sus propios comprobantes. Se está generando la serie de comparación de alpha.1 en `.world/alpha2/comparison/Antes`. Revisar `render.json` antes de reutilizarla. Continuar con `python Scripts/checkpoint.py --github --verify` y la [distribución](../../Tools/Packaging/README.md).
+
 ## CP-014 · 19 de diciembre de 2026, 22:29 UTC
 
 G05.1 en `fix/portada-y-paseo`, a partir del [portal corregido](https://github.com/ridgarou/gta-getafe-v2/commit/2a69765). El [contraste de 2003](https://commons.wikimedia.org/wiki/File:Plaza_de_Getafe.jpg) complementa las vistas de 2002 y 2014. La plaza w93651763 recupera los dos jardines de OSM, el vaso cuadrado de la fuente en n12072162081 y los paseos diferenciados. El pórtico tiene paso de aproximación libre y cinco jardineras ajustadas al MDT. Posición de farolas, bancos y especies estimadas. Ver [VR-0003](../Mapping/VISUAL_REFERENCE_REQUESTS.md). No se incluyen imágenes externas en el proyecto.

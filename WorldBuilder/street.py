@@ -147,10 +147,17 @@ class Decor:
             elif f.id == plaza.get("palm") and f.tags.get("natural") == "tree":
                 style = "palm"
             self.props.append((f.shape, f.tags, int(digest(f.id.encode())[:7], 16), style))
-        for f in world.of("road"):
+        roads = world.of("road")
+        axis = None
+        if plan := manual.get("promenade"):
+            axis = streetscape.Promenade(roads, plan)
+            self.place_promenade(axis)
+        for f in roads:
             if f.tags.get("name") not in manual.get("avenues", []) or f.tags["highway"] != "pedestrian":
                 continue
             for s in range(7, int(f.shape.length), 14):
+                if axis and f.id == plan["id"] and s < axis.length + 9:
+                    continue
                 a = f.shape.interpolate(s)
                 b = f.shape.interpolate(s + 1)
                 angle = math.atan2(b.y - a.y, b.x - a.x)
@@ -169,6 +176,24 @@ class Decor:
         if plaza:
             self.place_square(world, plaza)
         self.tree = sh.STRtree([p[0] for p in self.props])
+
+    def place_promenade(self, axis):
+        slots = {
+            "trees": ("trim", 2.0),
+            "lamps": ("lantern", 1.14),
+            "benches": ("benches", 1.06),
+            "terraces": ("terrace", 1.55),
+            "prunus": ("prunus", 1.82),
+        }
+        for key, (kind, gap) in slots.items():
+            for i, (s, r) in enumerate(axis.plan[key]):
+                p = axis.point(s, r, access=key == "prunus")
+                if len(self.hulls.query(p, predicate="dwithin", distance=gap)):
+                    raise Invalid(f"Revisar el retranqueo de {key} en el metro {s}")
+                tags = {"turn": axis.angle + (180 if r > 0 else 0)}
+                if key == "benches":
+                    tags["amenity"] = "bench"
+                self.props.append((p, tags, i, kind))
 
     def place_square(self, world, plan):
         square = next((f.shape for f in world.of("square") if f.id == plan["id"]), None)
@@ -197,7 +222,13 @@ class Decor:
             if p.x == rect.bounds[2] or p.y == rect.bounds[3]:
                 continue
             f = Frame(m, (p.x, p.y), z=self.terrain.at(p.x, p.y))
-            if source == "garden":
+            if source in ("trim", "prunus"):
+                streetscape.street_tree(f, seed, source == "prunus")
+            elif source == "lantern":
+                streetscape.lantern(f.sub(0, 0, turn=t["turn"]), seed % 3 != 1)
+            elif source == "terrace":
+                streetscape.terrace(f.sub(0, 0, turn=t["turn"]), seed)
+            elif source == "garden":
                 streetscape.bed(m, self.gardens[t["garden"]], self.terrain)
             elif source == "basin":
                 streetscape.basin(f)

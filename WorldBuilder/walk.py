@@ -20,6 +20,10 @@ def obstacles(world, decor, manual):
             yield decor.gardens[t["garden"]]
         elif kind == "palm":
             yield p.buffer(1.47)
+        elif kind == "lantern":
+            yield p.buffer(0.33)
+        elif kind == "terrace":
+            yield footprint(p, t["turn"], 2.06, 0.82)
         elif kind == "basin":
             yield footprint(p, FOUNTAIN_ANGLE, FOUNTAIN_SIDE, FOUNTAIN_SIDE)
         elif t.get("amenity") == "fountain":
