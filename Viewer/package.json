@@ -1,0 +1,17 @@
+{
+  "name": "getafe-inspector",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "description": "Visor local y explorador de control de Getafe World Builder",
+  "scripts": {
+    "validate": "node validate.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}
