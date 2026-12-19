@@ -1,0 +1,15 @@
+{
+  "build_commit": "5f15daf0e53ac61dc473eabbff3bedc37ac40ba2",
+  "bytes": 345530,
+  "filename": "Getafe-Fuentes.zip",
+  "members": {
+    "PILOT.md": "61386e71d96f4b68ff8830e77e5f5fedf1d077d754beaaf2e8ad0dae15d0cefc",
+    "THIRD_PARTY_NOTICES.md": "000a031feddb1ed6acd985ea0b6c4594ccac6f65cce1f60bc455febfbd743bdc",
+    "getafe-centro.lock.json": "5f0361f27b3792ea34cbd32a040776f7ecb2e16e9492c9d533f7a67df2150b8d",
+    "mdt.tif": "16bc3aa16bb0082bffc0858f4614a7bd0a4c9c87051a584e180ef42f9570ffc1",
+    "osm.json": "7b5bda5d2d1eafbf1c537442e1e4353140e86d95281a931d4347cec73419bc3d",
+    "three-MIT.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  "sha256": "e8c10fc6d1d687231cc98b676c9eb38d65b424971151ca88a606bedab9684eb2",
+  "tag": "fuentes-centro-v1.0.0"
+}

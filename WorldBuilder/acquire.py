@@ -2,6 +2,8 @@
 
 import datetime as dt
 import json
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -85,8 +87,31 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def fetch(url, limit=50_000_000):
+    """Un único reintento para puertas de enlace caídas. La consulta y el proveedor se conservan."""
+    opener = urllib.request.build_opener(NoRedirect)
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.build_opener(NoRedirect).open(request, timeout=140) as response:
+    try:
+        response = opener.open(request, timeout=140)
+    except urllib.error.HTTPError as error:
+        if error.code not in (502, 503, 504) or error.headers.get("Retry-After"):
+            raise
+        error.close()
+        if url.startswith(OVERPASS + "?"):
+            request = urllib.request.Request(
+                OVERPASS,
+                data=urllib.parse.urlsplit(url).query.encode("ascii"),
+                headers={"User-Agent": USER_AGENT, "Content-Type": "application/x-www-form-urlencoded"},
+            )
+        log(
+            "provider-retry",
+            host=urllib.parse.urlsplit(url).hostname,
+            status=error.code,
+            method=request.get_method(),
+            delay=15,
+        )
+        time.sleep(15)
+        response = opener.open(request, timeout=140)
+    with response:
         data = response.read(limit + 1)
         if response.status != 200 or not data or len(data) > limit:
             raise Invalid("Respuesta vacía, parcial o demasiado grande")
