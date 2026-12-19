@@ -6,6 +6,7 @@ on:
     paths:
       - 'WorldBuilder/**'
       - 'WorldData/**'
+      - 'Viewer/**'
       - 'Assets/Original/**'
       - '.github/workflows/world.yml'
 permissions:
@@ -28,7 +29,7 @@ jobs:
           python-version: '3.12'
       - run: >-
           python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes
-          -r WorldBuilder/requirements.txt
+          -r WorldBuilder/requirements.txt -r Viewer/test/requirements.txt
       - run: python -m WorldBuilder download
       - run: python -m WorldBuilder process
       - run: python -m WorldBuilder report
@@ -40,5 +41,8 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-audit --no-fund
         working-directory: Viewer
-      - run: npm run validate
-        working-directory: Viewer
+      - run: npm run validate --prefix Viewer
+      - run: npm run walk --prefix Viewer
+      - run: npm run build --prefix Viewer
+      - name: Abrir el HTML local sin conexión y probar controles y guardado
+        run: python -u Viewer/test/smoke.py .world/viewer/Getafe-Centro.html --file
