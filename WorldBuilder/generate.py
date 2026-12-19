@@ -163,8 +163,11 @@ def mapdata(world, manual):
 def dependency_index(world, terrain, manual):
     fs = world.features
     index = sh.STRtree([f.shape for f in fs])
-    ctx = [digest(canonical([f.serial(), manual.get("models", {}).get(f.id)])) for f in fs]
-    recipes = {k: v for k, v in manual.items() if k != "models"}
+    frontages = manual.get("frontages", {})
+    ctx = [
+        digest(canonical([f.serial(), manual.get("models", {}).get(f.id), frontages.get(f.id)])) for f in fs
+    ]
+    recipes = {k: v for k, v in manual.items() if k not in ("models", "frontages")}
     r = world.region
     key = digest(
         canonical(
@@ -228,7 +231,7 @@ def generate(world, terrain, graph, report, work, study=False, cell=None, rebuil
     cache = work / "cells" / r.id / ("study" if study else "osm")
     dependencies = dependency_index(world, terrain, manual)
     ground = Ground(world, terrain)
-    buildings = Buildings(world, terrain, models)
+    buildings = Buildings(world, terrain, models, manual.get("frontages"))
     decor = Decor(world, terrain, manual)
     images = textures()
     glb = GLB(r)

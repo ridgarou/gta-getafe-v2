@@ -38,13 +38,22 @@
     "r13844099": {
       "id": "hospitalillo",
       "recipe": "hospital",
-      "anchor": [156.7,-14.4],
-      "right": [-34,13],
+      "anchor": [116.534,1.751],
+      "right": [-2.199,-4.955],
+      "wing": [[156.666,-14.387],[122.89,-1.432]],
       "height": 8.3,
       "levels": 2,
       "category": "patrimonio",
       "references": ["hospitalillo-2005"],
-      "view": [114,9,1.8,119,0,4.6]
+      "view": [103.8,5.2,1.8,115.435,-0.727,4.65]
+    }
+  },
+  "frontages": {
+    "w405341898": {
+      "start": [114.335,-3.204],
+      "end": [104.601,1.594],
+      "style": "ochre",
+      "references": ["hospitalillo-2005"]
     }
   },
   "squares": {"w93651763":"constitucion"},

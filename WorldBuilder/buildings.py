@@ -2,9 +2,10 @@
 
 import math
 from functools import partial
+from itertools import pairwise
 
 import shapely as sh
-from shapely import Point
+from shapely import LineString, Point
 
 from . import landmarks
 from .core import Invalid, digest
@@ -49,10 +50,11 @@ def draped_eave(mesh, poly, z, roof_mat, color, pitched):
 
 
 class Buildings:
-    def __init__(self, world, terrain, manual):
+    def __init__(self, world, terrain, manual, frontages=None):
         self.terrain = terrain
         self.region = world.region
         self.manual = manual
+        self.frontages = frontages or {}
         if any(f["recipe"] not in landmarks.RECIPES for f in manual.values()):
             raise Invalid("Receta manual desconocida")
         self.base = world.of("building")
@@ -68,6 +70,34 @@ class Buildings:
         for f in self.items:
             if (model := self.manual.get(f.id)) and f.shape.distance(Point(model["anchor"])) > 2:
                 raise Invalid(f"Revisar el anclaje manual de {model['id']}. La geometría ha cambiado")
+
+            if model and model["recipe"] == "hospital":
+                # Una esquina próxima no basta. Puerta y muro han de seguir lados
+                # distintos del contorno y la normal del portal debe mirar al exterior.
+                x, y = model["anchor"]
+                u, v = model["right"]
+                frame = Frame(None, (x, y), (u, v))
+                span = math.hypot(u, v)
+                line = LineString([*model["wing"], (x, y), (x + u, y + v)])
+                if (
+                    abs(span - landmarks.HOSPITAL_WIDTH) > 0.01
+                    or not f.shape.boundary.buffer(0.01).covers(line)
+                    or not f.shape.contains(Point(*frame.p(span / 2, 0.2, 0)[:2]))
+                    or f.shape.covers(Point(*frame.p(span / 2, -0.2, 0)[:2]))
+                ):
+                    raise Invalid("Revisar el frente corto y el lateral del Hospitalillo")
+        for key, row in self.frontages.items():
+            feature = next((f for f in self.base if f.id == key), None)
+            if (
+                not feature
+                or row["style"] not in {"ochre", "brick", "ivory"}
+                or not any(
+                    math.dist(a, row["start"]) < 0.01 and math.dist(b, row["end"]) < 0.01
+                    for poly in pieces(feature.shape)
+                    for a, b in pairwise(sh.orient_polygons(poly).exterior.coords)
+                )
+            ):
+                raise Invalid("Revisar el frente peatonal " + key)
 
     def street_side(self, a, b):
         ux, uy = b[0] - a[0], b[1] - a[1]
@@ -142,6 +172,9 @@ class Buildings:
             style = "stone" if model["recipe"] in ("townhall", "theatre") else "masonry"
             body = "f6edde"
             tint = WHITE
+        override = self.frontages.get(f.id)
+        if override:
+            style = override["style"]
         has_shops = bool(len(self.shops.query(poly, predicate="dwithin", distance=3.0)))
         ground = min(ztop - 0.55, zbase + 3.55)
         ground = max(ground, min(ztop - 0.3, zmax + 1.8))
@@ -159,6 +192,12 @@ class Buildings:
                     wall(zmin, ztop, body, style if model else "stone", (length / 5, (ztop - zmin) / 5))
                     continue
                 front, busy = self.street_side(a, b)
+                if (
+                    override
+                    and math.dist(a, override["start"]) < 0.01
+                    and math.dist(b, override["end"]) < 0.01
+                ):
+                    front, busy = True, True
                 cafe = front and (busy or has_shops or rng % 9 == 0) and length > 3.1
                 bays = max(1, round(length / 3.25))
                 floors = max(1, levels - 1)
@@ -216,7 +255,7 @@ class Buildings:
             top = "eee4db"
         pitched = (
             roof_tiles and not model and not poly.interiors and 60 < poly.area < 420 and len(coords) < 16
-        )
+        ) or bool(model and model["recipe"] == "hospital")
         draped_eave(mesh, poly, ztop, roof_mat, top, pitched)
         if not model and poly.area > 95 and rng % 3 != 0:
             q = poly.representative_point()

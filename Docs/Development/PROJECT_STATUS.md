@@ -1,5 +1,11 @@
 # Estado verificable del proyecto
 
+## CP-013 · 19 de diciembre de 2026, 22:22 UTC
+
+G05.1 activo. [#17](https://github.com/ridgarou/gta-getafe-v2/pull/17) integrada tras [CI](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50546328081) en [7744ff6](https://github.com/ridgarou/gta-getafe-v2/commit/7744ff6d492a1af396a599462d21988ef8476b29). En `fix/portada-y-paseo` se corrigió [VR-0001](../Mapping/VISUAL_REFERENCE_REQUESTS.md) sobre el segmento de 5,42 m del anillo exterior de r13844099. El umbral, la vista de la tercera parada y el frente de w405341898 se ajustan a la nueva esquina. El ala larga conserva el patio y queda libre del portal. Pendiente el contraste opcional de aspecto actual. Alpha.1 se conserva intacta.
+
+Se verificó primero la celda e437900_n4461900 con 9.302 triángulos y luego la región en `.world/alpha2`. El GLB intermedio SHA-256 `0edbf6b3f17913086bf807d1935e0b44205ae7086b410d22bd8bd66756fd7b1b` tiene 887.363 triángulos. Cero errores y avisos en Khronos, cinco paradas y 1.524,03 m en la prueba de movimiento. Se comparó desde el frente y la esquina en Blender 5.2.6 LTS. Pasaron 79 pruebas de Python y 11 de Node, Ruff y Prettier. Para continuar, ejecutar `python -m unittest Tests.test_centro` y ajustar la plaza y calle Madrid antes de la galería definitiva. La distribución todavía apunta a la edición anterior.
+
 ## CP-012 · 19 de diciembre de 2026, 22:10 UTC
 
 G05.1 reanudado en el hilo con el mismo contrato. Fase 1 publicada y en revisión tras recibir comentarios sobre las fachadas. Único árbol en `feature/cierre-piloto` sobre [70d1f8a](https://github.com/ridgarou/gta-getafe-v2/commit/70d1f8aef4e0dffce7e0024d0014bd2e33a399b5). Al recuperar la sesión se conservaron los cambios de `Scripts/checkpoint.py`, dos ficheros de pruebas y el [registro de la entrega](LAST_TECHNICAL_RELEASE.json). Ninguna generación seguía activa.

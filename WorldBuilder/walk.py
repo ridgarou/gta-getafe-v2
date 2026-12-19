@@ -5,6 +5,7 @@ import shapely as sh
 from shapely import Polygon
 
 from .geo import FOOT, pieces
+from .landmarks import HOSPITAL_WIDTH, THRESHOLD_DEPTH
 from .mesh import Frame
 
 STEP = 0.5
@@ -29,7 +30,7 @@ def obstacles(world, decor, manual):
             "townhall": (0, -1.62, 40.5, 2.1),
             "cathedral": (0, -1.43, 24.8, 1),
             "theatre": (0, -2.14, 30, 1),
-            "hospital": (35.6, -1.34, 42.85, 0.9),
+            "hospital": (0, -THRESHOLD_DEPTH, HOSPITAL_WIDTH, 0.1),
         }
         x, y, u, v = ext[model["recipe"]]
         yield Polygon([frame.p(a, b, 0)[:2] for a, b in [(x, y), (u, y), (u, v), (x, v)]])

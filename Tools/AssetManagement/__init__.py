@@ -123,10 +123,12 @@ def verify(work, *, local_only=False):
         if not ref["url"].startswith("https://commons.wikimedia.org/wiki/File:"):
             raise Invalid("Revisar el proveedor de referencias antes de incorporarlo")
         ids.add(ref["id"])
-    models = read(inventory["hitos-centro"])["models"]
+    area = read(inventory["hitos-centro"])
+    models = area["models"]
+    recipes = [*models.values(), *area.get("frontages", {}).values()]
     names = {f["id"] for f in models.values()}
     if len(names) != len(models) or any(
-        not f["references"] or not set(f["references"]) <= ids for f in models.values()
+        not f.get("references") or not set(f["references"]) <= ids for f in recipes
     ):
         raise Invalid("Receta sin referencia o con identificador duplicado")
     return inventory
