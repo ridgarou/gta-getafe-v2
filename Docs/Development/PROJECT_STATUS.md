@@ -1,5 +1,9 @@
 # Estado verificable del proyecto
 
+## CP-008 · 19 de diciembre de 2026, 12:38 UTC
+
+G05.1 activo, [fd99f54](https://github.com/ridgarou/gta-getafe-v2/commit/fd99f549140a7b115e7416b80ae1845aa434cab2) en `feature/distribucion-tecnica` pasó [CI](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488121034) y [auditoría](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488121026). La entrega local con galería, 12 adjuntos, pasó sumas, doble instalación y recuperación de fuentes. La galería ocupa 25.983.339 bytes. No hay publicación todavía. Se añadieron controles de promoción con GitHub CLI y verificación de una descarga anónima en Actions. Las 58 pruebas Python y once de Node pasaron localmente. Pendientes los checks remotos del nuevo commit, integración y [promoción](../../Tools/Packaging/README.md).
+
 ## CP-007 · 19 de diciembre de 2026, 12:35 UTC
 
 G05.1 activo en la [PR #12](https://github.com/ridgarou/gta-getafe-v2/pull/12), rama `feature/distribucion-tecnica` sobre [fb1ce40](https://github.com/ridgarou/gta-getafe-v2/commit/fb1ce407bc343810c949945f4babeb9caabe22bd). La [verificación general](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50487931990) pasó. El [grafo de dependencias](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50487932060) respondió 403. Se sustituyó esa consulta por control directo de 382 hashes de 11 versiones en PyPI y auditoría npm. Ambos pasaron localmente. Pendiente la nueva CI.
