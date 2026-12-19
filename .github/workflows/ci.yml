@@ -30,6 +30,6 @@ jobs:
           python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes
           -r WorldBuilder/requirements.txt -r WorldBuilder/tools.txt
       - run: python -m pip check
-      - run: ruff check WorldBuilder Scripts
-      - run: ruff format --check WorldBuilder Scripts
+      - run: ruff check WorldBuilder Scripts Tools
+      - run: ruff format --check WorldBuilder Scripts Tools
       - run: python -m unittest discover -v

@@ -11,6 +11,7 @@ from shapely.errors import GEOSException
 
 from . import VERSION, acquire, cadastre
 from .core import ROOT, Region, log, save
+from .generate import generate, validate_export
 from .geo import extract
 from .network import build
 from .report import assess
@@ -42,9 +43,20 @@ def run(argv=None):
     )
     cat.add_argument("--zip", type=Path)
     cat.add_argument("--offline", action="store_true")
+    gen = cmds.add_parser(
+        "generate", aliases=["export"], parents=[common], help="Construir la escena GLB y los informes"
+    )
+    gen.add_argument("--cell", help="Solo una celda eNNNNNN_nNNNNNNN, más edificios completos asignados")
+    gen.add_argument("--rebuild", action="store_true", help="Recalcular las celdas sin usar caché")
+    gen.add_argument("--study", action="store_true", help="Usar el análisis BU local, salida privada")
+    verify = cmds.add_parser("verify", parents=[common], help="Verificar archivos, geometría y manifiesto")
+    verify.add_argument("--folder", type=Path)
     args = cli.parse_args(argv)
     region = Region.load(args.region)
     work = args.work
+    if args.step == "verify":
+        validate_export(args.folder or work / "output" / region.id)
+        return
     if args.step == "download":
         acquire.cache(region, work, args.offline, args.sources, args.candidate)
         return
@@ -52,6 +64,9 @@ def run(argv=None):
     world = extract(region, elements)
     graph = build(world)
     report = assess(world, terrain, graph)
+    if args.step in ("generate", "export"):
+        generate(world, terrain, graph, report, work, args.study, args.cell, args.rebuild)
+        return
     if args.step == "compare":
         z = cadastre.acquire(region, work, args.zip, args.offline)
         summary, details = cadastre.compare(world, list(cadastre.parts(region, z)))

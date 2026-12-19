@@ -1,6 +1,13 @@
 name: Piloto geográfico
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'WorldBuilder/**'
+      - 'WorldData/**'
+      - 'Assets/Original/**'
+      - '.github/workflows/world.yml'
 permissions:
   contents: read
 concurrency:
@@ -25,3 +32,13 @@ jobs:
       - run: python -m WorldBuilder download
       - run: python -m WorldBuilder process
       - run: python -m WorldBuilder report
+      - run: python -m WorldBuilder generate
+      - run: python -m WorldBuilder verify
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: Viewer
+      - run: npm run validate
+        working-directory: Viewer

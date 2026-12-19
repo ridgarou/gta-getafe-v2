@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "region": "getafe-centro",
+  "models": {
+    "w839255755": {
+      "id": "casa-consistorial",
+      "recipe": "townhall",
+      "anchor": [-28.0, -114.0],
+      "right": [9.3,40],
+      "height": 14.6,
+      "levels": 4,
+      "category": "cívico",
+      "references": ["ayuntamiento-2014", "reloj-2014", "ayuntamiento-2002"],
+      "view": [11,-102, 1.8, -23,-94, 10.1]
+    },
+    "w384574582": {
+      "id": "magdalena",
+      "recipe": "cathedral",
+      "anchor": [216,-237],
+      "right": [4,-24],
+      "height": 17,
+      "levels": 1,
+      "category": "patrimonio",
+      "references": ["catedral-oeste","catedral-lateral","catedral-norte"],
+      "view": [181,-251, 1.8, 217,-249, 18]
+    },
+    "w413620446": {
+      "id": "garcia-lorca",
+      "recipe": "theatre",
+      "anchor": [-31,422],
+      "right": [30,0.3],
+      "height": 15.4,
+      "levels": 3,
+      "category": "cultura",
+      "references": ["teatro-1","teatro-2"],
+      "view": [-24,408, 1.8, -13,422, 7.5]
+    },
+    "r13844099": {
+      "id": "hospitalillo",
+      "recipe": "hospital",
+      "anchor": [156.7,-14.4],
+      "right": [-34,13],
+      "height": 8.3,
+      "levels": 2,
+      "category": "patrimonio",
+      "references": ["hospitalillo-2005"],
+      "view": [114,9,1.8,119,0,4.6]
+    }
+  },
+  "squares": {"w93651763":"constitucion"},
+  "avenues": ["Calle Madrid"]
+}
