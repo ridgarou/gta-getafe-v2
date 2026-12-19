@@ -1,0 +1,89 @@
+{
+  "version": "v0.1.0-alpha.1",
+  "date": "2026-12-19",
+  "glb": "5f3f6fdf957475c7dfef9ed9807610b396440cd88e67751dda571b9bc2b0c87e",
+  "html": "3f5a7512a0433a97eebc98cb7d635f7296a5be8b1ef8d09dd37262a1eb279170",
+  "images": {
+    "Antes/garcia-lorca.png": "7128f38de974035a2acb7ad695882e5e97f44701dccdd0cb92da4b4a41281712",
+    "Antes/hospitalillo.png": "b58955d30ac21192b90a9b3902ad9271e3846bcf9d5d04bf16416f2a86ccd862",
+    "Blender/calle.png": "121f761a9fe09d21fdad8fa77e1d71b5bdf554e04fad3496f8eb5a8589e72c7b",
+    "Blender/casa-consistorial.png": "363a3ac956cbd112837c6e4b1f499544ea2183e1114c5d26b08240aa25c2579f",
+    "Blender/centro.png": "7183b0f18c94e4ed78eceed3c6c1105d0bcc88fe663cdcece56ac2671f95e782",
+    "Blender/garcia-lorca.png": "0425ac6160dfbeeace537047d6da1d5899764a4c9701fdddfda9c4c8b70a0c8c",
+    "Blender/hospitalillo.png": "e6e94e927f3e99d79634e9e57c9a4ac0a9cb09f9f27e3e43765fc3c767109bce",
+    "Blender/magdalena.png": "15307e3bbc846e2e948c2acf20b57e1db38f74af7ce859109d5d3f3f3b87d588",
+    "Blender/overview.png": "6103ea0952bcc5d54fe066d96bf3c00dc77f499aa070e5d6fa126508ee84a016",
+    "Blender/plaza.png": "739742f3a19e7ac570105af26c88c28c2a241f067820f88e251cadc61f123eb4",
+    "Visor/aerea.png": "534a0a726aadd29fb52858082954cdba1fb8d13202aa2e12e69a63368b9597f2",
+    "Visor/catedral.png": "756f0262396f9b217512019619c4554eb48a81366d45d6879704ae461bf3554e",
+    "Visor/mapa.png": "fa7c753a0a613cb364b9e6b67d676f48005969f5372f6c8f774a073f5a8fdf52",
+    "Visor/mobile-aerea.png": "a3b360f289d0713e6a0de37ae0dfc395c775d8e9ca460e5bf3a45156e43d2ab8",
+    "Visor/mobile-catedral.png": "119435a8d864d247aead3f1f12da0c09f5c5f484b710115e5f7094f1d546bbef",
+    "Visor/mobile-mapa.png": "805c3603ac26c9ef88253aeb1d233e64f164886fdaff6d29215616a0a6bb3bff",
+    "Visor/mobile-pausa.png": "20cb3e9934c6eeacf42389b667a21fd6a6b0d439a5f25f9e868b7cfc4738cbdb",
+    "Visor/mobile-plaza.png": "51066983b21b0571968d928f46be60a41bafd1fc3897df92a2988b3901dcd55c",
+    "Visor/mobile-ruta.png": "ee7e618e62cf86860f4edd29bfb0890a8b7b560362e829fe9b59400ecc012830",
+    "Visor/pausa.png": "1f02bbf3ffc84d5a3f6cba8be357988783ce4e02ca786ace3a882a5c94abbfb0",
+    "Visor/plaza.png": "d0e6064001019c6979f4d44eb8ae3c0eb3161f02c409f13e77d9877c3c4b65b5",
+    "Visor/ruta.png": "cfca94589532bebcd07a7f34986de661ffb5a070658fd1011d546f7cbb701665"
+  },
+  "blender": {
+    "version": "5.2.6 LTS",
+    "meshes": 298,
+    "faces": 885563,
+    "min_xyz": [
+      -500.9996643066406,
+      -500.59295654296875,
+      -9.0
+    ],
+    "max_xyz": [
+      500.1562805175781,
+      500.2593688964844,
+      45.130001068115234
+    ],
+    "materials": 16
+  },
+  "browser": [
+    {
+      "browser": "156.0.8078.79",
+      "direct_file": false,
+      "full_test": true,
+      "html": "3f5a7512a0433a97eebc98cb7d635f7296a5be8b1ef8d09dd37262a1eb279170",
+      "mobile_emulation": false,
+      "network_requests": 0,
+      "offline": true,
+      "page_errors": 0
+    },
+    {
+      "browser": "156.0.8078.79",
+      "direct_file": false,
+      "full_test": true,
+      "html": "3f5a7512a0433a97eebc98cb7d635f7296a5be8b1ef8d09dd37262a1eb279170",
+      "mobile_emulation": true,
+      "network_requests": 0,
+      "offline": true,
+      "page_errors": 0
+    }
+  ],
+  "before_glb": "d54b75fa8de73a3fb00deb54dec2867ceddebc403d8c9852eccad9265c7335a3",
+  "before_blender": {
+    "version": "5.2.6 LTS",
+    "meshes": 298,
+    "faces": 881329,
+    "min_xyz": [
+      -500.9996643066406,
+      -500.59295654296875,
+      -9.0
+    ],
+    "max_xyz": [
+      500.1562805175781,
+      500.2593688964844,
+      45.130001068115234
+    ],
+    "materials": 17
+  },
+  "credits": [
+    "© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright",
+    "Obra derivada de MDT05-cob1 2008-2015 CC-BY 4.0 scne.es"
+  ]
+}

@@ -250,18 +250,104 @@ def theatre(f):
 
 
 def hospital(f):
-    f.box(39.2, 1.16, -0.72, 7.3, 4.7, 9.14, "f2d2ad", "stone", 5.5)
-    f.arch(39.2, -1.22, 0, 3.06, 3.78, "b96949")
-    f.arch(39.2, -1.24, 0, 2.61, 3.53, "382921")
-    f.front(39.2, -1.25, 4.14, 2.49, 2.92, WHITE, "ladrillo")
-    f.front(39.2, -1.28, 4.17, 1.79, 2.56, "46555a")
-    f.box(39.2, -1.51, 4.08, 2.5, 1, 0.17, IRON)
-    for i in range(12):
-        f.box(38.08 + i * 0.2, -2.02, 4.19, 0.038, 0.06, 0.93, IRON)
-    f.box(39.2, -2.02, 5.12, 2.49, 0.07, 0.07, IRON)
-    f.box(39.2, 0.01, 8.27, 7.8, 2.6, 0.24, "cd9270")
-    f.arch(39.2, -1.25, 8.51, 4.2, 2.84, "edc7a6")
-    f.arch(39.2, -1.28, 8.61, 1.34, 1.92, "bd7952")
+    """Frente del Hospitalillo. Interpretación de la foto de 2005, cotas estimadas."""
+    x = 39.2
+    cream, stone, brick = "f0d7b6", "9f9285", "aa654b"
+    f.box(x, 1.16, -0.72, 7.3, 4.7, 9.14, cream, "stone", 5.5)
+    # Contraste del zócalo de granito y las esquinas de ladrillo a soga.
+    for side in (-1, 1):
+        f.box(x + side * 2.50, -1.23, -0.52, 2.29, 0.15, 1.5, stone, "stone", 2)
+        for k in range(8):
+            f.front(x + side * 2.46, -1.318, k * 0.136, 2.24, 0.013, "756e69")
+        for i in range(65):
+            width = 0.57 + (0.34 if (i // 4) % 2 == 0 else 0.015)
+            f.front(
+                x + side * (3.615 - width / 2),
+                -1.22,
+                1.02 + i * 0.102,
+                width,
+                0.081,
+                (brick, "a25641", "bc7459")[i % 3],
+            )
+        for k in range(12):
+            f.front(x + side * 1.41, -1.325, 0.94 + k * 0.112, 0.45 + (k // 3) % 2 * 0.16, 0.091, brick)
+        f.box(x + side * 1.5, -1.41, 3.54, 0.062, 0.5, 0.61, IRON)
+        f.box(x + side * 1.5, -1.65, 3.56, 0.098, 0.065, 0.51, IRON)
+    # Arco con dovelas radiales y dos hojas de madera.
+    f.arch(x, -1.31, -0.15, 2.47, 3.56, "2a2425")
+    for j in range(35):
+        angle = math.pi * (j + 0.5) / 35
+        radius = 1.415
+        f.bar(
+            x + radius * math.cos(angle),
+            -1.34,
+            2.175 + radius * math.sin(angle),
+            0.407,
+            0.098,
+            angle,
+            (brick, "a75a43", "8e4632")[j % 3],
+        )
+    for j in range(-5, 6):
+        f.front(x + 0.22 * j, -1.341, -0.05, 0.014, 2.18, "433331")
+    for side in (-1, 1):
+        for z in (0.35, 1.52, 2.03):
+            f.front(x + side * 0.61, -1.348, z, 1.14, 0.043, "191b1d")
+        f.disc(x + side * 0.16, -1.36, 1.27, 0.047, GOLD, 12)
+    # Remates dentados en el balcón y contraventanas grises.
+    for side in (-1, 1):
+        for j in range(24):
+            width = 0.37 + 0.17 * ((j // 3) % 2)
+            f.front(x + side * (0.83 + width / 2), -1.25, 4.1 + j * 0.119, width, 0.098, brick)
+    for j in range(-12, 13):
+        f.bar(x + j * 0.087, -1.254, 7.19, 0.58, 0.066, math.pi / 2 - j * 0.022, brick)
+    f.front(x, -1.28, 4.13, 1.76, 2.81, "303537")
+    for side in (-1, 1):
+        f.front(x + side * 0.412, -1.306, 4.17, 0.77, 2.68, "5d777b")
+        for j in range(4):
+            f.front(x + side * 0.412, -1.327, 4.24 + j * 0.635, 0.61, 0.536, "455d62")
+            f.front(x + side * 0.412, -1.337, 4.27 + j * 0.635, 0.55, 0.47, "6a8083")
+    f.box(x, -1.51, 4.08, 2.5, 1, 0.17, IRON)
+    for i in range(17):
+        f.box(x - 1.2 + i * 0.15, -2.02, 4.19, 0.027, 0.039, 0.93, IRON)
+    for z in (4.39, 4.91, 5.12):
+        f.box(x, -2.02, z, 2.49, 0.07, 0.046, IRON)
+    for h, w in ((7.68, 7.41), (7.81, 7.53), (8.27, 7.8)):
+        f.box(x, -1.21, h, w, 0.29, 0.12, "c59b75")
+
+    # Espadaña de perfil mixtilíneo, hornacina y remate de diseño propio.
+    def crest(u):
+        a = abs(u)
+        if a < 0.94:
+            return 10.74
+        if a < 2.8:
+            return 10.74 - 1.38 * math.sin((a - 0.94) / 1.86 * math.pi / 2)
+        return 9.36 - 0.89 * ((a - 2.8) / 0.85) ** 2
+
+    for j in range(72):
+        u = (j / 72 - 0.5) * 7.3
+        v = ((j + 1) / 72 - 0.5) * 7.3
+        a, b = crest(u), crest(v)
+        f.mesh.quad(
+            f.p(x + u, -1.217, 8.35),
+            f.p(x + v, -1.217, 8.35),
+            f.p(x + v, -1.217, b),
+            f.p(x + u, -1.217, a),
+            cream,
+        )
+        f.mesh.quad(
+            f.p(x + u, -1.235, a - 0.07),
+            f.p(x + v, -1.235, b - 0.07),
+            f.p(x + v, -1.235, b),
+            f.p(x + u, -1.235, a),
+            "b88361",
+        )
+        f.mesh.quad(
+            f.p(x + u, -1.25, a), f.p(x + v, -1.25, b), f.p(x + v, -0.68, b), f.p(x + u, -0.68, a), "c3906a"
+        )
+    f.arch(x, -1.245, 8.48, 1.25, 1.86, brick)
+    f.arch(x, -1.26, 8.53, 0.91, 1.51, "7b5040")
+    f.cylinder(x, -1.332, 8.55, 0.208, 0.88, "efe8d8", 0.103, n=9)
+    f.disc(x, -1.41, 9.55, 0.13, "ece1d0")
     for x in range(2, 36, 4):
         for h in (1, 4.32):
             f.front(x, -0.11, h, 1.4, 2.25, "bd7a59")

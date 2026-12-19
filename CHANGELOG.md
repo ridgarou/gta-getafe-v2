@@ -1,8 +1,8 @@
 # Registro de cambios
 
-## En preparación · v0.1.0-alpha.1
+## v0.1.0-alpha.1 · Getafe World Builder
 
-Primera entrega técnica de Getafe World Builder. Pendiente de publicación.
+Primera entrega técnica del generador, el visor sin conexión y los paquetes del Centro.
 
 ### Funciones y fidelidad geográfica
 
@@ -14,8 +14,11 @@ Primera entrega técnica de Getafe World Builder. Pendiente de publicación.
 
 - Se corrigió el YAML de las instalaciones con hashes. Se evitó la evaluación dinámica en el ensayo CSP y el paso diagonal por esquinas cerradas durante el cálculo de rutas.
 - Caché verificable por celdas, simplificación de rutas, sombras estáticas y descarte por distancia. Sin mediciones representativas de FPS en Windows.
+- Se corrigieron los acentos de los rótulos del teatro y la cafetería. El Hospitalillo incorpora ladrillo radial, contraventanas, barandilla y remate inspirados en la referencia histórica de 2005.
+- Al agrupar los ocho tipos de bajo en una textura, las llamadas de dibujo estimadas por Khronos pasaron de 1.610 a 1.359 para los mismos 885.563 triángulos. Un cambio de texto en el catálogo permite reutilizar la geometría.
 
 ### Infraestructura y compatibilidad
 
 - CI de Python y JavaScript en GitHub Free, generación en workflow separado, acciones por SHA, políticas de almacenamiento, especificación consolidada y checkpoints.
+- Asset Manager con comprobación de licencias, caché y marcas de instalación. El instalador comprueba el SHA-256 de los ZIP y de cada fichero antes de aceptar una versión. Las instalaciones modificadas se conservan.
 - Primera versión del formato de partida local. No hay una versión jugable anterior que migrar. Unreal, cooking y distribución de juego permanecen pendientes.

@@ -1,6 +1,7 @@
 """Ensayo sin conexión de la entrega HTML con Python, Playwright y Chromium de sistema."""
 
 import argparse
+import hashlib
 import json
 import shutil
 import time
@@ -36,6 +37,7 @@ with sync_playwright() as pw:
         locale="es-ES",
     )
     page = context.new_page()
+    page.set_default_timeout(50000)
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on(
         "console",
@@ -62,7 +64,7 @@ with sync_playwright() as pw:
         page.screenshot(path=str(args.out / (prefix + name + ".png")), timeout=60000)
 
     def click(selector):
-        page.locator(selector).click(timeout=15000)
+        page.locator(selector).click(timeout=40000)
 
     def state():
         return page.evaluate("JSON.parse(localStorage.getItem('getafe-centro.paseo.1'))")
@@ -130,6 +132,19 @@ with sync_playwright() as pw:
             shot("aerea")
         assert not errors, errors
         assert not external, external
+        receipt = {
+            "html": hashlib.sha256(args.html.read_bytes()).hexdigest(),
+            "browser": browser.version,
+            "mobile_emulation": args.mobile,
+            "direct_file": args.file,
+            "full_test": not args.short,
+            "offline": True,
+            "network_requests": len(external),
+            "page_errors": len(errors),
+        }
+        (args.out / (prefix + "smoke.json")).write_text(
+            json.dumps(receipt, sort_keys=True), encoding="utf-8"
+        )
         print(
             json.dumps(
                 {

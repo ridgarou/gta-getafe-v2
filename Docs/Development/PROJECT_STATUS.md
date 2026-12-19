@@ -1,5 +1,31 @@
 # Estado verificable del proyecto
 
+## CP-008 · 19 de diciembre de 2026, 12:38 UTC
+
+G05.1 activo, [fd99f54](https://github.com/ridgarou/gta-getafe-v2/commit/fd99f549140a7b115e7416b80ae1845aa434cab2) en `feature/distribucion-tecnica` pasó [CI](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488121034) y [auditoría](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50488121026). La entrega local con galería, 12 adjuntos, pasó sumas, doble instalación y recuperación de fuentes. La galería ocupa 25.983.339 bytes. No hay publicación todavía. Se añadieron controles de promoción con GitHub CLI y verificación de una descarga anónima en Actions. Las 58 pruebas Python y once de Node pasaron localmente. Pendientes los checks remotos del nuevo commit, integración y [promoción](../../Tools/Packaging/README.md).
+
+## CP-007 · 19 de diciembre de 2026, 12:35 UTC
+
+G05.1 activo en la [PR #12](https://github.com/ridgarou/gta-getafe-v2/pull/12), rama `feature/distribucion-tecnica` sobre [fb1ce40](https://github.com/ridgarou/gta-getafe-v2/commit/fb1ce407bc343810c949945f4babeb9caabe22bd). La [verificación general](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50487931990) pasó. El [grafo de dependencias](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50487932060) respondió 403. Se sustituyó esa consulta por control directo de 382 hashes de 11 versiones en PyPI y auditoría npm. Ambos pasaron localmente. Pendiente la nueva CI.
+
+Se instaló el paquete inicial dos veces en un destino limpio, se leyeron los ZIP fuera de la caché original y se reconstruyeron sin red las 100 celdas, sin reutilizar ninguna. La comparación binaria de todo el directorio de exportación fue idéntica. [Informe](../Mapping/FidelityReports/CENTRO.md) y [hashes de 22 imágenes](../Mapping/FidelityReports/v0.1.0-alpha.1.json) listos para validar la galería con el paquete. Próximo paso, completar las pruebas de publicación en [NEXT_STEPS](NEXT_STEPS.md).
+
+## CP-006 · 19 de diciembre de 2026, 12:33 UTC
+
+G05.1 activo en `feature/distribucion-tecnica` tras [e12560e](https://github.com/ridgarou/gta-getafe-v2/commit/e12560e). Se implementaron la distribución técnica, el instalador sin dependencias y el ensayo de instalación offline en el workflow del piloto. Pasaron 51 pruebas Python, incluidas ocho de distribución. Chromium 156.0.8078.79 completó el ensayo de escritorio y el táctil emulado del HTML de CP-005 con intercepción exclusiva del documento, sin peticiones externas ni errores de página. Se generaron doce capturas y continúa el render de la galería. Ambas VR siguen solicitadas.
+
+La variante privada se reconstruyó al cambiar las recetas. Conserva el análisis de agosto de 2026 con 1.249 alturas basadas en plantas catastrales y 111 tipológicas. Su manifiesto pasó la verificación con 911.667 triángulos. La publicación exige el perfil público de 885.563. Siguiente paso en [NEXT_STEPS](NEXT_STEPS.md), comprobar el paquete completo antes de integrar.
+
+## CP-005 · 19 de diciembre de 2026, 12:25 UTC
+
+G05.1 activo, fase 1 en `feature/distribucion-tecnica`. [090ad9b](https://github.com/ridgarou/gta-getafe-v2/commit/090ad9b) incorporó el Asset Manager. Se verifican seis entradas tras añadir `Assets/Original/comercios.json`. Se corrigió el texto acentuado, se separaron ocho escaparates ficticios y se detalló el acceso del Hospitalillo según la vista de 2005. VR-0001 y VR-0002 siguen solicitadas.
+
+La escena de CP-001 queda como referencia anterior. La nueva tiene SHA-256 `5f3f6fdf957475c7dfef9ed9807610b396440cd88e67751dda571b9bc2b0c87e`, 76.356.520 bytes, 885.563 triángulos, 16 materiales y 298 mallas confirmadas en Blender 5.2.6 LTS. Validador glTF sin advertencias ni errores. El control de cinco paradas recorrió 1.523,80 m. El HTML tiene SHA-256 `3f5a7512a0433a97eebc98cb7d635f7296a5be8b1ef8d09dd37262a1eb279170`. Comprobar el resultado de los nuevos renders, las pruebas de navegador y la construcción de los paquetes antes de publicarlos.
+
+## CP-004 · 19 de diciembre de 2026, 12:16 UTC
+
+G01 completado. G05.1 sigue activo. Fase 1 en `feature/distribucion-tecnica` sobre [26d17b9](https://github.com/ridgarou/gta-getafe-v2/commit/26d17b9c6e748aa931a9713b3ae1ae8a1519ce54). La [PR #11](https://github.com/ridgarou/gta-getafe-v2/pull/11) pasó la [ejecución 50486174344](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50486174344) en 78a2162. El checkout limpio validó 33 pruebas Python, once de Node y la coherencia de los documentos. Las consultas de npm audit y pip-audit sobre las versiones fijadas no encontraron vulnerabilidades conocidas. Sin cambios en la región, el HTML o las solicitudes desde CP-003. Sigue pendiente empaquetar y volver a descargar los archivos públicos.
+
 ## CP-003 · 19 de diciembre de 2026, 12:08 UTC
 
 G05.1 activo en el hilo y catálogo, fase 1. `feature/continuidad` sobre [88ad303](https://github.com/ridgarou/gta-getafe-v2/commit/88ad3030c21bac92de52a322f5967323ab2e9ead), una copia de trabajo. [PR #10](https://github.com/ridgarou/gta-getafe-v2/pull/10) integrada tras [CI 50485059270](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50485059270) correcta en 402705f. Sin release todavía. Siete issues abiertas. #1–3 para distribución del piloto, #4 requiere Unreal, [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) registra las dos solicitudes visuales, #6 mantiene abierta la licencia propia y #7 requiere Windows.
