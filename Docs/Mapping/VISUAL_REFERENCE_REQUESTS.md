@@ -9,6 +9,7 @@ La primera serie cubre tres puntos del Centro. Se puede empezar en la plaza, seg
 | VR-0003 | Implemented | 2026-12-19 | 2026-12-19 | Media | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | B provisional. Acceso despejado, vaso cuadrado y jardines cartografiados |
 | VR-0004 | Implemented | 2026-12-20 | 2026-12-20 | Alta | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | B provisional. Entrada trasladada al frente de ladrillo y escalinata transitable |
 | VR-0005 | Implemented | 2026-12-20 | 2026-12-20 | Media | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | B provisional. Frente acristalado y ocre, visera y acceso desde la plaza de la Unesco |
+| VR-0006 | Requested | 2026-12-20 | — | Media | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | Acceso occidental a la catedral, a la espera de contraste reciente |
 
 El 19 de diciembre de 2026 se recibieron las tres series, con imágenes a pie de calle de mayo de 2025 y vistas aéreas del servicio de Google. Permiten entender qué zonas señala el titular. Hay perspectivas repetidas, oclusiones y rótulos superpuestos. No se acredita la situación de diciembre de 2026. Se excluyen del repositorio, mediciones, texturas, modelos derivados y distribuciones. Se mantienen los [criterios de licencias](../Licensing/README.md). Las modificaciones se fundamentan en OSM, MDT05, [referencias de procedencia conocida](../../WorldData/references/centro.json) y diseño propio.
 
@@ -52,6 +53,16 @@ El mismo día, ambas pasaron de `Received` a `Implemented` en [385d710](https://
 **Plaza de la Unesco, hacia la calle Ferrocarril** · [w386161209](https://www.openstreetmap.org/way/386161209) frente a [w118461531](https://www.openstreetmap.org/way/118461531). La huella se llama Getafe Centro en el extracto de OSM. Las vistas de [2005](https://commons.wikimedia.org/wiki/File:Getafecentral.JPG) y [2010](https://commons.wikimedia.org/wiki/File:Panoramica_estaci%C3%B3n_cercanias_-_Getafe_Central.jpg) documentan el frente de vidrio y paneles de color ocre, el rótulo y la marquesina.
 
 **Contraste opcional del 20 de diciembre** · Desde la plaza, cerca de [40.309999, −3.733305](https://www.google.com/maps/search/?api=1&query=40.309999%2C-3.733305), mirando al oeste, confirmar si se mantienen los paneles y la marquesina. Basta una descripción fechada o una foto propia del conjunto desde el espacio peatonal. Solo interesa el exterior público.
+
+## VR-0006 · Catedral de Santa María Magdalena
+
+**Plaza de la Magdalena, hacia el este** · [w384574582](https://www.openstreetmap.org/way/384574582). Las dos vistas de 2021 documentan [la portada](https://commons.wikimedia.org/wiki/File:Getafe_Cathedral_2021_-_West_Facade_Frontal.jpg) y [su relación con la torre](https://commons.wikimedia.org/wiki/File:Getafe_Cathedral_2021_-_West_Facade_Side.jpg). Faltan datos actuales del contacto de la puerta con la plaza, el firme y la posición del arbolado.
+
+**Petición opcional del 20 de diciembre** · Cerca de [40.303959, −3.729674](https://www.google.com/maps/search/?api=1&query=40.303959%2C-3.729674), en espacio público y seguro, indicar el pavimento, escalones o cambios de cota y los árboles cercanos. Sirve una descripción propia fechada o una vista horizontal que incluya puerta y base de la torre. La posición es orientativa. La revisión de la catedral no condiciona la publicación del piloto.
+
+## Entrega verificada del 20 de diciembre
+
+Los cambios de VR-0001 a VR-0005 se pueden revisar en el [visor de alpha.3](https://github.com/ridgarou/gta-getafe-v2/releases/download/v0.1.0-alpha.3/Getafe-Centro.html) y en [la galería descargable](https://github.com/ridgarou/gta-getafe-v2/releases/download/v0.1.0-alpha.3/Getafe-Vistas.zip). Descomprimirla y abrir `Comparar.html`. Hay 12 vistas con la misma cámara en ambas versiones y 20 capturas de navegación. El [informe](FidelityReports/PORTADA.md) relaciona cada vista con las fuentes y los límites. Los ajustes del Hospitalillo y el teatro se pueden comprobar con el viaje rápido a cada fachada. Se mantiene la solicitud opcional VR-0006. No se han recibido confirmaciones de campo que permitan marcar las fachadas como actuales.
 
 ## Cómo colaborar
 
