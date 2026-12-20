@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'"
     />
-    <title>Getafe Centro · Del Ayuntamiento al Hospitalillo</title>
+    <title>Getafe Centro · Del Ayuntamiento a la estación</title>
     <style>
       :root {
         color-scheme: light;
@@ -112,8 +112,8 @@
       .switch button:hover {
         background: #345862;
       }
-      .switch [aria-pressed='true'],
-      .switch [aria-pressed='true']:hover {
+      .switch [aria-pressed="true"],
+      .switch [aria-pressed="true"]:hover {
         background: var(--gold);
         color: var(--text);
       }
@@ -167,6 +167,13 @@
         border-top: 1px solid var(--rule);
         color: var(--muted);
       }
+      #list {
+        max-height: max(360px, calc(100dvh - 230px));
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #9caca8 transparent;
+        padding-right: 5px;
+      }
       .entry {
         display: flex;
         text-align: left;
@@ -180,11 +187,11 @@
         font-variant-numeric: tabular-nums;
         color: #687e80;
       }
-      .entry[aria-current='true'] {
+      .entry[aria-current="true"] {
         background: var(--text);
         color: white;
       }
-      .entry[aria-current='true'] span {
+      .entry[aria-current="true"] span {
         color: var(--gold);
       }
       .step {
@@ -229,7 +236,7 @@
         inset: 0;
         pointer-events: none;
       }
-      #frame[data-type='pair'] #past {
+      #frame[data-type="pair"] #past {
         clip-path: inset(0 calc(100% - var(--drag)) 0 0);
       }
       .tag {
@@ -290,12 +297,12 @@
         outline: 3px solid #337dc8;
         outline-offset: 3px;
       }
-      #frame[data-type='mobile'] {
+      #frame[data-type="mobile"] {
         aspect-ratio: auto;
         height: min(75vh, 844px);
         background: #193840;
       }
-      #frame[data-type='desktop'] {
+      #frame[data-type="desktop"] {
         aspect-ratio: 1366/768;
       }
       #info {
@@ -318,7 +325,7 @@
         text-decoration: none;
       }
       .actions a::after {
-        content: '';
+        content: "";
         display: inline-block;
         width: 12px;
         height: 12px;
@@ -455,7 +462,8 @@
           ><strong>Getafe <b>/ Centro</b></strong>
         </div>
         <nav class="switch" aria-label="Tipo de vista">
-          <button data-mode="pair">Comparar</button><button data-mode="desktop">Escritorio</button
+          <button data-mode="pair">Comparar</button
+          ><button data-mode="desktop">Escritorio</button
           ><button data-mode="mobile">Móvil</button>
         </nav>
       </div>
@@ -501,13 +509,16 @@
             </button>
           </div>
         </div>
-        <noscript>Activa JavaScript o abre las carpetas Antes, Blender y Visor.</noscript>
+        <noscript
+          >Activa JavaScript o abre las carpetas Antes, Blender y
+          Visor.</noscript
+        >
         <div id="frame" data-type="pair">
           <img id="now" alt="" />
           <img id="past" alt="" />
           <div id="track">
             <span id="old" class="tag">Antes · alpha.1</span
-            ><span id="new" class="tag">Ahora · alpha.2</span>
+            ><span id="new" class="tag">Ahora · alpha.3</span>
             <div id="rail">
               <span
                 ><svg
@@ -534,7 +545,8 @@
           />
         </div>
         <p id="error" hidden>
-          Extrae el ZIP completo y abre Comparar.html junto a las carpetas Antes, Blender y Visor.
+          Extrae el ZIP completo y abre Comparar.html junto a las carpetas
+          Antes, Blender y Visor.
         </p>
         <p id="caption"></p>
         <div class="stats">
@@ -548,218 +560,273 @@
     </main>
     <footer>
       <span
-        >© OpenStreetMap contributors · ODbL 1.0 · Obra derivada de MDT05-cob1 2008-2015 CC-BY 4.0
-        scne.es</span
+        >© OpenStreetMap contributors · ODbL 1.0 · Obra derivada de MDT05-cob1
+        2008-2015 CC-BY 4.0 scne.es</span
       >
       <span
-        ><a href="VISTAS.md">Método y límites</a> · <a href="evidencia.json">Datos de las tomas</a> ·
+        ><a href="VISTAS.md">Método y límites</a> ·
+        <a href="evidencia.json">Datos de las tomas</a> ·
         <a href="THIRD_PARTY_NOTICES.md">Créditos</a></span
       >
     </footer>
     <script>
       const pairs = [
         [
-          'portada',
-          'Hospitalillo de San José',
-          'La portada',
-          'Al llegar desde calle Madrid, el arco de ladrillo, la puerta y el balcón aparecen en el frente corto. Desliza la línea para ver la pared que había en la primera versión.',
+          "acceso-teatro",
+          "Ramón y Cajal",
+          "La entrada del teatro",
+          "La escalinata conduce a las puertas de forja en el frente retranqueado de ladrillo. El rótulo del Teatro García Lorca queda a su derecha.",
         ],
         [
-          'esquina',
-          'Hospitalillo de San José',
-          'La esquina',
-          'La fachada de acceso y el ala larga se encuentran en la esquina. El ancho del frente se ajusta al segmento de 5,42 m del contorno del edificio.',
+          "auditorio",
+          "Ramón y Cajal",
+          "El auditorio",
+          "Se ha retirado la entrada acristalada que aparecía junto al rótulo. El cuerpo claro tiene un zócalo curvo, molduras circulares y una escalera auxiliar.",
         ],
         [
-          'lateral',
-          'Hospitalillo de San José',
-          'El ala larga',
-          'La puerta desaparece del lateral, que sigue el quiebro del edificio. La posición de los huecos y los acabados aún es aproximada.',
+          "cultura",
+          "Ramón y Cajal",
+          "La esquina oeste",
+          "La cubierta de teja del cuerpo de ladrillo remata en un hastial sobre el ala oeste. Los edificios comparten la misma huella cartográfica.",
         ],
         [
-          'eje',
-          'Calle Madrid',
-          'El eje peatonal',
-          'La franja de pavimento sigue el eje peatonal hacia el cruce. Las farolas y las terrazas dejan libre un paso central de tres metros en el modelo.',
+          "estacion",
+          "Plaza de la Unesco",
+          "Getafe Central",
+          "Los paneles ocres, la zona acristalada y una marquesina sustituyen a la planta baja genérica. La altura de diez metros figura en OpenStreetMap.",
         ],
         [
-          'hacia-plaza',
-          'Calle Madrid',
-          'Hacia la plaza',
-          'El recorrido cambia de sentido para ver la continuidad del pavimento y los bajos, ahora ajustados a la altura de la acera. Los comercios son ficticios.',
+          "portada",
+          "Hospitalillo de San José",
+          "La portada",
+          "Al llegar desde calle Madrid, el arco de ladrillo, la puerta y el balcón aparecen en el frente corto. Desliza la línea para ver la pared que había en la primera versión.",
         ],
         [
-          'cruce',
-          'Calle Madrid',
-          'Cruce con Leganés',
-          'En la esquina se distinguen los dos frentes del edificio, el mirador y el remate de la cubierta.',
+          "esquina",
+          "Hospitalillo de San José",
+          "La esquina",
+          "La fachada de acceso y el ala larga se encuentran en la esquina. El ancho del frente se ajusta al segmento de 5,42 m del contorno del edificio.",
         ],
         [
-          'soportales',
-          'Plaza de la Constitución',
-          'El Ayuntamiento',
-          'Bajo la marquesina se aprecia el paso entre las columnas de la entrada, junto al volumen de vidrio azul.',
+          "lateral",
+          "Hospitalillo de San José",
+          "El ala larga",
+          "La puerta desaparece del lateral, que sigue el quiebro del edificio. La posición de los huecos y los acabados aún es aproximada.",
         ],
         [
-          'jardines',
-          'Plaza de la Constitución',
-          'Fuente y jardines',
-          'La vista aérea permite comparar la forma de los dos jardines, el vaso cuadrado de la fuente y el paso hacia el Ayuntamiento.',
+          "eje",
+          "Calle Madrid",
+          "El eje peatonal",
+          "La franja de pavimento sigue el eje peatonal hacia el cruce. Las farolas y las terrazas dejan libre un paso central de tres metros en el modelo.",
+        ],
+        [
+          "hacia-plaza",
+          "Calle Madrid",
+          "Hacia la plaza",
+          "El recorrido cambia de sentido para ver la continuidad del pavimento y los bajos, ahora ajustados a la altura de la acera. Los comercios son ficticios.",
+        ],
+        [
+          "cruce",
+          "Calle Madrid",
+          "Cruce con Leganés",
+          "En la esquina se distinguen los dos frentes del edificio, el mirador y el remate de la cubierta.",
+        ],
+        [
+          "soportales",
+          "Plaza de la Constitución",
+          "El Ayuntamiento",
+          "Bajo la marquesina se aprecia el paso entre las columnas de la entrada, junto al volumen de vidrio azul.",
+        ],
+        [
+          "jardines",
+          "Plaza de la Constitución",
+          "Fuente y jardines",
+          "La vista aérea permite comparar la forma de los dos jardines, el vaso cuadrado de la fuente y el paso hacia el Ayuntamiento.",
         ],
       ];
       const shots = [
         [
-          'plaza',
-          'El paseo',
-          'Plaza de la Constitución',
-          'El paseo comienza frente al Ayuntamiento. El visor usa la malla de alpha.2.',
+          "plaza",
+          "El paseo",
+          "Plaza de la Constitución",
+          "El paseo comienza frente al Ayuntamiento. El visor usa la malla de alpha.3.",
         ],
         [
-          'madrid',
-          'El paseo',
-          'Calle Madrid',
-          'La segunda parada mira hacia el cruce con Leganés y la calle del Hospital de San José.',
+          "madrid",
+          "El paseo",
+          "Calle Madrid",
+          "La segunda parada mira hacia el cruce con Leganés y la calle del Hospital de San José.",
         ],
         [
-          'hospitalillo',
-          'El paseo',
-          'Hospitalillo de San José',
-          'La tercera parada queda orientada hacia el portal. Pulsa V durante el paseo para verlo en primera persona.',
+          "hospitalillo",
+          "El paseo",
+          "Hospitalillo de San José",
+          "La tercera parada queda orientada hacia el portal. Pulsa V durante el paseo para verlo en primera persona.",
         ],
         [
-          'catedral',
-          'El paseo',
-          'Catedral de la Magdalena',
-          'La vista occidental muestra la portada y la torre. Las molduras son provisionales.',
+          "catedral",
+          "El paseo",
+          "Catedral de la Magdalena",
+          "La vista occidental muestra la portada y la torre. Las molduras son provisionales.",
         ],
         [
-          'teatro',
-          'El paseo',
-          'Teatro García Lorca',
-          'La última parada está en la calle Ramón y Cajal. Queda por contrastar el estado actual de las puertas y la piedra.',
+          "teatro",
+          "El paseo",
+          "Teatro García Lorca",
+          "La quinta parada mira a las cancelas del cuerpo de ladrillo. Acércate por los peldaños entre los pasamanos.",
         ],
         [
-          'ruta',
-          'Controles',
-          'Ruta guiada',
-          'Al pulsar R aparece el itinerario. El camino entre postales se recorre a pie.',
+          "estacion",
+          "El paseo",
+          "Getafe Central",
+          "Desde el mapa, elige T en exploración libre. Se llega frente a la estación desde la plaza de la Unesco sin alterar las cinco postales.",
         ],
         [
-          'mapa',
-          'Controles',
-          'Mapa',
-          'El mapa permite elegir destino. En exploración libre puedes viajar a una parada directamente.',
+          "ruta",
+          "Controles",
+          "Ruta guiada",
+          "Al pulsar R aparece el itinerario. El camino entre postales se recorre a pie.",
         ],
         [
-          'pausa',
-          'Controles',
-          'Pausa y ajustes',
-          'El menú permite ajustar calidad, hora del día y sonido. El guardado depende del almacenamiento del navegador.',
+          "mapa",
+          "Controles",
+          "Mapa",
+          "El mapa permite elegir destino. En exploración libre puedes viajar a una parada directamente.",
         ],
         [
-          'aerea',
-          'Controles',
-          'Vista aérea',
-          'Con B se pasa a la vista aérea para orientarse dentro del kilómetro cuadrado del piloto.',
+          "pausa",
+          "Controles",
+          "Pausa y ajustes",
+          "El menú permite ajustar calidad, hora del día y sonido. El guardado depende del almacenamiento del navegador.",
+        ],
+        [
+          "aerea",
+          "Controles",
+          "Vista aérea",
+          "Con B se pasa a la vista aérea para orientarse dentro del kilómetro cuadrado del piloto.",
         ],
       ];
       const el = (id) => document.getElementById(id);
-      const modes = document.querySelectorAll('[data-mode]');
-      const pad = (n) => String(n).padStart(2, '0');
+      const modes = document.querySelectorAll("[data-mode]");
+      const pad = (n) => String(n).padStart(2, "0");
       let mode,
         items,
         index = 0,
         generation = 0;
       function split() {
-        const n = el('drag').valueAsNumber;
-        el('frame').style.setProperty('--drag', n + '%');
-        el('drag').setAttribute('aria-valuetext', n + ' % antes y ' + (100 - n) + ' % ahora');
-        el('old').hidden = n < 30;
-        el('new').hidden = n > 70;
+        const n = el("drag").valueAsNumber;
+        el("frame").style.setProperty("--drag", n + "%");
+        el("drag").setAttribute(
+          "aria-valuetext",
+          n + " % antes y " + (100 - n) + " % ahora",
+        );
+        el("old").hidden = n < 30;
+        el("new").hidden = n > 70;
       }
       function show(next) {
         index = (next + items.length) % items.length;
         const [name, group, title, caption] = items[index],
-          compare = mode === 'pair';
-        el('count').textContent = pad(index + 1) + ' / ' + pad(items.length) + ' · ' + group;
-        el('title').textContent = title;
-        el('caption').textContent = caption;
-        el('picker').selectedIndex = index;
-        el('list')
-          .querySelectorAll('button')
-          .forEach((b, i) => b.setAttribute('aria-current', String(i === index)));
+          compare = mode === "pair";
+        el("count").textContent =
+          pad(index + 1) + " / " + pad(items.length) + " · " + group;
+        el("title").textContent = title;
+        el("caption").textContent = caption;
+        el("picker").selectedIndex = index;
+        el("list")
+          .querySelectorAll("button")
+          .forEach((b, i) =>
+            b.setAttribute("aria-current", String(i === index)),
+          );
+        const list = el("list");
+        const active = list.querySelector("[aria-current=true]");
+        if (active && list.offsetHeight) {
+          const box = active.getBoundingClientRect();
+          const clip = list.getBoundingClientRect();
+          if (!index) list.scrollTop = 0;
+          else if (box.top < clip.top)
+            list.scrollTop += box.top - clip.top - 38;
+          else if (box.bottom > clip.bottom)
+            list.scrollTop += box.bottom - clip.bottom;
+        }
         const src = compare
-          ? 'Blender/' + name + '.png'
-          : 'Visor/' + (mode === 'mobile' ? 'mobile-' : '') + name + '.png';
-        el('error').hidden = true;
+          ? "Blender/" + name + ".png"
+          : "Visor/" + (mode === "mobile" ? "mobile-" : "") + name + ".png";
+        el("error").hidden = true;
         const token = ++generation;
         const ready = [];
         for (const [id, file, prefix] of [
-          ['now', src, compare ? 'Ahora' : 'Visor'],
-          ['past', 'Antes/' + name + '.png', 'Antes'],
+          ["now", src, compare ? "Ahora" : "Visor"],
+          ["past", "Antes/" + name + ".png", "Antes"],
         ]) {
           const img = el(id);
           img.hidden = true;
-          if (id === 'past' && !compare) continue;
-          img.alt = prefix + ' · ' + title;
+          if (id === "past" && !compare) continue;
+          img.alt = prefix + " · " + title;
           img.src = file;
           ready.push(img.decode());
         }
         Promise.all(ready)
           .then(() => {
             if (token !== generation) return;
-            el('now').hidden = false;
-            el('past').hidden = !compare;
+            el("now").hidden = false;
+            el("past").hidden = !compare;
           })
           .catch(() => {
-            if (token === generation) el('error').hidden = false;
+            if (token === generation) el("error").hidden = false;
           });
-        el('open-old').href = 'Antes/' + name + '.png';
-        el('open-new').href = src;
-        el('open-new').textContent = compare ? 'Ver ahora' : 'Abrir captura';
+        el("open-old").href = "Antes/" + name + ".png";
+        el("open-new").href = src;
+        el("open-new").textContent = compare ? "Ver ahora" : "Abrir captura";
       }
 
       function choose(next) {
-        const compare = next === 'pair';
-        if (compare !== (mode === 'pair')) index = 0;
+        const compare = next === "pair";
+        if (compare !== (mode === "pair")) index = 0;
         mode = next;
         items = compare ? pairs : shots;
-        modes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
-        el('series').textContent = compare ? 'Blender · Cycles' : 'Visor WebGL · alpha.2';
-        el('cover').textContent = compare ? 'Del Ayuntamiento al Hospitalillo' : 'Postales del Centro';
-        el('info').textContent = compare
-          ? 'Arrastra o usa las flechas del control · Misma cámara y luz'
-          : mode === 'desktop'
-            ? 'Chromium · Escritorio · 1366 × 768'
-            : 'Chromium · Emulación móvil · 390 × 844';
-        el('frame').dataset.type = mode;
-        for (const id of ['open-old', 'track', 'drag']) el(id).hidden = !compare;
-        el('list').replaceChildren();
-        el('picker').replaceChildren();
+        modes.forEach((b) =>
+          b.setAttribute("aria-pressed", String(b.dataset.mode === mode)),
+        );
+        el("series").textContent = compare
+          ? "Blender · Cycles"
+          : "Visor WebGL · alpha.3";
+        el("cover").textContent = compare
+          ? "Del Ayuntamiento a la estación"
+          : "Postales del Centro";
+        el("info").textContent = compare
+          ? "Arrastra o usa las flechas del control · Misma cámara y luz"
+          : mode === "desktop"
+            ? "Chromium · Escritorio · 1366 × 768"
+            : "Chromium · Emulación móvil · 390 × 844";
+        el("frame").dataset.type = mode;
+        for (const id of ["open-old", "track", "drag"])
+          el(id).hidden = !compare;
+        el("list").replaceChildren();
+        el("picker").replaceChildren();
         items.forEach(([, group, title], i) => {
           if (!i || items[i - 1][1] !== group) {
-            const label = document.createElement('div');
+            const label = document.createElement("div");
             label.textContent = group;
-            label.className = 'group';
-            el('list').append(label);
+            label.className = "group";
+            el("list").append(label);
           }
-          const btn = document.createElement('button'),
-            pos = document.createElement('span');
-          btn.className = 'entry';
+          const btn = document.createElement("button"),
+            pos = document.createElement("span");
+          btn.className = "entry";
           pos.textContent = pad(i + 1);
           btn.append(pos, title);
           btn.onclick = () => show(i);
-          el('list').append(btn);
-          el('picker').add(new Option(pad(i + 1) + ' · ' + title, String(i)));
+          el("list").append(btn);
+          el("picker").add(new Option(pad(i + 1) + " · " + title, String(i)));
         });
         show(index);
       }
       for (const b of modes) b.onclick = () => choose(b.dataset.mode);
-      el('drag').oninput = split;
-      el('picker').onchange = (e) => show(e.target.selectedIndex);
-      el('next').onclick = () => show(index + 1);
-      el('prev').onclick = () => show(index - 1);
-      choose('pair');
+      el("drag").oninput = split;
+      el("picker").onchange = (e) => show(e.target.selectedIndex);
+      el("next").onclick = () => show(index + 1);
+      el("prev").onclick = () => show(index - 1);
+      choose("pair");
       split();
     </script>
   </body>

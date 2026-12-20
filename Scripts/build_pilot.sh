@@ -29,7 +29,7 @@ cat .world/shots-final/{,mobile-}smoke.json
 echo
 echo "::endgroup::"
 
-echo "::group::Comparar el GLB publicado con el nuevo en ocho cámaras fijas"
+echo "::group::Comparar el GLB publicado con el nuevo en doce cámaras fijas"
 bash Tools/Blender/compare.sh
 echo "::endgroup::"
 
@@ -45,7 +45,7 @@ echo "::endgroup::"
 echo "::group::Prueba de instalación y recuperación sin proveedores"
 python .world/release/getafe.py install --dir .world/release --target .world/installed-test
 python .world/release/getafe.py install --dir .world/release --target .world/installed-test
-installed=.world/installed-test/v0.1.0-alpha.2
+installed=.world/installed-test/v0.1.0-alpha.3
 python -m WorldBuilder download --work .world/restore --offline --sources "$installed/Getafe-Fuentes"
 python -m WorldBuilder verify --folder "$installed/Getafe-Mapa"
 cmp "$installed/Getafe-Centro.html" .world/viewer/Getafe-Centro.html

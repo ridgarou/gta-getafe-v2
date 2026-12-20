@@ -189,8 +189,12 @@ def prepare(work, stage, commit, with_gallery):
     )
     metrics = json.loads(shell("node", "Viewer/validate.mjs", str(region / "scene.glb")))
     walk = json.loads(shell("node", "Viewer/test/walk.mjs", str(region)))
+    north = json.loads(shell("node", "Viewer/test/north.mjs", str(region)))
     require(
-        metrics["triangles"] == quality["mesh"]["triangles"] and len(walk["legs"]) == 5,
+        metrics["triangles"] == quality["mesh"]["triangles"]
+        and len(walk["legs"]) == 5
+        and north["steps"] == 7
+        and north["stamps"] == 0,
         "Ruta o métricas incoherentes",
     )
     credits = ROOT / "THIRD_PARTY_NOTICES.md"
@@ -243,7 +247,7 @@ def prepare(work, stage, commit, with_gallery):
             "node": shell("node", "--version"),
             "three": read(ROOT / "Viewer/package.json")["dependencies"]["three"],
         },
-        "checks": {"glb": metrics, "walk": walk, "browser": proof},
+        "checks": {"glb": metrics, "walk": walk, "north": north, "browser": proof},
         "files": {},
     }
     for path in sorted(stage.iterdir()):

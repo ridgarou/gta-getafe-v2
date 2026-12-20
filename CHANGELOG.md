@@ -1,6 +1,13 @@
 # Registro de cambios
 
-## [v0.1.0-alpha.2](https://github.com/ridgarou/gta-getafe-v2/releases/tag/v0.1.0-alpha.2) · 20 de diciembre de 2026 · Del Ayuntamiento al Hospitalillo
+## v0.1.0-alpha.3 · 20 de diciembre de 2026 · Del Ayuntamiento a Getafe Central
+
+- Se incluyen los cambios del borrador alpha.2. La entrada del teatro aparece ahora en el frente retranqueado de ladrillo. La escalinata hasta las cancelas se puede subir a pie y la quinta postal mira a ese acceso. El auditorio conserva las molduras y tiene un rótulo curvo separado del portal.
+- El mapa incorpora la estación de Getafe Central como destino de exploración libre. El nombre de la plaza se calcula con su perímetro. Seis botones permiten viajar en el móvil y se conserva la ruta de cinco postales.
+- El comparador permite comprobar doce perspectivas de ambas mallas y veinte capturas del visor. Las sesiones de navegador cubren las visitas directas y las llegadas con registro y recuperación de postales. El controlador prueba la subida al teatro y el paseo hasta la estación.
+- Se conserva la instantánea del Centro. La malla completa contiene 936.134 triángulos y 20 materiales. Las cinco etapas suman 1.510,13 m en la cuadrícula virtual. Los exteriores se basan en observaciones históricas, con acabados y alturas provisionales. Sigue pendiente la validación en Unreal Engine y Windows.
+
+## v0.1.0-alpha.2 · Borrador interno conservado · 20 de diciembre de 2026 · Del Ayuntamiento al Hospitalillo
 
 - La [PR #18](https://github.com/ridgarou/gta-getafe-v2/pull/18) corrige la posición del portal del Hospitalillo, su colisión y la tercera parada. La puerta, el arco de ladrillo, el balcón y la hornacina ocupan el frente corto. El ala sigue el contorno del patio.
 - El tramo de calle Madrid incorpora una franja longitudinal, bajos a cota de acera, terrazas, farolas y un mirador en el cruce de Leganés. Se ajustan los jardines de la plaza, la fuente y el acceso al Ayuntamiento. El informe de calidad distingue datos cartográficos y estimaciones.

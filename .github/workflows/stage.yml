@@ -7,7 +7,7 @@ on:
         required: true
         type: string
   push:
-    branches: [release/v0.1.0-alpha.2]
+    branches: [release/v0.1.0-alpha.3]
 
 permissions: {}
 concurrency:
@@ -19,7 +19,7 @@ jobs:
     if: >-
       github.repository == 'ridgarou/gta-getafe-v2' &&
       ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.expected_sha == github.sha)
-      || (github.event_name == 'push' && github.ref == 'refs/heads/release/v0.1.0-alpha.2'))
+      || (github.event_name == 'push' && github.ref == 'refs/heads/release/v0.1.0-alpha.3'))
     name: Comprobar main y subir los adjuntos al borrador
     runs-on: ubuntu-24.04
     timeout-minutes: 35

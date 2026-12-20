@@ -15,7 +15,8 @@ from pathlib import Path
 
 REPO = "ridgarou/gta-getafe-v2"
 FORMAT = "getafe-technical-1"
-DEFAULT_TAG = "v0.1.0-alpha.2"
+DEFAULT_TAG = "v0.1.0-alpha.3"
+PRIOR_TAG = "v0.1.0-alpha.2"
 LIMIT = 2**31 - 1
 HASH = re.compile(r"[a-f0-9]{64}")
 TAG = re.compile(r"v\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?")
@@ -29,15 +30,19 @@ PACKAGES = {
 BASE = META | {PACKAGES[k] for k in ("visor", "mapa", "fuentes")}
 LEGACY_TAG = "v0.1.0-alpha.1"
 LEGACY_EXTRA = {"Getafe-Vistas.zip", "Getafe-Centro.png"}
-PREVIEWS = {
-    f"{landmark}-{label}.png": f"{folder}/{frame}.png"
-    for landmark, frame in (
-        ("Hospitalillo", "portada"),
-        ("Calle-Madrid", "eje"),
-        ("Ayuntamiento", "soportales"),
-    )
-    for label, folder in (("antes", "Antes"), ("ahora", "Blender"))
-}
+
+
+def previews(frames):
+    return {
+        f"{landmark}-{label}.png": f"{folder}/{frame}.png"
+        for landmark, frame in frames.items()
+        for label, folder in (("antes", "Antes"), ("ahora", "Blender"))
+    }
+
+
+PRIOR_PREVIEWS = previews({"Hospitalillo": "portada", "Calle-Madrid": "eje", "Ayuntamiento": "soportales"})
+PREVIEWS = PRIOR_PREVIEWS | previews({"Teatro": "acceso-teatro", "Getafe-Central": "estacion"})
+PRIOR_EXTRA = LEGACY_EXTRA | set(PRIOR_PREVIEWS)
 EXTRA = LEGACY_EXTRA | set(PREVIEWS)
 NOTICE = {"THIRD_PARTY_NOTICES.md", "three-MIT.txt"}
 REGION_FILES = {
@@ -63,8 +68,10 @@ SCENES = {
     "calle",
 }
 LEGACY_SHOTS = {"aerea", "plaza", "catedral", "ruta", "mapa", "pausa"}
-SHOTS = LEGACY_SHOTS | {"madrid", "hospitalillo", "teatro"}
-PAIRS = {"portada", "esquina", "lateral", "cruce", "eje", "hacia-plaza", "soportales", "jardines"}
+PRIOR_SHOTS = LEGACY_SHOTS | {"madrid", "hospitalillo", "teatro"}
+SHOTS = PRIOR_SHOTS | {"estacion"}
+PRIOR_PAIRS = {"portada", "esquina", "lateral", "cruce", "eje", "hacia-plaza", "soportales", "jardines"}
+PAIRS = PRIOR_PAIRS | {"acceso-teatro", "auditorio", "cultura", "estacion"}
 VIEW_DOCS = NOTICE | {"VISTAS.md", "evidencia.json"}
 LEGACY_VIEWS = (
     VIEW_DOCS
@@ -72,13 +79,22 @@ LEGACY_VIEWS = (
     | {"Blender/" + key + ".png" for key in SCENES}
     | {"Visor/" + prefix + key + ".png" for key in LEGACY_SHOTS for prefix in ("", "mobile-")}
 )
+
+
+def view_members(pairs, shots):
+    return (
+        VIEW_DOCS
+        | {"Comparar.html"}
+        | {f"{folder}/{key}.png" for key in pairs for folder in ("Antes", "Blender")}
+        | {f"Visor/{prefix}{key}.png" for key in shots for prefix in ("", "mobile-")}
+    )
+
+
+PRIOR_VIEWS = view_members(PRIOR_PAIRS, PRIOR_SHOTS)
 ZIP_MEMBERS = {
     "Getafe-Mapa.zip": NOTICE | {"PILOT.md", "manifest.json"} | REGION_FILES,
     "Getafe-Fuentes.zip": NOTICE | {"PILOT.md", "osm.json", "mdt.tif", "getafe-centro.lock.json"},
-    "Getafe-Vistas.zip": VIEW_DOCS
-    | {"Comparar.html"}
-    | {folder + "/" + key + ".png" for key in PAIRS for folder in ("Antes", "Blender")}
-    | {"Visor/" + prefix + key + ".png" for key in SHOTS for prefix in ("", "mobile-")},
+    "Getafe-Vistas.zip": view_members(PAIRS, SHOTS),
 }
 HOSTS = {
     "github.com",
@@ -100,8 +116,11 @@ def sha(path):
 
 
 def approved_members(name, tag):
-    if tag == LEGACY_TAG and name == PACKAGES["vistas"]:
-        return LEGACY_VIEWS
+    if name == PACKAGES["vistas"]:
+        if tag == LEGACY_TAG:
+            return LEGACY_VIEWS
+        if tag == PRIOR_TAG:
+            return PRIOR_VIEWS
     return ZIP_MEMBERS.get(name, set())
 
 
@@ -118,7 +137,7 @@ def validate_manifest(m, tag):
     require(re.fullmatch(r"[a-f0-9]{40}", m["commit"]), "Falta SHA del commit")
     require(HASH.fullmatch(m["region_sha256"]), "Falta hash de región")
     assets = m["files"]
-    extras = LEGACY_EXTRA if tag == LEGACY_TAG else EXTRA
+    extras = {LEGACY_TAG: LEGACY_EXTRA, PRIOR_TAG: PRIOR_EXTRA}.get(tag, EXTRA)
     require(
         isinstance(assets, dict) and set(assets) in (BASE, BASE | extras),
         "Inventario de distribución incorrecto",
