@@ -1,5 +1,13 @@
 # Estado verificable del proyecto
 
+## CP-017 · 20 de diciembre de 2026, 05:19 UTC
+
+G05.1 activo. [#19](https://github.com/ridgarou/gta-getafe-v2/pull/19) en `feature/centro-alpha2`, [5834bac](https://github.com/ridgarou/gta-getafe-v2/commit/5834bac0a8e4c38a1e7607adcaa62a0259355a2d). Pasaron [CI](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50585236218) y [auditoría](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50585236216), 92 pruebas locales de Python y 11 de Node, Ruff, Prettier, 396 hashes de PyPI y auditoría npm. La malla y el visor mantienen los hashes de CP-016. Las ocho parejas se completaron en Blender 5.2.6 LTS. Se corrigieron la secuencia de verificación de PNG y la selección de primera imagen al pasar a emulación móvil. El comparador del ZIP cargó las 34 vistas en ambos anchos sin red. Se comprobó el desplazamiento del control táctil y de teclado.
+
+En `.world/release-local2`, 18 adjuntos de prueba sobre 5834bac, 96.663.502 bytes, manifiesto local `c049eba350af327e3ef7916d2b39fb9794ec7ed5e56f0dec4fe927f953f9b5b7`. Las sumas, dos instalaciones, restauración de fuentes, Khronos y la marcha por las cinco etapas pasaron. El instalador conserva la compatibilidad con alpha.1. Se comprobó el rechazo de la variante privada por el empaquetador y del candidato local por el control de promoción al faltar la apertura directa. Pendiente el artefacto de Actions.
+
+Verificar de nuevo el último SHA de #19 y sus comprobaciones antes de integrar. Ejecutar `python Scripts/checkpoint.py --github --verify`. Tras la PR a main y la CI del commit integrado, seguir la [preparación de borrador](../../Tools/Packaging/README.md). Conservar las [VR abiertas](../Mapping/VISUAL_REFERENCE_REQUESTS.md) y publicar solo los resultados de la región pública.
+
 ## CP-016 · 20 de diciembre de 2026, 05:11 UTC
 
 G05.1 activo en el hilo y en el catálogo. Se recuperó CP-015 en `feature/centro-alpha2`, árbol limpio sobre [4f13bea](https://github.com/ridgarou/gta-getafe-v2/commit/4f13beaec6c093405a2ef3ee2e3a2004b514a314) tras la [PR #18](https://github.com/ridgarou/gta-getafe-v2/pull/18) y su [CI](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50549284442). Se confirmó la etiqueta anterior, descarga local, doce adjuntos remotos, dos entradas y diez salidas. Las ocho perspectivas de `Antes` terminaron antes de reanudar. Se comprobó su correspondencia con alpha.1 por SHA-256. No quedaron operaciones vivas.
