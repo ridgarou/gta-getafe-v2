@@ -1,6 +1,6 @@
 # Getafe World Builder · GTA Getafe V2
 
-Un generador geográfico y un primer recorrido interactivo por el centro de Getafe, Madrid. El objetivo del proyecto es un mundo abierto original de escala real para Windows x64 en Unreal Engine 5. **La entrega actual es técnica**. Aún no hay una compilación del juego en Windows verificada.
+Un generador geográfico y un primer recorrido interactivo por el centro de Getafe, Madrid. El objetivo del proyecto es un mundo abierto original de escala real para Windows x64 en Unreal Engine 5. **La entrega actual es técnica**. [G05.1](GOALS.md#contrato-de-g051) está completado. La [prueba de siete celdas](Tools/Unreal/README.md#repetir-la-prueba-sobre-el-mapa-publicado) prepara la importación en Unreal. Aún no hay una compilación del juego en Windows verificada.
 
 [Descargas](https://github.com/ridgarou/gta-getafe-v2/releases) · [Estado y evidencias](Docs/Development/PROJECT_STATUS.md) · [Hoja de ruta](ROADMAP.md) · [Incidencias](https://github.com/ridgarou/gta-getafe-v2/issues) · [Pruebas](https://github.com/ridgarou/gta-getafe-v2/actions)
 
