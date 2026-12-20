@@ -67,6 +67,32 @@ g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -O2 -IGame/Source Tests/Native/C
 .world/check-cell
 ```
 
+### Repetir la prueba sobre el mapa publicado
+
+La [prueba de intercambio](../../Scripts/check_exchange.py) ejecuta dos preparaciones y una verificación. Coteja el SHA-256 de `plan.json`, que incluye las sumas de cada celda, comprueba los siete GLB con el validador de Khronos y relaciona cada posición del visor con el coste de paso y la celda correspondiente en [C++20](../../Tests/Native/WalkTest.cpp). La entrada del programa procede de [check_walk.mjs](check_walk.mjs). No se descarga código para su ejecución.
+
+En Linux, con las dependencias de [CONTRIBUTING](../../CONTRIBUTING.md) y un mapa local ya generado, ejecutar desde la raíz del proyecto.
+
+```bash
+mkdir -p .world
+g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -O2 -IGame/Source Tests/Native/WalkTest.cpp -o .world/WalkTest
+python Scripts/check_exchange.py --native .world/WalkTest
+```
+
+En una consola de desarrollo x64 de Visual Studio con las mismas dependencias, sobre un checkout revisado y con permiso para compilar en ese equipo, el equivalente es el siguiente.
+
+```bat
+if not exist .world mkdir .world
+cl /std:c++20 /utf-8 /EHsc /permissive- /W4 /WX /IGame\Source Tests\Native\WalkTest.cpp /Fo.world\WalkTest.obj /Fe:.world\WalkTest.exe
+python Scripts\check_exchange.py --native .world\WalkTest.exe
+```
+
+- Sin argumentos de origen usa la exportación local. Para una instalación existente, añadir `--map <ruta-a-Getafe-Mapa>`. Ambas alternativas funcionan sin red.
+- Con `--download` obtiene los datos de alpha.3 en `.world/interop` mediante el instalador del repositorio, con la suma del manifiesto fijada. No modifica la caché de descargas completas de los checkpoints. No mezclar revisiones en el mismo lote.
+- En Linux, `--blender-python <ruta-al-intérprete>` añade la carga independiente de los modelos y cuatro comprobaciones de apoyo en un proceso aparte. Requiere el entorno CPython 3.13 con las [versiones fijadas](../Blender/requirements.txt).
+
+La ruta mide 195,89 m y registra 4.236 posiciones de simulación. También se ensayan los 280.000 centros de la rejilla y 378 consultas en el centro, esquinas y bordes, con desplazamientos de 1 mm a ambos lados. Se exige un único propietario dentro del lote y ausencia de muestra fuera. El lector debe rechazar un coste erróneo, un último control ausente o datos sobrantes. El movimiento se calcula en el visor. La prueba C++ comprueba la lectura en cada posición. La colisión física del motor requiere la siguiente fase.
+
 ## Prueba pendiente en el editor
 
 - Tras autorizar el equipo y las instalaciones, confirmar licencia y versiones exactas en `Build.version` y los registros de UnrealBuildTool. Usar la versión fijada en [ADR-007](../../Docs/ADR/README.md).
