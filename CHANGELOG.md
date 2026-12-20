@@ -1,7 +1,12 @@
 # Registro de cambios
 
-## v0.1.0-alpha.3 · 20 de diciembre de 2026 · Del Ayuntamiento a Getafe Central
+## En desarrollo · Preparación del editor
 
+- [#25](https://github.com/ridgarou/gta-getafe-v2/pull/25) incorpora el [diagnóstico de Windows](Tools/Unreal/README.md) y un lote recuperable de siete celdas para comprobar las entradas de la futura importación. Se contrastan las mallas con Blender, el itinerario con el visor y la conversión C++ en Linux y Windows. Sin instalación personal ni compilación del motor.
+
+## [v0.1.0-alpha.3](https://github.com/ridgarou/gta-getafe-v2/releases/tag/v0.1.0-alpha.3) · 20 de diciembre de 2026 · Del Ayuntamiento a Getafe Central
+
+- [Publicado desde main](https://github.com/ridgarou/gta-getafe-v2/commit/5c9f6507a3471a7de43eaf3fe9e66e421c89931d) tras [#24](https://github.com/ridgarou/gta-getafe-v2/pull/24). [#26](https://github.com/ridgarou/gta-getafe-v2/pull/26) corrigió el recuento de las texturas internas en la prueba de apertura directa. Pasaron el [piloto completo](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50652517578) y la [verificación de la descarga pública](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50682526241).
 - Se incluyen los cambios del borrador alpha.2. La entrada del teatro aparece ahora en el frente retranqueado de ladrillo. La escalinata hasta las cancelas se puede subir a pie y la quinta postal mira a ese acceso. El auditorio conserva las molduras y tiene un rótulo curvo separado del portal.
 - El mapa incorpora la estación de Getafe Central como destino de exploración libre. El nombre de la plaza se calcula con su perímetro. Seis botones permiten viajar en el móvil y se conserva la ruta de cinco postales.
 - El comparador permite comprobar doce perspectivas de ambas mallas y veinte capturas del visor. Las sesiones de navegador cubren las visitas directas y las llegadas con registro y recuperación de postales. El controlador prueba la subida al teatro y el paseo hasta la estación.

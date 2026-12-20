@@ -1,56 +1,96 @@
 {
-  "version": "v0.1.0-alpha.1",
-  "commit": "70d1f8aef4e0dffce7e0024d0014bd2e33a399b5",
-  "published_at": "2026-12-19T17:33:17Z",
+  "version": "v0.1.0-alpha.3",
+  "commit": "5c9f6507a3471a7de43eaf3fe9e66e421c89931d",
+  "published_at": "2026-12-20T21:30:27Z",
   "prerelease": true,
   "assets": {
+    "Ayuntamiento-ahora.png": {
+      "bytes": 1496691,
+      "sha256": "06ca60b716020eb712bb49b28d5f6e7c84f6a132df7caaec4c2c661979c2f577"
+    },
+    "Ayuntamiento-antes.png": {
+      "bytes": 1494145,
+      "sha256": "39965324494adf3c3a3dcf5ab022e1207701a6d9bd115e0a5e4f4f4a52e09fd9"
+    },
     "CHANGELOG.md": {
-      "bytes": 2561,
-      "sha256": "7ad3a68da8e18bb0a9e8df1b6bf3220e0aba6d8685b79b0f67a4de9c00933d3b"
+      "bytes": 5228,
+      "sha256": "ebbbc2592066f52ab5d148d626fccbaa41a64323dffe28a58ccb6ae784bc6867"
     },
     "Calidad.json": {
-      "bytes": 1559,
-      "sha256": "a8ae07ac50f19a880fd4d1cb2a94d14547f810125933c837c65f04e6db280bf6"
+      "bytes": 2234,
+      "sha256": "02263c3f2dbe40fac56aae92fe9316fa6d159f10b385f83fa1a8303f08449dc9"
+    },
+    "Calle-Madrid-ahora.png": {
+      "bytes": 1699093,
+      "sha256": "17ff163e23823a732ed19455bd0fc4de93c6ad642e172af30c15935d08174d39"
+    },
+    "Calle-Madrid-antes.png": {
+      "bytes": 1650061,
+      "sha256": "df931f93b0f9ad12b3cd381aa4da4732cce05289d75c13723a113d181025cbc7"
+    },
+    "Getafe-Central-ahora.png": {
+      "bytes": 1424763,
+      "sha256": "f0f9462963ea11305a5650b15f5eeb16efa403e817e0c343a07fc079e4f9fa2a"
+    },
+    "Getafe-Central-antes.png": {
+      "bytes": 1326704,
+      "sha256": "4e4924a8625b12a4a7e4dec8ea315c4eefb6c64ce23bc742a41c31a6df0b0128"
     },
     "Getafe-Centro.html": {
-      "bytes": 27251334,
-      "sha256": "3f5a7512a0433a97eebc98cb7d635f7296a5be8b1ef8d09dd37262a1eb279170"
+      "bytes": 30228671,
+      "sha256": "121e4d660b95f0083cf18e8652e873756459fb766f53d424a4a1f20be7e7882f"
     },
     "Getafe-Centro.png": {
-      "bytes": 786157,
-      "sha256": "d0e6064001019c6979f4d44eb8ae3c0eb3161f02c409f13e77d9877c3c4b65b5"
+      "bytes": 1012596,
+      "sha256": "c67164612953d13f869c1d140d38de3ca749447c3b4481c5e83857c2f3e0452c"
     },
     "Getafe-Fuentes.zip": {
       "bytes": 345530,
       "sha256": "e8c10fc6d1d687231cc98b676c9eb38d65b424971151ca88a606bedab9684eb2"
     },
     "Getafe-Mapa.zip": {
-      "bytes": 19578003,
-      "sha256": "97cb4ac5141087314b33249a522732f92e854f00d28803a6fb40d2b682cd7fb1"
+      "bytes": 21773968,
+      "sha256": "51ced7a6d35c3892402a11183bafb267180f83af8a750bd7285256a118648ae8"
     },
     "Getafe-Vistas.zip": {
-      "bytes": 25983465,
-      "sha256": "41d686aea1793e39206a214ba36a5f29c4ffc7e7a027b0fd3368003d31bfcbce"
+      "bytes": 49009577,
+      "sha256": "ff60aa3081ffe227b8c7fc17aaf3f107848feb63dcc7d0fcb5edcb22b9d85980"
+    },
+    "Hospitalillo-ahora.png": {
+      "bytes": 1722955,
+      "sha256": "4dd0c0c8b7a8fcac788410d0500988bd712d58389ea5d2569664679422702e11"
+    },
+    "Hospitalillo-antes.png": {
+      "bytes": 1719168,
+      "sha256": "76b5c8f9f42107f700428fe9edf8a7f559f48803bb1c150bb1d37f72b6f89236"
     },
     "INSTRUCCIONES.md": {
-      "bytes": 5736,
-      "sha256": "8dcdea9144c9e833547455540fffcba4d9ab45990a115467ec91b87eebd5775c"
+      "bytes": 6984,
+      "sha256": "28a5af8b6afde66f2cdb6ce4dfaf4544344bfea5994609469dd4135df64c0d5f"
     },
     "SHA256SUMS.txt": {
-      "bytes": 906,
-      "sha256": "b3032a426097c26ea183dac5f67479463bd760e7e4efcbf8fe87b905404a68a2"
+      "bytes": 1788,
+      "sha256": "6eccaf293c1f0addfeefd0df0c45e248ee4787edf3c0a236c6821e0d1457c543"
     },
     "THIRD_PARTY_NOTICES.md": {
       "bytes": 2750,
       "sha256": "000a031feddb1ed6acd985ea0b6c4594ccac6f65cce1f60bc455febfbd743bdc"
     },
+    "Teatro-ahora.png": {
+      "bytes": 1698937,
+      "sha256": "769f8ba50b91abc179ced8f2bb31e5c322cb86325861fd37515e8a9ea14296e7"
+    },
+    "Teatro-antes.png": {
+      "bytes": 1302007,
+      "sha256": "95614aad6098138db74421ef332f39925d77c406bb7b2cb163db4d1e84ff9845"
+    },
     "getafe.py": {
-      "bytes": 13193,
-      "sha256": "5823434d637ca73f4d38e3fdaef86ad0ec97549364929330ec76a4b39fbdcacb"
+      "bytes": 14945,
+      "sha256": "6a99a8e3f0a2f7d1cb10ed21cc0a0bd3e5a4e04996d0588d27a9402f233436c3"
     },
     "manifest.json": {
-      "bytes": 6293,
-      "sha256": "0002be7e899f8c43db1d06011b29915aef80e2e3dea0b5d8ea3d5eff185cc650"
+      "bytes": 10533,
+      "sha256": "433b182fc75f83e7e5fe2c15b71c1877b948993fa15f8fbc8cbbc779d083be9f"
     }
   }
 }
