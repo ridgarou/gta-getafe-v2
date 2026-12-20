@@ -115,6 +115,63 @@ test('nearest named street is based on segments, even at duplicate points', () =
   assert.equal(nearestStreet(roads, [200, 200]), 'Getafe Centro');
   assert.equal(angleTo([0, 0], [2, 0]), Math.PI / 2);
 });
+test('a square takes precedence over a street, conserving courtyards', () => {
+  const ring = (r) => [
+    [-r, -r],
+    [r, -r],
+    [r, r],
+    [-r, r],
+    [-r, -r],
+  ];
+  const street = [
+    {
+      name: 'Ferrocarril',
+      points: [
+        [0, -5],
+        [0, 5],
+      ],
+    },
+  ];
+  const places = [
+    { kind: 'green', name: 'Jardín', rings: [ring(6)] },
+    { kind: 'square', name: 'Plaza', rings: [ring(3), ring(1)] },
+  ];
+  assert.equal(nearestStreet(street, [0, 2], places), 'Plaza');
+  assert.equal(nearestStreet(street, [0, 0], places), 'Ferrocarril');
+  assert.equal(nearestStreet(street, [0, 4], places), 'Ferrocarril');
+});
+test('stair treads use the facade axes and never cut the terrain', () => {
+  const ground = {
+    northWest: [0, 20],
+    step: 20,
+    width: 2,
+    height: 2,
+    values: [
+      [100, 100],
+      [100, 100],
+    ],
+    stairs: [
+      {
+        anchor: [5, 5],
+        axis: [0, 1],
+        x: [1, 3],
+        y: [-4, 0],
+        count: 3,
+        top: 1.75,
+        rise: 0.25,
+        tread: 0.5,
+      },
+    ],
+  };
+  assert.equal(terrainHeight(ground, 9.1, 7), 1);
+  assert.equal(terrainHeight(ground, 8.85, 7), 1.25);
+  assert.equal(terrainHeight(ground, 8.5, 7), 1.5);
+  assert.equal(terrainHeight(ground, 7.99, 7), 1.75);
+  assert.equal(terrainHeight(ground, 6, 8.1), 1);
+  assert.equal(terrainHeight(ground, 4.9, 7), 1);
+  ground.stairs[0].top = 0.5;
+  assert.equal(terrainHeight(ground, 6, 7), 1);
+});
 test('walk, sprint and crouch normalize direction, jump always lands', () => {
   const p = setup().player;
   const from = p.xy;

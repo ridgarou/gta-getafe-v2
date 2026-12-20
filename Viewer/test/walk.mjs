@@ -16,6 +16,7 @@ const route = JSON.parse(readFileSync(new URL('../route.json', import.meta.url))
 const player = new Walker(grid, route.spawn);
 const tour = new Session(player, route);
 const legs = [];
+const arrivals = [];
 for (const goal of route.stops) {
   assert.ok(tour.start(), goal.name);
   const path = tour.path.slice(1);
@@ -35,6 +36,7 @@ for (const goal of route.stops) {
     tour.progress();
   }
   assert.ok(tour.ready);
+  arrivals.push(tour.save());
   assert.equal(tour.collect().id, goal.id);
   legs.push({ stop: goal.id, metres: +length.toFixed(2), segments: path.length });
   assert.ok(tour.restore(JSON.parse(JSON.stringify(tour.save()))));
@@ -43,4 +45,6 @@ assert.deepEqual(
   tour.done,
   route.stops.map((s) => s.id),
 );
-console.log(JSON.stringify({ legs, metres: +legs.reduce((s, l) => s + l.metres, 0).toFixed(2) }));
+const result = { legs, metres: +legs.reduce((s, l) => s + l.metres, 0).toFixed(2) };
+if (process.argv[3] === '--arrivals') result.arrivals = arrivals;
+console.log(JSON.stringify(result));

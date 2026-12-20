@@ -305,6 +305,44 @@ def surface(name):
     elif name == "ladrillo":
         courses(d, (204, 137, 104), 32, 8, 1, 13)
         noise = 6
+    elif name == "playbill":
+        im = Image.new("RGB", (1024, 512), "#f3d9ac")
+        d = ImageDraw.Draw(im)
+        for i, (text, ground, accent) in enumerate(
+            [
+                ("ESCENA", "#893456", "#f3ac55"),
+                ("JAZZ", "#0d485b", "#c9dac6"),
+                ("CINE", "#d66641", "#253047"),
+            ]
+        ):
+            x = 256 * i
+            d.rectangle((x, 0, x + 255, 399), ground)
+            d.ellipse((x + 44, 46, x + 214, 216), accent)
+            for k in range(5):
+                d.polygon([(x + 18 + k * 28, 241), (x + 31 + k * 28, 241), (x + 84 + k * 28, 77)], ground)
+            label(d, (x + 128, 291), text, 45, "#fff0cf")
+            label(d, (x + 128, 350), "GETAFE", 22, "#fff0cf")
+        # Banderola diseñada para el cuerpo de ladrillo. Haces de luz sobre el escenario.
+        d.rectangle((768, 0, 1024, 512), "#292547")
+        d.polygon([(776, 75), (910, 362), (1024, 362), (974, 236)], "#d84b4e")
+        d.polygon([(1010, 46), (797, 318), (895, 382)], "#F5BE66")
+        d.ellipse((812, 169, 945, 303), fill="#ea7560")
+        for j in range(3):
+            d.line((825 + j * 35, 162, 900 + j * 38, 319), "#292547", 9)
+        label(d, (896, 43), "GETAFE", 29, "#fff3c9")
+        label(d, (896, 413), "TEATRO", 48, "#fff2be")
+        label(d, (896, 468), "GARCÍA LORCA", 26, "#fff2be")
+    elif name in ("entrance", "central"):
+        station = name == "central"
+        im = Image.new("RGB", (1024, 128 if station else 256), "#efede2" if station else "#3d302d")
+        d = ImageDraw.Draw(im)
+        label(
+            d,
+            (512, 64 if station else 128),
+            "Getafe Central" if station else "ENTRADA",
+            101 if station else 129,
+            "#283a47" if station else "#f0d7a4",
+        )
     elif name == "theatre":
         im = Image.new("RGB", (1024, 256), "#cec3b0")
         d = ImageDraw.Draw(im)
@@ -347,6 +385,9 @@ def textures():
             "masonry",
             "ladrillo",
             "theatre",
+            "playbill",
+            "entrance",
+            "central",
             "asphalt",
             "grass",
         )

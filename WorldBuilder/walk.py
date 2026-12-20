@@ -4,6 +4,7 @@ import numpy as np
 import shapely as sh
 from shapely import Polygon
 
+from . import ramon_y_cajal
 from .geo import FOOT, pieces
 from .landmarks import HOSPITAL_WIDTH, THRESHOLD_DEPTH, planters
 from .mesh import Frame
@@ -33,11 +34,13 @@ def obstacles(world, decor, manual):
         else:
             yield p.buffer(0.17)
     for model in manual.get("models", {}).values():
+        if model["recipe"] in ("station", "theatre"):
+            yield from ramon_y_cajal.obstacles(model)
+            continue
         frame = Frame(None, model["anchor"], model["right"])
         ext = {
             "townhall": (0, -0.8, 40.95, 2.1),
             "cathedral": (0, -1.43, 24.8, 1),
-            "theatre": (0, -2.14, 30, 1),
             "hospital": (0, -THRESHOLD_DEPTH, HOSPITAL_WIDTH, 0.1),
         }
         x, y, u, v = ext[model["recipe"]]

@@ -15,7 +15,13 @@ from Tools.Packaging.getafe import (
 from WorldBuilder.core import ROOT, canonical, read
 
 REPORT = ROOT / "Docs/Mapping/FidelityReports"
-VISITS = {"madrid": [41, -41], "hospitalillo": [103.8, 5.2], "teatro": [-22, 410], "catedral": [181, -249]}
+VISITS = {
+    "madrid": [41, -41],
+    "hospitalillo": [103.8, 5.2],
+    "teatro": [-45, 413],
+    "estacion": [-111, 423],
+    "catedral": [181, -249],
+}
 
 
 def check_png(path, size, checksum):

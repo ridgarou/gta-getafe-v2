@@ -1,4 +1,4 @@
-"""Verifica las ocho parejas y las 18 capturas en el comparador ya instalado."""
+"""Verifica las doce parejas y las 20 capturas en el comparador ya instalado."""
 
 import argparse
 import json
@@ -17,7 +17,7 @@ root = args.folder.resolve()
 index = "Comparar.html"
 record = json.loads((root / "evidencia.json").read_bytes())
 expected = set(record["images"])
-assert len(expected) == 34
+assert len(expected) == 44
 base = (root.as_uri() if args.file else "http://localhost:4174") + "/"
 allowed = {base + name for name in expected | {index}}
 errors = []
@@ -56,7 +56,7 @@ with sync_playwright() as pw:
             page.route("**/*", local)
         page.goto(base + index)
         seen = set()
-        for mode, count in (("pair", 8), ("desktop", 9), ("mobile", 9)):
+        for mode, count in (("pair", 12), ("desktop", 10), ("mobile", 10)):
             page.locator(f"[data-mode={mode}]").click()
             assert page.locator("#list button").count() == count
             for i in range(count):

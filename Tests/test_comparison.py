@@ -77,9 +77,25 @@ class ComparisonTests(unittest.TestCase):
     def test_gallery_inventory_by_version(self):
         views = "Getafe-Vistas.zip"
         legacy = getafe.approved_members(views, getafe.LEGACY_TAG)
+        previous = getafe.approved_members(views, getafe.PRIOR_TAG)
         current = getafe.approved_members(views, getafe.DEFAULT_TAG)
         self.assertEqual(len([s for s in legacy if s.endswith(".png")]), 22)
-        self.assertEqual(len([s for s in current if s.endswith(".png")]), 34)
+        self.assertEqual(len([s for s in previous if s.endswith(".png")]), 34)
+        self.assertEqual(len([s for s in current if s.endswith(".png")]), 44)
+        self.assertEqual(len(getafe.PREVIEWS), 10)
+        self.assertEqual(len(current - previous), 10)
+        self.assertLess(previous, current)
+        self.assertEqual(
+            getafe.EXTRA - getafe.PRIOR_EXTRA,
+            {
+                "Teatro-ahora.png",
+                "Teatro-antes.png",
+                "Getafe-Central-ahora.png",
+                "Getafe-Central-antes.png",
+            },
+        )
+        self.assertIn("Antes/acceso-teatro.png", current - previous)
+        self.assertIn("Visor/mobile-estacion.png", current - previous)
         self.assertLessEqual(set(getafe.PREVIEWS.values()), current)
         self.assertIn("Comparar.html", current - legacy)
         self.assertIn("Antes/hospitalillo.png", legacy - current)

@@ -18,6 +18,7 @@ echo "::endgroup::"
 echo "::group::Validación de malla y navegación"
 npm run validate --prefix Viewer
 npm run walk --prefix Viewer
+node Viewer/test/north.mjs
 npm run build --prefix Viewer
 echo "::endgroup::"
 
@@ -28,7 +29,7 @@ cat .world/shots-final/{,mobile-}smoke.json
 echo
 echo "::endgroup::"
 
-echo "::group::Comparar el GLB publicado con el nuevo en ocho cámaras fijas"
+echo "::group::Comparar el GLB publicado con el nuevo en doce cámaras fijas"
 bash Tools/Blender/compare.sh
 echo "::endgroup::"
 
@@ -44,11 +45,11 @@ echo "::endgroup::"
 echo "::group::Prueba de instalación y recuperación sin proveedores"
 python .world/release/getafe.py install --dir .world/release --target .world/installed-test
 python .world/release/getafe.py install --dir .world/release --target .world/installed-test
-installed=.world/installed-test/v0.1.0-alpha.2
+installed=.world/installed-test/v0.1.0-alpha.3
 python -m WorldBuilder download --work .world/restore --offline --sources "$installed/Getafe-Fuentes"
 python -m WorldBuilder verify --folder "$installed/Getafe-Mapa"
 cmp "$installed/Getafe-Centro.html" .world/viewer/Getafe-Centro.html
 cmp "$installed/Getafe-Mapa/scene.glb" .world/output/getafe-centro/scene.glb
-node Viewer/test/walk.mjs "$installed/Getafe-Mapa"
+python Viewer/test/postcards.py "$installed" --file
 python Viewer/test/compare.py "$installed/Getafe-Vistas" --file
 echo "::endgroup::"

@@ -1,6 +1,18 @@
 {
   "schema": 1,
   "region": "getafe-centro",
+  "culture_walk": {
+    "road": "w28095295",
+    "square": "w386161209",
+    "crossings": ["n11725120916", "n11725120918"],
+    "references": ["teatro-1","teatro-2","cultura-ladrillo","cultura-oeste","central-calle","central-frente"],
+    "forks": [[-53.2,428.6],[-71.3,434.8],[-86.2,435.7]],
+    "cypress": [[-4.9,415.6],[-9.2,416.6],[-27.8,419.5]],
+    "trees": [[-36.4,422.1],[-57.2,425.6],[-63.5,427.4],[-78.7,429.9],[-91,431.3],[-114.5,411.8],[-115.7,438.3]],
+    "seats": [[-13.45,417.3,-10],[-60.4,427.4,-9],[-76.2,429.6,-9],[-120.2,435.7,69]],
+    "signals": [[-144.52,423.15,71],[-131.17,423.19,-109]],
+    "lamps": [[-23.7,419.52,169],[-65.3,428.25,172],[-119.66,433.38,-110],[-145.71,414.25,-22],[-126.5,411.29,-22]]
+  },
   "models": {
     "w839255755": {
       "id": "casa-consistorial",
@@ -27,13 +39,28 @@
     "w413620446": {
       "id": "garcia-lorca",
       "recipe": "theatre",
-      "anchor": [-31,422],
-      "right": [30,0.3],
+      "anchor": [-55.93,433.554],
+      "right": [24.431,-0.035],
+      "auditorium": [[-31.226,422.305],[-1.727,422.616]],
+      "wing": [[-87.736,445.04],[-74.948,443.846],[-56.392,443.493]],
       "height": 15.4,
       "levels": 3,
       "category": "cultura",
-      "references": ["teatro-1","teatro-2"],
-      "view": [-24,408, 1.8, -13,422, 7.5]
+      "references": ["teatro-1","teatro-2","cultura-ladrillo","cultura-oeste"],
+      "view": [-45,413,1.8,-41.6995,433.5336,5.32]
+    },
+    "w118461531": {
+      "id": "getafe-central",
+      "recipe": "station",
+      "name": "Getafe Central",
+      "anchor": [-174.255,373.126],
+      "right": [20.289,54.857],
+      "end": [-147.898,445.394],
+      "height": 10,
+      "levels": 1,
+      "category": "transporte",
+      "references": ["central-frente","central-calle"],
+      "view": [-111,423,1.8,-156.91,420.026,4.36]
     },
     "r13844099": {
       "id": "hospitalillo",

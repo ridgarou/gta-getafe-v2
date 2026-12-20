@@ -219,6 +219,8 @@ def local_state():
 def verify_cache(root=ROOT):
     work = root / ".world"
     region = "getafe-centro"
+    if work.is_symlink():
+        raise ValueError("La caché no admite enlaces simbólicos en su raíz")
 
     def sha(p):
         with p.open("rb") as f:
@@ -234,7 +236,15 @@ def verify_cache(root=ROOT):
         ),
         ("model", work / "output" / region / "manifest.json", work / "output" / region, "files"),
     ):
+        if (
+            manifest.is_symlink()
+            or not manifest.resolve().is_relative_to(root.resolve())
+            or not folder.resolve().is_relative_to(work.resolve())
+        ):
+            raise ValueError(f"Ruta de caché no válida en {group}")
         if not manifest.is_file():
+            if folder.exists() and (group == "sources" or (folder / "scene.glb").exists()):
+                raise ValueError(f"Falta el manifiesto de {group}")
             result[group] = "ausente"
             continue
         data = json.loads(manifest.read_text(encoding="utf-8"))
@@ -249,13 +259,57 @@ def verify_cache(root=ROOT):
             elif sha(f) != value:
                 invalid.append(name)
         result[group] = {"missing": missing, "mismatches": invalid, "entries": len(data[key])}
+        if missing and folder.exists():
+            result[group]["incomplete"] = True
+        if not missing and not invalid:
+            result[group]["manifest_sha256"] = sha(manifest)
         if group == "model":
-            result["glb_sha256"] = data[key].get("scene.glb")
+            if "scene.glb" not in missing + invalid:
+                result["glb_sha256"] = data[key].get("scene.glb")
             if not invalid and not missing and root == ROOT:
                 result["export_check"] = json.loads(query(sys.executable, "-m", "WorldBuilder", "verify"))
     viewer = work / "viewer/Getafe-Centro.html"
-    result["html_sha256"] = sha(viewer) if viewer.is_file() and not viewer.is_symlink() else None
+    if viewer.is_symlink() or not viewer.resolve().is_relative_to(work.resolve()):
+        raise ValueError("Ruta de visor no válida")
+    result["html_sha256"] = sha(viewer) if viewer.is_file() else None
+    if (
+        result["html_sha256"]
+        and isinstance(result["model"], dict)
+        and result["model"].get("manifest_sha256")
+    ):
+        try:
+            result["viewer_check"] = json.loads(
+                query(sys.executable, "-m", "Tools.Packaging", "check-viewer", "--work", str(work))
+            )
+        except subprocess.CalledProcessError as err:
+            raise ValueError(
+                "No se pudo validar el visor con el modelo local. "
+                "Ejecuta python -m Tools.Packaging check-viewer para revisar los datos incrustados."
+            ) from err
     return result
+
+
+def compare_cache(cache, manifest):
+    """Solo tras verificar la descarga. Una rama de desarrollo puede producir otros bytes."""
+    files = manifest["files"]
+
+    def compare(local, expected):
+        if not local:
+            return "sin verificar"
+        return "coincide" if local == expected else "distinto"
+
+    def local_manifest(group):
+        row = cache.get(group)
+        return row.get("manifest_sha256") if isinstance(row, dict) else None
+
+    model = files["Getafe-Mapa.zip"]["members"]
+    sources = files["Getafe-Fuentes.zip"]["members"]
+    return {
+        "sources": compare(local_manifest("sources"), sources["getafe-centro.lock.json"]),
+        "model": compare(local_manifest("model"), model["manifest.json"]),
+        "glb": compare(cache.get("glb_sha256"), model["scene.glb"]),
+        "html": compare(cache.get("html_sha256"), files["Getafe-Centro.html"]["sha256"]),
+    }
 
 
 def github_state():
@@ -321,6 +375,8 @@ def main():
                 v = state["cache"][key]
                 if isinstance(v, dict) and v["mismatches"]:
                     errors.append("Hash no válido en " + key)
+                if isinstance(v, dict) and v.get("incomplete"):
+                    errors.append("Caché incompleta en " + key)
         except failures as err:
             errors.append(f"Error al comprobar la caché: {err}")
         try:
@@ -339,6 +395,11 @@ def main():
             }
             try:
                 info["local"] = check_download(ROOT, record)
+                if info["local"] == "verificada" and "cache" in state:
+                    manifest = ROOT / ".world" / "downloads" / record["version"] / "manifest.json"
+                    info["cache_comparison"] = compare_cache(
+                        state["cache"], json.loads(manifest.read_bytes())
+                    )
             except failures as err:
                 info["local"] = "sin verificar"
                 errors.append(f"Descarga local: {err}")
