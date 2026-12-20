@@ -2,6 +2,10 @@
 
 Esta revisión corrige el acceso del Hospitalillo y revisa los espacios que se recorren hasta llegar a él. El resultado es una interpretación provisional a escala métrica. La posición de los muros se contrasta con las huellas, la de los elementos decorativos requiere verificación en el lugar.
 
+## Cómo ver los cambios
+
+Extraer todos los archivos de [Getafe-Vistas.zip](https://github.com/ridgarou/gta-getafe-v2/releases/download/v0.1.0-alpha.2/Getafe-Vistas.zip) y abrir **Comparar.html** en el navegador. Deslizar la línea o enfocarla y usar las flechas del teclado. Las pestañas de escritorio y móvil muestran cada punto desde el paseo WebGL. Los PNG se conservan también como archivos independientes. Los registros de `evidencia.json` incluyen los SHA-256 de las imágenes y de los dos GLB, parámetros de cámara y luz, dimensiones, muestras y las dos pruebas de navegador. La atribución y las restricciones por capa se detallan en `THIRD_PARTY_NOTICES.md`.
+
 ## Qué comparar
 
 Las cámaras se mantienen fijas en las dos versiones. En la galería, abrir el mismo nombre en `Antes` para la [primera edición](https://github.com/ridgarou/gta-getafe-v2/releases/tag/v0.1.0-alpha.1) y en `Blender` para la revisión. El directorio `Visor` corresponde al paseo WebGL. Se usan el modelo y los controles reales. La prueba en Unreal queda pendiente.

@@ -22,6 +22,8 @@ args.out.mkdir(parents=True, exist_ok=True)
 prefix = "mobile-" if args.mobile else ""
 errors = []
 external = []
+images = {}
+visited = {}
 with sync_playwright() as pw:
     browser = pw.chromium.launch(
         executable_path=shutil.which("chromium") or shutil.which("google-chrome"),
@@ -61,7 +63,9 @@ with sync_playwright() as pw:
     page.goto(start_url, wait_until="domcontentloaded", timeout=90000)
 
     def shot(name):
-        page.screenshot(path=str(args.out / (prefix + name + ".png")), timeout=60000)
+        filename = prefix + name + ".png"
+        png = page.screenshot(path=str(args.out / filename), timeout=60000)
+        images[filename] = hashlib.sha256(png).hexdigest()
 
     def click(selector):
         page.locator(selector).click(timeout=40000)
@@ -97,13 +101,26 @@ with sync_playwright() as pw:
             click("#plus")
             shot("mapa")
             click("#cancel")
-            click("#minimap")
-            page.locator("#stops button").nth(3).click()
-            click("#travel")
-            page.wait_for_function(
-                "() => document.querySelector('#street').textContent.includes('Magdalena')", timeout=20000
-            )
-            shot("catedral")
+            for key, name, xy in (
+                ("madrid", "madrid", [41, -41]),
+                ("hospital", "hospitalillo", [103.8, 5.2]),
+                ("lorca", "teatro", [-22, 410]),
+                ("magdalena", "catedral", [181, -249]),
+            ):
+                click("#minimap")
+                click(f"#stops button[data-id={key}]")
+                click("#travel")
+                page.wait_for_function(
+                    "() => !document.querySelector('#hud').hidden && document.querySelector('#map').hidden"
+                )
+                assert state()["xy"] == xy, "Llegada incorrecta a " + name
+                # Esperar al refresco de calle y a la primera imagen completa de la nueva cámara.
+                page.evaluate(
+                    "() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => ok(true))))"
+                )
+                visited[name] = state()["xy"]
+                shot(name)
+            assert "Magdalena" in page.text_content("#street")
             if args.mobile:
                 joy = page.locator("#joystick").bounding_box()
                 page.mouse.move(joy["x"] + joy["width"] / 2, joy["y"] + joy["height"] * 0.5)
@@ -135,6 +152,8 @@ with sync_playwright() as pw:
         receipt = {
             "html": hashlib.sha256(args.html.read_bytes()).hexdigest(),
             "browser": browser.version,
+            "images": images,
+            "visits": visited,
             "mobile_emulation": args.mobile,
             "direct_file": args.file,
             "full_test": not args.short,

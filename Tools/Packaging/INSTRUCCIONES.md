@@ -1,12 +1,14 @@
 # Getafe Centro · Postales del Centro
 
-**Entrega técnica v0.1.0-alpha.1.** Visor 3D autónomo y datos para desarrollo. La entrega de Windows con Unreal Engine tiene pruebas y requisitos propios pendientes.
+**Entrega técnica v0.1.0-alpha.2.** Visor 3D autónomo y datos para desarrollo. La entrega de Windows con Unreal Engine tiene pruebas y requisitos propios pendientes.
 
 ## Paseo de cinco paradas
 
-1. Guarda [Getafe-Centro.html](https://github.com/ridgarou/gta-getafe-v2/releases/download/v0.1.0-alpha.1/Getafe-Centro.html) y comprueba su SHA-256 con la referencia de la [publicación](https://github.com/ridgarou/gta-getafe-v2/releases/tag/v0.1.0-alpha.1). En PowerShell ejecuta `Get-FileHash .\Getafe-Centro.html -Algorithm SHA256`.
+1. Guarda [Getafe-Centro.html](https://github.com/ridgarou/gta-getafe-v2/releases/download/v0.1.0-alpha.2/Getafe-Centro.html) y comprueba su SHA-256 con la referencia de la [publicación](https://github.com/ridgarou/gta-getafe-v2/releases/tag/v0.1.0-alpha.2). En PowerShell ejecuta `Get-FileHash .\Getafe-Centro.html -Algorithm SHA256`.
 2. Abre el archivo guardado con doble clic en un navegador de escritorio actual con JavaScript, WebGL 2, aceleración de gráficos y DecompressionStream. Permite la apertura local únicamente si tu dispositivo lo admite. El primer arranque descomprime el mapa. No requiere servidor, cuenta ni conexión. Si el navegador bloquea los archivos locales, usa la galería o prueba en otro equipo autorizado.
 3. Pulsa **R** en la plaza de la Constitución. Sigue el trazado del minimapa y registra cada postal dentro del círculo con vista libre. El paseo recorre la plaza, calle Madrid, Hospitalillo de San José, catedral de la Magdalena y teatro Federico García Lorca. En exploración libre puedes marcar un destino o viajar por el mapa. La ruta guiada se recorre a pie.
+
+Para ver la corrección del Hospitalillo al abrir el archivo, pulsa **M** antes de iniciar la ruta, selecciona **Hospitalillo** y usa el botón de viaje. El portal está en el frente corto que da hacia calle Madrid. Acércate con W o pulsa V para verlo en primera persona. La opción de viaje queda deshabilitada durante la ruta guiada.
 
 | Acción | Teclado o ratón |
 |---|---|
@@ -26,7 +28,8 @@ La navegación muestra un entorno virtual. Las pendientes, accesos, aceras, anch
 
 - **Getafe-Mapa.zip** contiene la escena `scene.glb`, los datos derivados de OSM, grafo, relieve, puntos de interés, campo de paso, informe y manifiesto de la región. Importa el GLB en Blender con su importador glTF. El origen se expresa en metros de ETRS89 / UTM 30N, E 437800, N 4462000, cota 625.
 - **Getafe-Fuentes.zip** contiene la instantánea canónica de OSM, el MDT05, datos de control y avisos. Permite reconstruir el modelo con el código de la etiqueta, incluso cuando un proveedor de origen ha cambiado.
-- **Getafe-Vistas.zip**, si está disponible, incluye las imágenes de Blender y capturas del visor con sus hashes. **Calidad.json** detalla la cobertura. Consulta también los avisos y el historial de cambios.
+- **[Getafe-Vistas.zip](https://github.com/ridgarou/gta-getafe-v2/releases/download/v0.1.0-alpha.2/Getafe-Vistas.zip)** incluye 34 imágenes, sus hashes y un comparador sin conexión. Extrae el ZIP completo y abre `Comparar.html`. Arrastra la línea o usa las flechas del teclado para recorrer ocho parejas de Blender. Con las pestañas **Escritorio** y **Móvil** verás las capturas del propio paseo en Chromium. La segunda usa emulación. Las carpetas Antes, Blender y Visor se pueden consultar directamente.
+- **Calidad.json** detalla la cobertura y las estimaciones. Consulta también los avisos y el historial de cambios.
 - **manifest.json** identifica el commit, herramientas, evidencias, tamaños y hashes internos y externos. **SHA256SUMS.txt** incluye el propio manifiesto. Comprueba el hash del manifiesto mediante una fuente de confianza independiente. Las sumas detectan errores y no sustituyen una firma digital.
 
 ## Descarga y recuperación opcionales
@@ -40,11 +43,11 @@ python getafe.py verify --manifest-sha256 HASH --packages visor mapa
 python getafe.py install --manifest-sha256 HASH --packages visor mapa
 ```
 
-Por defecto, usa `Descargas-Getafe/v0.1.0-alpha.1` para la caché y `Getafe/v0.1.0-alpha.1` para la instalación. Selecciona también `fuentes`, `vistas` o usa `todo` en los tres comandos. Cambia la caché con `--dir` y la carpeta de instalación con `--target`. Si ya descargaste a mano los archivos, incluye el manifiesto, las sumas, estas instrucciones y los avisos en la misma carpeta que los paquetes elegidos. Usa directamente `verify` e `install` con `--dir` sin acceso a red.
+Por defecto, usa `Descargas-Getafe/v0.1.0-alpha.2` para la caché y `Getafe/v0.1.0-alpha.2` para la instalación. Selecciona también `fuentes`, `vistas` o usa `todo` en los tres comandos. Cambia la caché con `--dir` y la carpeta de instalación con `--target`. Si ya descargaste a mano los archivos, incluye el manifiesto, las sumas, estas instrucciones y los avisos en la misma carpeta que los paquetes elegidos. Usa directamente `verify` e `install` con `--dir` sin acceso a red.
 
 Si se interrumpe una descarga, repite `fetch`. Se comprueba cada fichero completo y solo se vuelven a descargar los paquetes ausentes o dañados y los metadatos de control. Si se modificó una instalación, consérvala y elige otro destino. Las versiones se instalan en paralelo. Para volver a una anterior, abre el HTML de su carpeta. Desinstala solo las carpetas de la versión elegida después de conservar tus archivos personales.
 
-Para regenerar la región, consulta el [procedimiento de la etiqueta](https://github.com/ridgarou/gta-getafe-v2/blob/v0.1.0-alpha.1/Docs/Mapping/PILOT.md). Con las dependencias ya instaladas reemplaza la descarga inicial por `python -m WorldBuilder download --offline --sources RUTA`, donde RUTA es el directorio extraído Getafe-Fuentes. Deja los créditos junto a los paquetes.
+Para regenerar la región, consulta el [procedimiento de la etiqueta](https://github.com/ridgarou/gta-getafe-v2/blob/v0.1.0-alpha.2/Docs/Mapping/PILOT.md). Con las dependencias ya instaladas reemplaza la descarga inicial por `python -m WorldBuilder download --offline --sources RUTA`, donde RUTA es el directorio extraído Getafe-Fuentes. Deja los créditos junto a los paquetes.
 
 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0. Obra derivada de MDT05-cob1 2008-2015 CC-BY 4.0 [scne.es](https://www.scne.es/productos.html). Three.js se incluye bajo su licencia MIT. Los términos de terceros se detallan en THIRD_PARTY_NOTICES.md. La licencia definitiva del material propio sigue pendiente.
 

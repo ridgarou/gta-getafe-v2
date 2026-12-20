@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ubuntu x64 estándar, Python 3.12, Node 24, Chrome/Chromium y checkout limpio.
+# Ubuntu x64 estándar, Python 3.12 y 3.13 (Blender), Node 24, Chrome/Chromium y checkout limpio.
 set -euo pipefail
 
 python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes \
@@ -23,8 +23,13 @@ echo "::endgroup::"
 
 echo "::group::Apertura directa desde disco, controles y recuperación sin red"
 python -u Viewer/test/smoke.py .world/viewer/Getafe-Centro.html --file --out .world/shots-final
-cat .world/shots-final/smoke.json
+python -u Viewer/test/smoke.py .world/viewer/Getafe-Centro.html --file --mobile --out .world/shots-final
+cat .world/shots-final/{,mobile-}smoke.json
 echo
+echo "::endgroup::"
+
+echo "::group::Comparar el GLB publicado con el nuevo en ocho cámaras fijas"
+bash Tools/Blender/compare.sh
 echo "::endgroup::"
 
 echo "::group::Empaquetado de la región, el visor, las fuentes y las vistas"
@@ -38,9 +43,12 @@ echo "::endgroup::"
 
 echo "::group::Prueba de instalación y recuperación sin proveedores"
 python .world/release/getafe.py install --dir .world/release --target .world/installed-test
-installed=.world/installed-test/v0.1.0-alpha.1
+python .world/release/getafe.py install --dir .world/release --target .world/installed-test
+installed=.world/installed-test/v0.1.0-alpha.2
 python -m WorldBuilder download --work .world/restore --offline --sources "$installed/Getafe-Fuentes"
 python -m WorldBuilder verify --folder "$installed/Getafe-Mapa"
 cmp "$installed/Getafe-Centro.html" .world/viewer/Getafe-Centro.html
 cmp "$installed/Getafe-Mapa/scene.glb" .world/output/getafe-centro/scene.glb
+node Viewer/test/walk.mjs "$installed/Getafe-Mapa"
+python Viewer/test/compare.py "$installed/Getafe-Vistas" --file
 echo "::endgroup::"

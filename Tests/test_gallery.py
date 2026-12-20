@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from PIL import Image
 
-from Tools.Packaging.getafe import ZIP_MEMBERS, sha
+from Tools.Packaging.getafe import LEGACY_VIEWS, sha
 from Tools.Packaging.package import ROOT, collect_gallery
 
 
@@ -38,7 +38,7 @@ class VisualBaseline(unittest.TestCase):
             "Tools.Packaging.package.sha", side_effect=lambda p: data["html"] if p == "viewer" else sha(p)
         ):
             entries = collect_gallery(self.model, "viewer", self.notices)
-        self.assertEqual(set(entries), ZIP_MEMBERS["Getafe-Vistas.zip"])
+        self.assertEqual(set(entries), LEGACY_VIEWS)
 
     def test_wrong_model_rejected_before_publication(self):
         self.model["files"]["scene.glb"] = "0" * 64
