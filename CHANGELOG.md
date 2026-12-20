@@ -3,6 +3,7 @@
 ## En desarrollo · Preparación del editor
 
 - [#25](https://github.com/ridgarou/gta-getafe-v2/pull/25) incorpora el [diagnóstico de Windows](Tools/Unreal/README.md) y un lote recuperable de siete celdas para comprobar las entradas de la futura importación. Se contrastan las mallas con Blender, el itinerario con el visor y la conversión C++ en Linux y Windows. Sin instalación personal ni compilación del motor.
+- [Prueba del recorrido en C++](Tools/Unreal/README.md#repetir-la-prueba-sobre-el-mapa-publicado) con la cuadrícula del mapa de alpha.3. Compara los costes del visor en cada posición, comprueba las juntas y rechaza entradas alteradas. Los datos se mantienen separados de la descarga completa del visor.
 
 ## [v0.1.0-alpha.3](https://github.com/ridgarou/gta-getafe-v2/releases/tag/v0.1.0-alpha.3) · 20 de diciembre de 2026 · Del Ayuntamiento a Getafe Central
 

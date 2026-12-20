@@ -1,9 +1,15 @@
-name: Diagnóstico Win64
+name: Celdas del Centro y diagnóstico Win64
 on:
   pull_request:
     branches: [develop, main]
     paths:
-      - 'Tools/Unreal/*.ps1'
+      - 'Tools/Unreal/**'
+      - 'Tools/Blender/check_cells.py'
+      - 'Tools/Blender/requirements.txt'
+      - 'Tests/test_unreal_input.py'
+      - 'Scripts/check_exchange.py'
+      - 'Viewer/src/navigation.mjs'
+      - 'Viewer/route.json'
       - 'Tests/Windows/*.ps1'
       - 'Game/Source/Getafe/Geo/**'
       - 'Tests/Native/**'
@@ -13,20 +19,44 @@ permissions:
 
 jobs:
   host:
-    name: Comprobar inventario y ejes en Windows
-    runs-on: windows-2025
-    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04]
+    name: Celdas en ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Windows PowerShell 5.1
+        if: runner.os == 'Windows'
         shell: powershell
         run: ./Tests/Windows/Test-GetafeHost.ps1
       - name: PowerShell 7
+        if: runner.os == 'Windows'
         shell: pwsh
         run: ./Tests/Windows/Test-GetafeHost.ps1
-      - name: Compilar y ejecutar las pruebas C++20 sin el motor
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: |
+            3.13
+            3.12
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Instalar las dependencias fijadas
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r WorldBuilder/requirements.txt
+          python -m pip check
+          npm ci --prefix Viewer --ignore-scripts --no-audit --no-fund
+      - name: Compilar con MSVC y recorrer las siete celdas con los datos públicos
+        if: runner.os == 'Windows'
         shell: cmd
         run: |
           "%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath > "%RUNNER_TEMP%\getafe-vs.txt" || exit /b 1
@@ -35,3 +65,14 @@ jobs:
           call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
           cl /std:c++20 /utf-8 /EHsc /permissive- /W4 /WX /IGame\Source Tests\Native\CellTest.cpp /Fe:CellTest.exe || exit /b 1
           CellTest.exe || exit /b 1
+          cl /std:c++20 /utf-8 /EHsc /permissive- /W4 /WX /IGame\Source Tests\Native\WalkTest.cpp /Fe:WalkTest.exe || exit /b 1
+          python Scripts/check_exchange.py --download --native WalkTest.exe || exit /b 1
+      - name: Compilar con GCC y contrastar el recorrido y la malla en Blender
+        if: runner.os == 'Linux'
+        run: |
+          python3.13 -m venv "$RUNNER_TEMP/blender"
+          blender="$RUNNER_TEMP/blender/bin/python"
+          "$blender" -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r Tools/Blender/requirements.txt
+          "$blender" -m pip check
+          g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -O2 -IGame/Source Tests/Native/WalkTest.cpp -o "$RUNNER_TEMP/WalkTest"
+          python Scripts/check_exchange.py --download --native "$RUNNER_TEMP/WalkTest" --blender-python "$blender"
