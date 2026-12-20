@@ -105,11 +105,19 @@ function Get-GetafeHostSummary {
             }
         }
     }
+    $systemBuild = $null
+    $architecture = $null
+    $x64 = $null
+    if ($osInfo) {
+        $systemBuild = $osInfo.BuildNumber
+        $architecture = $osInfo.OSArchitecture
+    }
+    if ($cpuList.Count) { $x64 = $cpuList[0].Architecture -eq 9 }
     [pscustomobject][ordered]@{
-        windowsBuild = if ($osInfo) { $osInfo.BuildNumber }
-        windowsArchitecture = if ($osInfo) { $osInfo.OSArchitecture }
+        windowsBuild = $systemBuild
+        windowsArchitecture = $architecture
         cpu = @($cpuList | ForEach-Object { $_.Name.Trim() } | Sort-Object -Unique)
-        cpuX64 = if ($cpuList.Count) { $cpuList[0].Architecture -eq 9 }
+        cpuX64 = $x64
         ramGiB = $ram
         gpu = @($cards | ForEach-Object {
             [pscustomobject][ordered]@{ model = $_.Name; driver = $_.DriverVersion }
