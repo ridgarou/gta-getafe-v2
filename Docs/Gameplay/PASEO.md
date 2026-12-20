@@ -36,3 +36,15 @@ python Viewer/test/smoke.py .world/viewer/Getafe-Centro.html --file --mobile --o
 La prueba parte de la plaza, comprueba el bloqueo del viaje en ruta y usa después el mapa libre para visitar las cuatro paradas restantes. Registra las posiciones y el SHA-256 de las nueve imágenes por sesión. La [prueba del controlador](../../Viewer/test/walk.mjs) recorre las cinco etapas a pie sin recurrir al viaje del mapa.
 
 El ensayo con `--file` abre el archivo directamente. Sin esa opción Playwright entrega únicamente el documento de entrada interceptando su URL local. En ambos casos la red queda desconectada y se comprueba que no hay peticiones externas, que funcionan el mapa, el movimiento y el guardado y que se recupera la posición tras recargar. Las capturas son de Chromium. La emulación móvil y SwiftShader permiten comprobar la interfaz, sin medir rendimiento de dispositivos físicos ni de Unreal. Los informes de estos dos entornos deben mantenerse separados.
+
+## Reabrir las postales de la versión instalada
+
+Tras [verificar e instalar la región y el visor](../../Tools/Packaging/README.md) en un destino local, ejecutar el siguiente ensayo desde el mismo código del recorrido.
+
+```bash
+python Viewer/test/postcards.py .world/installed-test/v0.1.0-alpha.2 --file
+```
+
+El controlador de Node recorre físicamente la cuadrícula de paso virtual con la función de movimiento del visor. La opción `--arrivals` de `walk.mjs` conserva el estado justo antes de registrar cada postal. El ensayo abre el HTML instalado sin red en cinco perfiles efímeros de Chromium, cada uno con el estado calculado para esa llegada. Pulsa R, comprueba el título, la historia, el orden y la activación del siguiente punto. Al final vuelve a abrir la pestaña en el último perfil, sin introducir ningún estado, comprueba las cinco postales y vuelve a iniciar la ruta.
+
+El registro separa la navegación continua del controlador y las pruebas de la interfaz por llegada. Devuelve SHA-256 del HTML, versión del navegador, modo de apertura y distancia. Se puede omitir `--file` para el diagnóstico local con el documento interceptado. La prueba usa exclusivamente almacenamiento temporal del ensayo. La etiqueta de alpha.2 incluye la marcha de Node y la prueba de controles. Esta ampliación se incorporó al seguimiento de la entrega.
