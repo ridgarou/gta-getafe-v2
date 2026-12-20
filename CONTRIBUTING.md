@@ -22,6 +22,8 @@ npm test --prefix Viewer
 
 [Generar la región](Docs/Mapping/PILOT.md) y [probar el paseo](Docs/Gameplay/PASEO.md). Si se modifica geometría, adjuntar métricas, coordenadas y vista con la misma cámara. Si se trabaja en el motor, identificar versión de UE, VS, SDK, target, mapa, log de Editor, cook y prueba de arranque. Consultar [matriz técnica](Docs/Research/README.md).
 
+El [intérprete de World Builder](WorldBuilder/.python-version) identifica el parche de referencia para pyenv, las pruebas de CI y la resolución de Dependabot. Los demás parches de Python 3.12 se pueden usar en el entorno local. Al actualizar la referencia, comprobar las ruedas de los ficheros `.in` y los hashes de los `.txt`. Mantener separada la instalación de Blender, que emplea su propio entorno CPython 3.13 en Linux.
+
 ## Estilo y revisión
 
 - Python con Ruff y 108 columnas. JavaScript ESM formateado con Prettier de Viewer. C++ según convenciones de Unreal. UTF-8, nombres de dominio en inglés, texto de usuario en español localizable y nombres de calles según fuente. SI en el dominio y conversiones de escala solo en el adaptador. No variar semillas implícitamente.

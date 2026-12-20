@@ -1,6 +1,6 @@
 import unittest
 
-from Scripts.audit import check, parse
+from Scripts.audit import ROOT, canonical, check, parse
 
 
 class AuditTests(unittest.TestCase):
@@ -12,6 +12,16 @@ class AuditTests(unittest.TestCase):
             "urls": [{"digests": {"sha256": self.hash}, "yanked": False}],
             "vulnerabilities": [],
         }
+
+    def test_world_builder_constraints_match_the_locked_dependencies(self):
+        for stem in ("requirements", "tools"):
+            folder = ROOT / "WorldBuilder"
+            pinned = parse((folder / f"{stem}.txt").read_text(encoding="utf-8"))
+            for line in (folder / f"{stem}.in").read_text(encoding="utf-8").splitlines():
+                line = line.partition("#")[0].strip()
+                if line:
+                    name, version = line.split("==")
+                    self.assertEqual(pinned[canonical(name)][0], version, name)
 
     def test_hashes_and_canonical_name(self):
         self.assertEqual(parse(self.entry), {"ejemplo-paquete": ("1.0", {self.hash})})
