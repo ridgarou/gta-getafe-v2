@@ -1,5 +1,13 @@
 # Estado verificable del proyecto
 
+## CP-020 · 20 de diciembre de 2026, 11:19 UTC
+
+G05.1 reanudado en el hilo. Se recuperó CP-019 sin cambios pendientes en `feature/prueba-postales`, [70e42e7](https://github.com/ridgarou/gta-getafe-v2/commit/70e42e73fc34799fe081582730c8ac8f19284bff). El comprobador cotejó el HTML con la malla, las dos entradas originales, las diez salidas y la descarga de alpha.1. El ensayo negativo rechazó un visor de otra edición. Pasaron 97 pruebas de Python, 11 de Node y las comprobaciones de formato.
+
+El [borrador alpha.2](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50586574904) se completó en [f240ede](https://github.com/ridgarou/gta-getafe-v2/commit/f240ede9a56f76907ca9ecbdbeda350089d63529). Descarga de revisión en `.world/revision2`, 18 adjuntos y 96.750.459 bytes, manifiesto `7a2117ed575aa96249937e36216197ef073956219e7814b66aa01dc7f4a691b0`. Dos instalaciones, recuperación de fuentes sin red, GLB y HTML iguales a CP-016, cinco etapas, 34 imágenes con apertura directa y cero avisos o errores de Khronos. Sigue sin publicar. El registro de confianza corresponde a la última descarga pública.
+
+Se recibieron [VR-0004 y VR-0005](../Mapping/VISUAL_REFERENCE_REQUESTS.md). El volumen rotulado del teatro se había interpretado como entrada. El titular lo corrige y se encontró apoyo independiente en dos fotografías CC0 del complejo. La estación dispone de huella y dos vistas de referencia. Se pidieron detalles opcionales de vigencia. Conservar alpha.2 como borrador y dirigir los cambios a alpha.3. Continuar con `python Scripts/checkpoint.py --github --verify`, integrar por PR y comprobar el sector antes de ampliar el piloto.
+
 ## CP-019 · 20 de diciembre de 2026, 05:35 UTC
 
 G05.1 activo. [#20](https://github.com/ridgarou/gta-getafe-v2/pull/20) integrada en main [f240ede](https://github.com/ridgarou/gta-getafe-v2/commit/f240ede9a56f76907ca9ecbdbeda350089d63529) tras el [piloto completo](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50585446969). Pasó la [CI de main](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50586510102). Se ha solicitado un único [borrador alpha.2](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50586574904) para ese SHA. No promover sin volver a comprobar el resultado, el inventario, el HTML y los ZIP. La [PR #21](https://github.com/ridgarou/gta-getafe-v2/pull/21) se integró después en develop con [pruebas](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50585865827) y [auditoría](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50585865839) aprobadas. Queda fuera del candidato.
