@@ -7,6 +7,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from offline import local_resource
 from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -28,8 +29,8 @@ errors = []
 
 
 def note_request(request):
-    if request.url != url:
-        errors.append(request.url)
+    if not local_resource(url, request.url):
+        errors.append(request.url[:160])
 
 
 def open_page(context, arrival=None):
@@ -87,7 +88,7 @@ with sync_playwright() as pw:
             assert state(page)["done"] == [] and state(page)["tour"]
             assert page.text_content("#objective-name") == stops[0]["name"]
         context.close()
-    assert not errors, errors
+    assert not errors, (len(errors), errors[:3])
     print(
         json.dumps(
             {
@@ -95,6 +96,7 @@ with sync_playwright() as pw:
                 "html": hashlib.sha256(html.read_bytes()).hexdigest(),
                 "file": args.file,
                 "offline": True,
+                "unexpected_requests": len(errors),
                 "metres": run["metres"],
                 "postcards": completed,
                 "reopened": True,
