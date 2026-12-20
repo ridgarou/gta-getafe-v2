@@ -5,13 +5,15 @@ on:
     paths:
       - 'Tools/Unreal/*.ps1'
       - 'Tests/Windows/*.ps1'
+      - 'Game/Source/Getafe/Geo/**'
+      - 'Tests/Native/**'
       - '.github/workflows/host.yml'
 permissions:
   contents: read
 
 jobs:
   host:
-    name: Comprobar inventario en Windows
+    name: Comprobar inventario y ejes en Windows
     runs-on: windows-2025
     timeout-minutes: 8
     steps:
@@ -24,3 +26,12 @@ jobs:
       - name: PowerShell 7
         shell: pwsh
         run: ./Tests/Windows/Test-GetafeHost.ps1
+      - name: Compilar y ejecutar las pruebas C++20 sin el motor
+        shell: cmd
+        run: |
+          "%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath > "%RUNNER_TEMP%\getafe-vs.txt" || exit /b 1
+          set /p VSROOT=<"%RUNNER_TEMP%\getafe-vs.txt"
+          if not defined VSROOT exit /b 1
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cl /std:c++20 /utf-8 /EHsc /permissive- /W4 /WX /IGame\Source Tests\Native\CellTest.cpp /Fe:CellTest.exe || exit /b 1
+          CellTest.exe || exit /b 1

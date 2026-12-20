@@ -35,10 +35,15 @@ jobs:
       - run: ruff check WorldBuilder Scripts Tools Tests Viewer/test
       - run: ruff format --check WorldBuilder Scripts Tools Tests Viewer/test
       - run: python -m unittest discover -v
+      - name: Validar conversión de coordenadas y muestras de celda
+        run: |
+          g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -O2 -IGame/Source Tests/Native/CellTest.cpp -o "$RUNNER_TEMP/check-cell"
+          "$RUNNER_TEMP/check-cell"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           package-manager-cache: false
       - run: npm ci --prefix Viewer --ignore-scripts --no-audit --no-fund
       - run: npm run check --prefix Viewer
+      - run: Viewer/node_modules/.bin/prettier --config Viewer/.prettierrc.json --check Tools/Unreal/check_walk.mjs
       - run: npm test --prefix Viewer

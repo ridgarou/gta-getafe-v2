@@ -58,6 +58,15 @@ La rejilla de paso conserva muestras de 50 cm en 200 filas de norte a sur y 200 
 | Calle Madrid | −4100 | 4100 | −200 | −194 |
 | Hospitalillo | 520 | 10380 | −100 | −100 |
 
+## Prueba portable del código C++
+
+[GetafeCell.h](../../Game/Source/Getafe/Geo/GetafeCell.h) contiene la transformación entre coordenadas y la lectura del coste de paso. Distingue entre una celda bloqueada y una posición sin datos. [CellTest.cpp](../../Tests/Native/CellTest.cpp) comprueba las direcciones, el retorno a coordenadas locales, las esquinas compartidas y los 40.000 centros de una celda sintética. Se compila como programa independiente de C++20 en Linux y en el Windows hospedado. El código no enlaza con las bibliotecas de Epic.
+
+```bash
+g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -O2 -IGame/Source Tests/Native/CellTest.cpp -o .world/check-cell
+.world/check-cell
+```
+
 ## Prueba pendiente en el editor
 
 - Tras autorizar el equipo y las instalaciones, confirmar licencia y versiones exactas en `Build.version` y los registros de UnrealBuildTool. Usar la versión fijada en [ADR-007](../../Docs/ADR/README.md).
