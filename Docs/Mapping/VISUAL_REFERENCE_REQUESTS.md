@@ -60,6 +60,10 @@ El mismo día, ambas pasaron de `Received` a `Implemented` en [385d710](https://
 
 **Petición opcional del 20 de diciembre** · Cerca de [40.303959, −3.729674](https://www.google.com/maps/search/?api=1&query=40.303959%2C-3.729674), en espacio público y seguro, indicar el pavimento, escalones o cambios de cota y los árboles cercanos. Sirve una descripción propia fechada o una vista horizontal que incluya puerta y base de la torre. La posición es orientativa. La revisión de la catedral no condiciona la publicación del piloto.
 
+## Entrega verificada del 20 de diciembre
+
+Los cambios de VR-0001 a VR-0005 se pueden revisar en el [visor de alpha.3](https://github.com/ridgarou/gta-getafe-v2/releases/download/v0.1.0-alpha.3/Getafe-Centro.html) y en [la galería descargable](https://github.com/ridgarou/gta-getafe-v2/releases/download/v0.1.0-alpha.3/Getafe-Vistas.zip). Descomprimirla y abrir `Comparar.html`. Hay 12 vistas con la misma cámara en ambas versiones y 20 capturas de navegación. El [informe](FidelityReports/PORTADA.md) relaciona cada vista con las fuentes y los límites. Los ajustes del Hospitalillo y el teatro se pueden comprobar con el viaje rápido a cada fachada. Se mantiene la solicitud opcional VR-0006. No se han recibido confirmaciones de campo que permitan marcar las fachadas como actuales.
+
 ## Cómo colaborar
 
 Sirven fotografías propias recientes o descripciones originales de los cambios. Como nombres opcionales, `VR-0001_01_frontal.jpg` y `VR-0002_02_plaza.jpg`. Indicar fecha aproximada, lugar, autoría y permisos concretos para observación, adaptación o redistribución, por separado. Evitar matrículas, caras, menores, interiores, accesos restringidos y metadatos personales. Compartir en un canal privado. Las issues son públicas y se reservan al seguimiento.
