@@ -61,6 +61,18 @@ class Centro(unittest.TestCase):
             self.assertEqual(f.tags["name"], name)
             self.assertLess(f.shape.distance(Point(*self.r.xy(lon, lat))), 0.5)
 
+    def test_viewpoints_for_fronts_are_clear_of_building_footprints(self):
+        # Posiciones laterales, fuera del eje viario. Solo una comprobación geométrica.
+        for key, lon, lat, xy in [
+            ("w124281993", -3.730711, 40.306259, (106, 6)),
+            ("w28095295", -3.732280, 40.309871, (-24, 408)),
+        ]:
+            spot = Point(*self.r.xy(lon, lat))
+            self.assertLess(spot.distance(Point(*xy)), 0.1)
+            self.assertGreater(min(f.shape.distance(spot) for f in self.world.of("building")), 1.5)
+            axis = next(f for f in self.world.of("road") if f.id == key)
+            self.assertTrue(4 < axis.shape.distance(spot) < 8)
+
     def test_door_on_short_wall_facing_calle_madrid(self):
         # Los dos puntos proceden del anillo OSM, independientes del marco del modelo.
         west = LineString([(116.534, 1.751), (114.335, -3.204)])

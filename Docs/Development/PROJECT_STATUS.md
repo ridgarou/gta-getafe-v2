@@ -1,5 +1,13 @@
 # Estado verificable del proyecto
 
+## CP-016 · 20 de diciembre de 2026, 05:11 UTC
+
+G05.1 activo en el hilo y en el catálogo. Se recuperó CP-015 en `feature/centro-alpha2`, árbol limpio sobre [4f13bea](https://github.com/ridgarou/gta-getafe-v2/commit/4f13beaec6c093405a2ef3ee2e3a2004b514a314) tras la [PR #18](https://github.com/ridgarou/gta-getafe-v2/pull/18) y su [CI](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50549284442). Se confirmó la etiqueta anterior, descarga local, doce adjuntos remotos, dos entradas y diez salidas. Las ocho perspectivas de `Antes` terminaron antes de reanudar. Se comprobó su correspondencia con alpha.1 por SHA-256. No quedaron operaciones vivas.
+
+Para alpha.2, en preparación en `.world/alpha2`, Khronos comprobó 913.634 triángulos, 298 mallas, 17 materiales, 1.371 llamadas y cero errores y avisos. Cinco etapas, 1.521,45 m. SHA-256 del GLB candidato `a9cea05b9b43ed3867f86b62f93b4e25cc6ecb84bc56f01e957181c25af4f6c6` y del HTML `aa796edd40806882d2696a993930e5fe93b074e3052cf31e8818d6d9b165b38c`. Se amplía la prueba gráfica para registrar las visitas, incluido el frente del Hospitalillo, y las sumas de cada captura. Chromium 156.0.8078.79 completó ambas sesiones locales, sin conexión, con el documento interceptado, nueve vistas por formato, movimiento, mapa y recuperación. Pendiente apertura directa del fichero en Actions. Las 13 pruebas de Centro pasaron, con los puntos de [VR-0001 y VR-0004](../Mapping/VISUAL_REFERENCE_REQUESTS.md) comprobados frente a OSM. La nueva vista del teatro queda solicitada.
+
+En curso la galería de alpha.2, sin sustituir el registro histórico. Si se reanuda, comprobar primero `python Scripts/checkpoint.py --github --verify`, cambios en curso y `.world/alpha2/comparison/Blender/render.json`. Pendiente terminar el empaquetador, comprobar ambas series, ensayar los ZIP y validar la promoción mediante PR y CI.
+
 ## CP-015 · 19 de diciembre de 2026, 22:41 UTC
 
 G05.1 activo en [#18](https://github.com/ridgarou/gta-getafe-v2/pull/18). La [CI inicial](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50548068987) pasó sobre [8e8b53b](https://github.com/ridgarou/gta-getafe-v2/commit/8e8b53b697e0ee4c6f4175f5bba05b072d49391d). Se añadió el [tramo peatonal y el encuentro con Leganés](../Mapping/FidelityReports/PORTADA.md) en `fix/portada-y-paseo`. Las tres VR tienen cambios comprobados en modelo. Se corrigieron un árbol que invadía un edificio y un escaparate elevado sobre la acera. La franja libre se comprueba sobre geometría vectorial y la continuidad del eje sobre la malla. Se mantienen los perfiles de la torre, el mirador y el portal hasta el límite de dibujo de edificios.
