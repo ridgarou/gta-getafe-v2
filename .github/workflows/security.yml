@@ -7,6 +7,7 @@ on:
       - 'Viewer/package*.json'
       - '**/requirements*.txt'
       - 'WorldBuilder/tools.txt'
+      - 'WorldBuilder/.python-version'
       - '**/pyproject.toml'
       - 'Scripts/audit.py'
 permissions:
@@ -23,7 +24,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.12'
+          python-version-file: 'WorldBuilder/.python-version'
       - name: Comprobar hashes y avisos de cada distribución en PyPI
         run: python Scripts/audit.py
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
