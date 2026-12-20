@@ -7,7 +7,12 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCKS = ("WorldBuilder/requirements.txt", "WorldBuilder/tools.txt", "Viewer/test/requirements.txt")
+LOCKS = (
+    "WorldBuilder/requirements.txt",
+    "WorldBuilder/tools.txt",
+    "Viewer/test/requirements.txt",
+    "Tools/Blender/requirements.txt",
+)
 
 
 def canonical(name):

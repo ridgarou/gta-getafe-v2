@@ -15,11 +15,15 @@ from pathlib import Path
 from PIL import Image
 
 from Tools.AssetManagement import safe_path, verify
+from Tools.Packaging.gallery import comparison_gallery
 from Tools.Packaging.getafe import (
     BASE,
     EXTRA,
     FORMAT,
+    LEGACY_TAG,
+    LEGACY_VIEWS,
     LIMIT,
+    PREVIEWS,
     REGION_FILES,
     REPO,
     ZIP_MEMBERS,
@@ -126,9 +130,11 @@ def collect_gallery(model, viewer, notices):
         "VISTAS.md": ROOT / "Docs/Mapping/FidelityReports/CENTRO.md",
         "evidencia.json": canonical(record) + b"\n",
     }
-    require(record["version"] == TAG and len(record["browser"]) == 2, "Falta el historial de capturas")
+    require(
+        record["version"] == LEGACY_TAG and len(record["browser"]) == 2, "Falta el historial de capturas"
+    )
     require(record["credits"] == model["credits"], "La galería requiere los mismos créditos")
-    expected_views = ZIP_MEMBERS["Getafe-Vistas.zip"] - data.keys()
+    expected_views = LEGACY_VIEWS - data.keys()
     require(set(record["images"]) == expected_views, "Inventario de vistas diferente al revisado")
     for mobile, proof in enumerate(record["browser"]):
         require(
@@ -213,8 +219,10 @@ def prepare(work, stage, commit, with_gallery):
         "getafe.py": ROOT / "Tools/Packaging/getafe.py",
     }
     if with_gallery:
-        archives["Getafe-Vistas.zip"] = collect_gallery(model, viewer, common)
-        flat["Getafe-Centro.png"] = archives["Getafe-Vistas.zip"]["Visor/plaza.png"]
+        gallery = comparison_gallery(work, model, viewer, common)
+        archives["Getafe-Vistas.zip"] = gallery
+        flat["Getafe-Centro.png"] = gallery["Visor/hospitalillo.png"]
+        flat.update({name: gallery[path] for name, path in PREVIEWS.items()})
     for name, src in flat.items():
         require(src.is_file() and not src.is_symlink(), "Adjunto ausente o inseguro")
         shutil.copyfile(src, stage / name)
