@@ -7,14 +7,16 @@ La primera serie cubre tres puntos del Centro. Se puede empezar en la plaza, seg
 | VR-0001 | Implemented | 2026-12-19 | 2026-12-19 | Alta | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | B provisional. Portal en el frente corto, ala y colisión corregidas. Falta contraste opcional |
 | VR-0002 | Implemented | 2026-12-19 | 2026-12-19 | Alta | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | B provisional en el tramo. Canal, bancos, terrazas, mirador, toldos y bajos revisados |
 | VR-0003 | Implemented | 2026-12-19 | 2026-12-19 | Media | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | B provisional. Acceso despejado, vaso cuadrado y jardines cartografiados |
-| VR-0004 | Received | 2026-12-20 | 2026-12-20 | Alta | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | El titular confirma la entrada del teatro en el cuerpo de ladrillo |
-| VR-0005 | Received | 2026-12-20 | 2026-12-20 | Media | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | Vista exterior de Getafe Central desde el este. Volumen genérico en el piloto |
+| VR-0004 | Implemented | 2026-12-20 | 2026-12-20 | Alta | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | B provisional. Entrada trasladada al frente de ladrillo y escalinata transitable |
+| VR-0005 | Implemented | 2026-12-20 | 2026-12-20 | Media | G07 · [#5](https://github.com/ridgarou/gta-getafe-v2/issues/5) | B provisional. Frente acristalado y ocre, visera y acceso desde la plaza de la Unesco |
 
 El 19 de diciembre de 2026 se recibieron las tres series, con imágenes a pie de calle de mayo de 2025 y vistas aéreas del servicio de Google. Permiten entender qué zonas señala el titular. Hay perspectivas repetidas, oclusiones y rótulos superpuestos. No se acredita la situación de diciembre de 2026. Se excluyen del repositorio, mediciones, texturas, modelos derivados y distribuciones. Se mantienen los [criterios de licencias](../Licensing/README.md). Las modificaciones se fundamentan en OSM, MDT05, [referencias de procedencia conocida](../../WorldData/references/centro.json) y diseño propio.
 
 El 19 de diciembre pasaron de `Received` a `Implemented` tras regenerar la malla, verificar la colisión, recorrer las cinco etapas y revisar perspectivas equivalentes en Blender. Ver [#18](https://github.com/ridgarou/gta-getafe-v2/pull/18) e [informe de comparación](FidelityReports/PORTADA.md). El estado refleja los cambios propios y conserva pendiente la comprobación de la realidad actual. No otorga permisos sobre el material recibido.
 
 El 20 de diciembre se recibió la serie de **VR-0004**, que identifica un error de acceso, y una vista adicional de **VR-0005**. Las capturas de mayo de 2018 y julio de 2022 orientan la revisión. Rigen las mismas exclusiones que para las series anteriores. Las descripciones siguientes conservan la trazabilidad del recorrido original. No hacen falta más capturas de Google ni repetir la serie.
+
+El mismo día, ambas pasaron de `Received` a `Implemented` en [385d710](https://github.com/ridgarou/gta-getafe-v2/commit/385d7100e02435306c4c633cbb0cc2a39c7954c6). Se compararon el acceso, la esquina oeste, el auditorio y la estación con la malla publicada, se probaron los peldaños, la colisión, la llegada y la ruta hasta la plaza. Ver [el informe](FidelityReports/PORTADA.md). Se mantiene abierta la posibilidad de corroborar acabados y puertas de uso actual. La posición elegida para cada hueco es aproximada.
 
 ## VR-0001 · Hospitalillo de San José
 
