@@ -1,5 +1,13 @@
 # Estado verificable del proyecto
 
+## CP-022 · 20 de diciembre de 2026, 16:35 UTC
+
+G05.1 activo. Recuperados CP-021 y los procesos de comparación terminados. [#23](https://github.com/ridgarou/gta-getafe-v2/pull/23) integró [b329b93](https://github.com/ridgarou/gta-getafe-v2/commit/b329b93a98f7c87aacaaf8966e3942656a4b2d01) en develop como [e8fee48](https://github.com/ridgarou/gta-getafe-v2/commit/e8fee487226e5e335707052a6cc6e0e6c5947bd5) tras [verificación](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50621558634) y [dependencias](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50621558649). La rama `feature/preparacion-importacion` parte de esa misma revisión. Se solicitó [VR-0006](../Mapping/VISUAL_REFERENCE_REQUESTS.md) para el entorno de la catedral.
+
+Los 22 archivos de `.world/release-local3` se verificaron y se instalaron dos veces. A partir de esas fuentes, `.world/restore-local3` reconstruyó sin conexión las cien celdas sin reutilizar ninguna. Diez salidas, manifiesto, GLB y visor idénticos. HTML de 30.228.671 bytes, SHA-256 `121e4d660b95f0083cf18e8652e873756459fb766f53d424a4a1f20be7e7882f`. En Chromium 156 se comprobaron las cinco llegadas del controlador, la reapertura del perfil con los cinco sellos y el reinicio. La galería mostró 12 pares de Blender y 20 capturas en ambos formatos. El ensayo local de postales usa un servidor de bucle local sin acceso exterior. Falta confirmar la apertura directa de esta edición en CI.
+
+Continuar con `gh pr checks 24` sobre [#24](https://github.com/ridgarou/gta-getafe-v2/pull/24) y revisar el [piloto geográfico](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50650988622) antes de integrar. Conservar el borrador anterior y los inventarios. La sesión Linux carece de Editor y SDK Win64. Se prepara la comprobación previa sin intervenir en ninguna máquina personal.
+
 ## CP-021 · 20 de diciembre de 2026, 11:47 UTC
 
 G05.1 activo en `fix/teatro-y-estacion`. Punto de partida [#22](https://github.com/ridgarou/gta-getafe-v2/pull/22) en [79cacc9](https://github.com/ridgarou/gta-getafe-v2/commit/79cacc9c994b53035e9610407690adf8c292554e) tras [CI](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50618405089). El código y las pruebas de [385d710](https://github.com/ridgarou/gta-getafe-v2/commit/385d7100e02435306c4c633cbb0cc2a39c7954c6) están en GitHub. [VR-0004 y VR-0005](../Mapping/VISUAL_REFERENCE_REQUESTS.md) se aplicaron sobre la huella de cada edificio con referencias independientes. Se retiró el falso acceso bajo el rótulo claro. Se revisó el hastial que en el primer ensayo quedaba separado del tejado. El controlador sube siete peldaños y recorre el tramo hasta el exterior de Getafe Central.
