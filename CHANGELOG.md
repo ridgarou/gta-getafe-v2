@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## En desarrollo · Preparación del editor
+
+- [#25](https://github.com/ridgarou/gta-getafe-v2/pull/25) incorpora el [diagnóstico de Windows](Tools/Unreal/README.md) y un lote recuperable de siete celdas para comprobar las entradas de la futura importación. Se contrastan las mallas con Blender, el itinerario con el visor y la conversión C++ en Linux y Windows. Sin instalación personal ni compilación del motor.
+
 ## v0.1.0-alpha.3 · 20 de diciembre de 2026 · Del Ayuntamiento a Getafe Central
 
 - Se incluyen los cambios del borrador alpha.2. La entrada del teatro aparece ahora en el frente retranqueado de ladrillo. La escalinata hasta las cancelas se puede subir a pie y la quinta postal mira a ese acceso. El auditorio conserva las molduras y tiene un rótulo curvo separado del portal.

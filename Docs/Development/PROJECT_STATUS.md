@@ -1,5 +1,13 @@
 # Estado verificable del proyecto
 
+## CP-024 · 20 de diciembre de 2026, 16:54 UTC
+
+G05.1 activo en `feature/preparacion-importacion` para el traspaso técnico. [89a55ab](https://github.com/ridgarou/gta-getafe-v2/commit/89a55abfd1aacf4dcf34f64c420f944f07105b0a) verificado en [Linux](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50652961890) y [Windows x64](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50652961916) con [dependencias](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50652961905) aprobadas. Compilado y ejecutado el ensayo independiente de C++20 con GCC y MSVC 19.52.37032. PowerShell 5.1 y 7 comprobaron el diagnóstico. Ejes, escala, ida y vuelta, bordes y 40.000 muestras sintéticas por compilador. El compilador del runner no determina la versión adecuada para Unreal. No se ha probado un Editor ni se han usado equipos personales.
+
+Se actualizó el estudio privado sobre la misma revisión de la escena y el archivo BU del 21 de agosto ya verificado. De 1.511 huellas, 1.416 alcanzan el umbral del 70 % y 1.249 usan en el estudio la moda de plantas por superficie. La variante local de 962.238 triángulos pasó Khronos y ambos recorridos. El empaquetador y la preparación del editor la rechazaron, como estaba previsto. En el modelo público permanecen cinco recetas, 146 estimaciones por niveles y 1.360 por tipología.
+
+Próximo control con `gh run view 50652517578` para [#24](https://github.com/ridgarou/gta-getafe-v2/pull/24). No adelantar [#25](https://github.com/ridgarou/gta-getafe-v2/pull/25) sobre la entrega. Conservar `.world/alpha3b/private` exclusivamente en local.
+
 ## CP-023 · 20 de diciembre de 2026, 16:50 UTC
 
 G05.1 activo. [#24](https://github.com/ridgarou/gta-getafe-v2/pull/24) pasó las vistas del visor, los doce pares de Blender y la instalación. La [primera ejecución](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50650988622) falló al contar como externas las 114 lecturas de 19 texturas locales en seis aperturas. [#26](https://github.com/ridgarou/gta-getafe-v2/pull/26), con [CI](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50652406801), integró en [dc2c498](https://github.com/ridgarou/gta-getafe-v2/commit/dc2c4981e96e6a14ff426e49aa994f4238063ad4) la comprobación específica del documento y sus URL de objeto. Se rechazan archivos u orígenes ajenos y se mantiene el modo sin conexión. Chromium de este entorno bloquea `file:` por directiva. El ensayo interceptado pasó con cero solicitudes extra. Pendiente el resultado de [apertura directa en GitHub](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50652517578).
