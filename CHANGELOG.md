@@ -1,6 +1,13 @@
 # Registro de cambios
 
-## v0.1.0-alpha.1 · Getafe World Builder
+## [v0.1.0-alpha.2](https://github.com/ridgarou/gta-getafe-v2/releases/tag/v0.1.0-alpha.2) · 20 de diciembre de 2026 · Del Ayuntamiento al Hospitalillo
+
+- La [PR #18](https://github.com/ridgarou/gta-getafe-v2/pull/18) corrige la posición del portal del Hospitalillo, su colisión y la tercera parada. La puerta, el arco de ladrillo, el balcón y la hornacina ocupan el frente corto. El ala sigue el contorno del patio.
+- El tramo de calle Madrid incorpora una franja longitudinal, bajos a cota de acera, terrazas, farolas y un mirador en el cruce de Leganés. Se ajustan los jardines de la plaza, la fuente y el acceso al Ayuntamiento. El informe de calidad distingue datos cartográficos y estimaciones.
+- El visor y el instalador conservan su funcionamiento local. El comparador incluye ocho pares de renders y 18 capturas de las dos pruebas en Chromium. El inventario se verifica por versión y permite conservar alpha.1 instalada. La [PR #17](https://github.com/ridgarou/gta-getafe-v2/pull/17) incorporó al checkpoint la validación del registro de GitHub y la copia descargada.
+- Misma superficie e instantánea de OSM y MDT05. Ahora hay 913.634 triángulos, 17 materiales y 1.371 llamadas de dibujo en la malla completa. La ruta de control suma 1.521,45 m. La escala y el acabado de los alzados precisan comprobación en campo. La importación en Unreal y el paquete de Windows siguen pendientes.
+
+## [v0.1.0-alpha.1](https://github.com/ridgarou/gta-getafe-v2/releases/tag/v0.1.0-alpha.1) · 19 de diciembre de 2026 · Getafe World Builder
 
 Primera entrega técnica del generador, el visor sin conexión y los paquetes del Centro.
 

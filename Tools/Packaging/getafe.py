@@ -15,7 +15,7 @@ from pathlib import Path
 
 REPO = "ridgarou/gta-getafe-v2"
 FORMAT = "getafe-technical-1"
-DEFAULT_TAG = "v0.1.0-alpha.1"
+DEFAULT_TAG = "v0.1.0-alpha.2"
 LIMIT = 2**31 - 1
 HASH = re.compile(r"[a-f0-9]{64}")
 TAG = re.compile(r"v\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?")
@@ -27,7 +27,18 @@ PACKAGES = {
     "vistas": "Getafe-Vistas.zip",
 }
 BASE = META | {PACKAGES[k] for k in ("visor", "mapa", "fuentes")}
-EXTRA = {"Getafe-Vistas.zip", "Getafe-Centro.png"}
+LEGACY_TAG = "v0.1.0-alpha.1"
+LEGACY_EXTRA = {"Getafe-Vistas.zip", "Getafe-Centro.png"}
+PREVIEWS = {
+    f"{landmark}-{label}.png": f"{folder}/{frame}.png"
+    for landmark, frame in (
+        ("Hospitalillo", "portada"),
+        ("Calle-Madrid", "eje"),
+        ("Ayuntamiento", "soportales"),
+    )
+    for label, folder in (("antes", "Antes"), ("ahora", "Blender"))
+}
+EXTRA = LEGACY_EXTRA | set(PREVIEWS)
 NOTICE = {"THIRD_PARTY_NOTICES.md", "three-MIT.txt"}
 REGION_FILES = {
     "graph.json",
@@ -51,13 +62,22 @@ SCENES = {
     "garcia-lorca",
     "calle",
 }
-SHOTS = {"aerea", "plaza", "catedral", "ruta", "mapa", "pausa"}
+LEGACY_SHOTS = {"aerea", "plaza", "catedral", "ruta", "mapa", "pausa"}
+SHOTS = LEGACY_SHOTS | {"madrid", "hospitalillo", "teatro"}
+PAIRS = {"portada", "esquina", "lateral", "cruce", "eje", "hacia-plaza", "soportales", "jardines"}
+VIEW_DOCS = NOTICE | {"VISTAS.md", "evidencia.json"}
+LEGACY_VIEWS = (
+    VIEW_DOCS
+    | {"Antes/hospitalillo.png", "Antes/garcia-lorca.png"}
+    | {"Blender/" + key + ".png" for key in SCENES}
+    | {"Visor/" + prefix + key + ".png" for key in LEGACY_SHOTS for prefix in ("", "mobile-")}
+)
 ZIP_MEMBERS = {
     "Getafe-Mapa.zip": NOTICE | {"PILOT.md", "manifest.json"} | REGION_FILES,
     "Getafe-Fuentes.zip": NOTICE | {"PILOT.md", "osm.json", "mdt.tif", "getafe-centro.lock.json"},
-    "Getafe-Vistas.zip": NOTICE
-    | {"VISTAS.md", "evidencia.json", "Antes/hospitalillo.png", "Antes/garcia-lorca.png"}
-    | {"Blender/" + key + ".png" for key in SCENES}
+    "Getafe-Vistas.zip": VIEW_DOCS
+    | {"Comparar.html"}
+    | {folder + "/" + key + ".png" for key in PAIRS for folder in ("Antes", "Blender")}
     | {"Visor/" + prefix + key + ".png" for key in SHOTS for prefix in ("", "mobile-")},
 }
 HOSTS = {
@@ -79,6 +99,12 @@ def sha(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def approved_members(name, tag):
+    if tag == LEGACY_TAG and name == PACKAGES["vistas"]:
+        return LEGACY_VIEWS
+    return ZIP_MEMBERS.get(name, set())
+
+
 def validate_manifest(m, tag):
     require(TAG.fullmatch(tag) and m["version"] == tag, "Versión solicitada incompatible")
     require(
@@ -92,8 +118,9 @@ def validate_manifest(m, tag):
     require(re.fullmatch(r"[a-f0-9]{40}", m["commit"]), "Falta SHA del commit")
     require(HASH.fullmatch(m["region_sha256"]), "Falta hash de región")
     assets = m["files"]
+    extras = LEGACY_EXTRA if tag == LEGACY_TAG else EXTRA
     require(
-        isinstance(assets, dict) and set(assets) in (BASE, BASE | EXTRA),
+        isinstance(assets, dict) and set(assets) in (BASE, BASE | extras),
         "Inventario de distribución incorrecto",
     )
     for name, row in assets.items():
@@ -101,15 +128,16 @@ def validate_manifest(m, tag):
             type(row["bytes"]) is int and 0 < row["bytes"] <= LIMIT and HASH.fullmatch(row["sha256"]),
             f"Hash o tamaño inválido en {name}",
         )
-        expected = ZIP_MEMBERS.get(name, set())
+        expected = approved_members(name, tag)
         require(set(row.get("members", {})) == expected, f"Contenido no autorizado en {name}")
         for checksum in row.get("members", {}).values():
             require(HASH.fullmatch(checksum), "Hash interno incorrecto")
     return assets
 
 
-def verify_zip(path, row, out=None):
-    approved = ZIP_MEMBERS[path.name]
+def verify_zip(path, row, out=None, *, tag=DEFAULT_TAG):
+    approved = approved_members(path.name, tag)
+    require(approved, "Archivo no admitido")
     digests = row["members"]
     require(set(digests) == approved, "Inventario interno inválido")
     with zipfile.ZipFile(path) as z:
@@ -142,7 +170,7 @@ def verify_zip(path, row, out=None):
             require(h.hexdigest() == digests[i.filename], f"Fallo de integridad interna en {i.filename}")
 
 
-def check_asset(path, row):
+def check_asset(path, row, *, tag=DEFAULT_TAG):
     require(
         not path.is_symlink()
         and path.is_file()
@@ -151,7 +179,7 @@ def check_asset(path, row):
         "Incompleto o alterado: " + path.name,
     )
     if path.name in ZIP_MEMBERS:
-        verify_zip(path, row)
+        verify_zip(path, row, tag=tag)
 
 
 def inspect_dir(folder, tag=DEFAULT_TAG, expected=None, partial=None):
@@ -172,7 +200,7 @@ def inspect_dir(folder, tag=DEFAULT_TAG, expected=None, partial=None):
     chosen = set(assets) if partial is None else set(partial)
     require(chosen <= set(assets), "Selección no disponible")
     for key in chosen:
-        check_asset(folder / key, assets[key])
+        check_asset(folder / key, assets[key], tag=tag)
     return manifest
 
 
@@ -263,7 +291,7 @@ def install(folder, target, manifest, chosen):
     for name in sorted(chosen):
         row = assets[name]
         src = folder / name
-        check_asset(src, row)
+        check_asset(src, row, tag=version)
         final = destination / (Path(name).stem if name in ZIP_MEMBERS else name)
         require(not final.is_symlink(), "Destino inseguro")
         if final.exists():
@@ -277,16 +305,16 @@ def install(folder, target, manifest, chosen):
                     f"Instalación alterada. Conservarla y usar un destino nuevo: {name}",
                 )
             else:
-                check_asset(final, row)
+                check_asset(final, row, tag=version)
             continue
         with tempfile.TemporaryDirectory(dir=destination) as tmp:
             stage = Path(tmp) / name
             if name in ZIP_MEMBERS:
                 stage.mkdir()
-                verify_zip(src, row, stage)
+                verify_zip(src, row, stage, tag=version)
             else:
                 shutil.copyfile(src, stage)
-                check_asset(stage, row)
+                check_asset(stage, row, tag=version)
             require(
                 not final.exists() and not final.is_symlink(), "El destino cambió mientras se instalaba"
             )

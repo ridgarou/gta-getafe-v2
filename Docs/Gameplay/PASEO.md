@@ -29,8 +29,10 @@ npm run validate --prefix Viewer
 npm run walk --prefix Viewer
 npm run build --prefix Viewer
 python -m pip install --only-binary=:all: --require-hashes -r Viewer/test/requirements.txt
-python Viewer/test/smoke.py .world/viewer/Getafe-Centro.html --file
-python Viewer/test/smoke.py .world/viewer/Getafe-Centro.html --mobile
+python Viewer/test/smoke.py .world/viewer/Getafe-Centro.html --file --out .world/shots-final
+python Viewer/test/smoke.py .world/viewer/Getafe-Centro.html --file --mobile --out .world/shots-final
 ```
+
+La prueba parte de la plaza, comprueba el bloqueo del viaje en ruta y usa después el mapa libre para visitar las cuatro paradas restantes. Registra las posiciones y el SHA-256 de las nueve imágenes por sesión. La [prueba del controlador](../../Viewer/test/walk.mjs) recorre las cinco etapas a pie sin recurrir al viaje del mapa.
 
 El ensayo con `--file` abre el archivo directamente. Sin esa opción Playwright entrega únicamente el documento de entrada interceptando su URL local. En ambos casos la red queda desconectada y se comprueba que no hay peticiones externas, que funcionan el mapa, el movimiento y el guardado y que se recupera la posición tras recargar. Las capturas son de Chromium. La emulación móvil y SwiftShader permiten comprobar la interfaz, sin medir rendimiento de dispositivos físicos ni de Unreal. Los informes de estos dos entornos deben mantenerse separados.

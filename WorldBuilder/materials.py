@@ -125,9 +125,105 @@ def label(d, xy, text, size, fill):
             )
 
 
+def display_window(d, subject, x, y, w):
+    # Escaparates dibujados en el atlas sin fotos, motivos comerciales ni logotipos externos.
+    color = ("#db9769", "#e6bd77", "#be6254", "#81a45f", "#c45232", "#c3919d", "#d19350", "#deb887")
+    light = "#f4d7a1"
+    ink = "#252e2f"
+    mid = x + w // 2
+    for side in (-1, 1):
+        u = mid + side * w // 4
+        d.line((u, y + 75, u, y + 104), fill="#2c3433", width=2)
+        d.polygon([(u - 4, y + 104), (u + 4, y + 104), (u + 10, y + 113), (u - 10, y + 113)], fill=light)
+    d.rectangle((x + 6, y + 212, x + w - 6, y + 224), fill="#8d7059")
+    if subject == "pan":
+        for row in (156, 193):
+            for k in range(4):
+                a = x + 14 + k * (w - 20) // 4
+                d.ellipse((a, y + row, a + 29, y + row + 17), fill="#d59651", outline="#7b4e30")
+                for i in range(3):
+                    d.line((a + 6 + i * 7, y + row + 9, a + 11 + i * 7, y + row + 3), fill=light, width=2)
+            d.rectangle((x + 6, y + row + 17, x + w - 6, y + row + 22), fill="#654f3a")
+    elif subject == "cafe":
+        for s in (-1, 1):
+            u = mid + s * w // 4
+            d.rectangle((u - 3, y + 172, u + 3, y + 212), fill=ink)
+            d.rectangle((u - 31, y + 169, u + 31, y + 175), fill="#ae8158")
+            d.ellipse((u + 7, y + 155, u + 17, y + 166), outline=light, width=3)
+            d.rounded_rectangle((u - 11, y + 152, u + 11, y + 168), radius=4, fill="#fff2d6")
+            d.line((u - 15, y + 168, u + 15, y + 168), fill=light, width=2)
+    elif subject == "libros":
+        for row in (162, 208):
+            for i, a in enumerate(range(x + 11, x + w - 16, 9)):
+                high = row - 26 - ((i * 3 + row) % 10)
+                d.rectangle((a, y + high, a + 7, y + row), fill=color[(i + row) % 8])
+                d.line((a, y + high + 5, a + 7, y + high + 5), fill=light, width=2)
+            d.rectangle((x + 6, y + row + 1, x + w - 6, y + row + 5), fill="#614d39")
+    elif subject == "flores":
+        for k in range(3):
+            u = mid + int((k - 1) * w * 0.29)
+            for i in range(7):
+                a, b = u + (i * 7 - 20), y + 150 + (i * 7 + k * 5) % 24
+                d.line((a, b, u, y + 204), fill="#53763d", width=4)
+                d.ellipse((a - 6, b - 7, a + 6, b + 7), fill=("#d5a99c", "#cb5450", "#e7c978")[i % 3])
+            d.polygon(
+                [(u - 17, y + 184), (u + 17, y + 184), (u + 13, y + 212), (u - 13, y + 212)], fill="#bd7549"
+            )
+    elif subject == "bici":
+        for u in (mid - 40, mid + 40):
+            d.ellipse((u - 24, y + 161, u + 24, y + 209), outline=ink, width=5)
+        d.line(
+            [
+                (mid - 40, y + 185),
+                (mid - 18, y + 154),
+                (mid + 28, y + 154),
+                (mid, y + 185),
+                (mid - 40, y + 185),
+                (mid, y + 185),
+                (mid - 22, y + 145),
+            ],
+            fill="#d4683f",
+            width=4,
+        )
+        d.line([(mid + 40, y + 185), (mid + 23, y + 140), (mid + 34, y + 140)], fill=ink, width=4)
+        d.line((mid - 29, y + 145, mid - 15, y + 145), fill=ink, width=5)
+    elif subject == "ropa":
+        d.line((x + 8, y + 129, x + w - 8, y + 129), fill=light, width=3)
+        for k in range(3):
+            u = mid + int((k - 1) * w * 0.29)
+            d.line((u, y + 129, u, y + 145), fill=ink, width=2)
+            points = [
+                (-21, 6),
+                (-9, 0),
+                (0, 5),
+                (9, 0),
+                (21, 6),
+                (26, 21),
+                (16, 24),
+                (16, 54),
+                (-16, 54),
+                (-16, 24),
+                (-26, 21),
+            ]
+            d.polygon([(u + i, y + j + 143) for i, j in points], fill=["#d9b670", "#e1a68b", "#f1e2c7"][k])
+    elif subject == "musica":
+        for s in (-1, 1):
+            u = mid + s * w // 4
+            d.rectangle((u - 33, y + 142, u + 33, y + 207), fill=color[s + 1])
+            d.ellipse((u - 28, y + 147, u + 28, y + 203), fill=ink)
+            d.ellipse((u - 7, y + 168, u + 7, y + 182), fill=light)
+    elif subject == "hogar":
+        for s in (-1, 1):
+            u = mid + s * w // 4
+            d.ellipse((u - 14, y + 170, u + 14, y + 210), fill="#cfa885")
+            d.polygon(
+                [(u - 14, y + 133), (u + 14, y + 133), (u + 24, y + 171), (u - 24, y + 171)], fill="#f3ddb1"
+            )
+
+
 def shop(d, names):
     # Atlas vertical con bandas sin letras compartidas entre los módulos.
-    for i, (name, small, color) in enumerate(names):
+    for i, (subject, name, small, color) in enumerate(names):
         y = i * 256
         d.rectangle((5, y + 32, 507, y + 251), fill="#443f38")
         for x, w in [(12, 170), (192, 108), (308, 192)]:
@@ -137,16 +233,10 @@ def shop(d, names):
                 [(x + 5, y + 77), (x + w - 5, y + 77), (x + w - 5, y + 101), (x + 5, y + 143)],
                 fill="#83959a",
             )
-            d.line((x + 6, y + 154, x + w - 6, y + 154), fill="#baad94", width=3)
             if w > 110:
-                for k in range(5):
-                    a = x + 14 + k * (w - 20) // 5
-                    d.rectangle(
-                        (a, y + 173 + k % 2 * 8, a + 18, y + 209),
-                        fill=["#d9b670", "#f8dca6", "#a45c3c"][k % 3],
-                    )
-                d.rectangle((x + 6, y + 212, x + w - 6, y + 224), fill="#9a7e61")
+                display_window(d, subject, x, y, w)
             else:
+                d.line((x + 6, y + 154, x + w - 6, y + 154), fill="#baad94", width=3)
                 d.rectangle((x + 12, y + 158, x + 18, y + 187), fill="#ded7c9")
         d.rectangle((4, y + 12, 508, y + 64), fill=color)
         d.rectangle((5, y + 64, 507, y + 75), fill="#292c2c")
@@ -164,7 +254,7 @@ def surface(name):
         im = Image.new("RGB", (512, 256 * SHOP_ROWS), "#cdc1af")
         d = ImageDraw.Draw(im)
         records = commercial_catalogue()
-        shop(d, [(s["name"], s["subtitle"], s["color"]) for s in records])
+        shop(d, [(s["id"], s["name"], s["subtitle"], s["color"]) for s in records])
     elif name == "entry":
         courses(d, (218, 209, 187), 128, 64, 2, 5, False)
         for i in range(2):
@@ -196,6 +286,11 @@ def surface(name):
     elif name == "paving":
         courses(d, (203, 197, 186), 64, 64, 2, 10, False)
         noise = 7
+    elif name == "adoquin":
+        # Piedra a soga, con brillo de borde y desgaste fino. Las juntas de la
+        # calle Madrid se delimitan como polígonos, sin franjas en la textura.
+        courses(d, (202, 198, 193), 32, 16, 1, 13)
+        noise = 9
     elif name == "madrid":
         courses(d, (187, 137, 110), 32, 16, 2, 16)
         d.rectangle((236, 0, 276, 512), fill="#6b6864")
@@ -247,6 +342,7 @@ def textures():
             "plaza",
             "paving",
             "madrid",
+            "adoquin",
             "stone",
             "masonry",
             "ladrillo",

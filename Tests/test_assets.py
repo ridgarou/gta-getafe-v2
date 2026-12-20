@@ -62,6 +62,16 @@ class Assets(unittest.TestCase):
         with self.assertRaises(Invalid):
             verify(self.work)
 
+    def test_unknown_reference_in_adjacent_frontage(self):
+        real = ROOT / "Assets/Original/getafe-centro.json"
+        bad = read(real)
+        bad["frontages"]["w405341898"]["references"] = ["sin-procedencia"]
+        with (
+            patch("Tools.AssetManagement.read", side_effect=lambda p: bad if p == real else read(p)),
+            self.assertRaisesRegex(Invalid, "sin referencia"),
+        ):
+            verify(self.work, local_only=True)
+
     def test_idempotent_install_and_tamper(self):
         fake = self.work / "region.dat"
         fake.write_bytes(b"synthetic")

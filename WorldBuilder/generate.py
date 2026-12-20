@@ -31,6 +31,7 @@ MODULES = [
     "materials",
     "mesh",
     "street",
+    "streetscape",
     "walk",
     "generate",
 ]
@@ -148,7 +149,8 @@ def mapdata(world, manual):
     ]
     places = [
         {"name": f.tags.get("name", ""), "kind": f.kind, "rings": loops(g)}
-        for f in world.of("square", "green", "water")
+        for kind in ("square", "green", "water")
+        for f in world.of(kind)
         for g in pieces(f.shape)
     ]
     return {
@@ -163,8 +165,22 @@ def mapdata(world, manual):
 def dependency_index(world, terrain, manual):
     fs = world.features
     index = sh.STRtree([f.shape for f in fs])
-    ctx = [digest(canonical([f.serial(), manual.get("models", {}).get(f.id)])) for f in fs]
-    recipes = {k: v for k, v in manual.items() if k != "models"}
+    frontages = manual.get("frontages", {})
+    areas = {}
+    if plaza := manual.get("plaza"):
+        areas[plaza["id"]] = plaza
+    if axis := manual.get("promenade"):
+        for key in ("id", "end", "across", "start"):
+            areas[axis[key]] = axis
+    ctx = [
+        digest(
+            canonical(
+                [f.serial(), manual.get("models", {}).get(f.id), frontages.get(f.id), areas.get(f.id)]
+            )
+        )
+        for f in fs
+    ]
+    recipes = {k: v for k, v in manual.items() if k not in ("models", "frontages", "plaza", "promenade")}
     r = world.region
     key = digest(
         canonical(
@@ -227,8 +243,8 @@ def generate(world, terrain, graph, report, work, study=False, cell=None, rebuil
     out = base if not cell else base / "cells" / cell
     cache = work / "cells" / r.id / ("study" if study else "osm")
     dependencies = dependency_index(world, terrain, manual)
-    ground = Ground(world, terrain)
-    buildings = Buildings(world, terrain, models)
+    ground = Ground(world, terrain, manual)
+    buildings = Buildings(world, terrain, models, manual.get("frontages"), ground.axis)
     decor = Decor(world, terrain, manual)
     images = textures()
     glb = GLB(r)
@@ -276,6 +292,19 @@ def generate(world, terrain, graph, report, work, study=False, cell=None, rebuil
         manual_recipes=sorted(models),
         prop_types=dict(Counter(p[3] for p in decor.props)),
     )
+    if ground.axis:
+        report["pedestrian_review"] = {
+            "axis": ground.axis.plan["id"],
+            "length_m": round(ground.axis.length, 3),
+            "junction": [ground.axis.plan[key] for key in ("across", "end")],
+            "frontages": sorted(manual.get("frontages", {})),
+            "garden_shapes": sorted(decor.gardens),
+            "source_views": sorted(
+                set(ground.axis.plan["references"] + manual.get("plaza", {}).get("references", []))
+            ),
+            "field_verified_facades": 0,
+            "state": "Exterior estimado. Arbolado, sección urbana, comercio y mobiliario de diseño.",
+        }
     files = {
         "scene.glb": payload,
         "quality.json": canonical(report),

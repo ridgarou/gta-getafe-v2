@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Getafe Centro · Del Ayuntamiento al Hospitalillo</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --text: #172e35;
+        --muted: #516465;
+        --rule: #d3d9d4;
+        --gold: #ffbf62;
+        --paper: #f7f6f1;
+        --white: #fff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--text);
+        font:
+          16px/1.48 system-ui,
+          sans-serif;
+      }
+      header {
+        background: #102a31;
+        color: white;
+      }
+      .inner,
+      main,
+      footer {
+        width: min(1480px, 93%);
+        margin: auto;
+      }
+      .inner,
+      .brand,
+      .switch,
+      .bar,
+      .actions,
+      .step,
+      .stats,
+      footer {
+        display: flex;
+        align-items: center;
+      }
+      .inner,
+      footer,
+      .bar,
+      .stats {
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .inner {
+        padding: 15px 0;
+      }
+      .brand {
+        font-size: 18px;
+        gap: 12px;
+        letter-spacing: -0.03em;
+      }
+      .brand b {
+        font-weight: 500;
+        opacity: 0.76;
+      }
+      .brand svg {
+        height: 40px;
+        width: 40px;
+        background: var(--gold);
+        border-radius: 11px;
+        padding: 7px;
+        color: var(--text);
+      }
+      .switch {
+        gap: 4px;
+        padding: 3px;
+        background: #203d44;
+        border-radius: 12px;
+      }
+      button,
+      select {
+        cursor: pointer;
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 0;
+      }
+      button,
+      select,
+      .actions a {
+        font-size: 14px;
+        min-height: 43px;
+        line-height: 1.24;
+        font-weight: 650;
+        border-radius: 9px;
+        padding: 10px 15px;
+      }
+      button:hover,
+      select:hover,
+      .actions a:hover {
+        background: #16353d0c;
+      }
+      .switch button:hover {
+        background: #345862;
+      }
+      .switch [aria-pressed='true'],
+      .switch [aria-pressed='true']:hover {
+        background: var(--gold);
+        color: var(--text);
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      :focus-visible {
+        outline: 3px solid #337dc8;
+        outline-offset: 3px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: clamp(236px, 20vw, 300px) minmax(0, 1fr);
+        gap: clamp(24px, 3vw, 64px);
+        padding: 30px 0 25px;
+      }
+      .eyebrow,
+      .group,
+      .tag,
+      .count {
+        letter-spacing: 0.13em;
+        font-weight: 720;
+        text-transform: uppercase;
+        font-size: 11px;
+      }
+      .eyebrow,
+      .count {
+        color: #875018;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(26px, 2.1vw, 36px);
+        line-height: 1.07;
+        letter-spacing: -0.047em;
+        margin-top: 8px;
+        max-width: 14em;
+      }
+      h2 {
+        font-size: clamp(23px, 2.2vw, 33px);
+        letter-spacing: -0.045em;
+        line-height: 1.15;
+      }
+      .group {
+        margin: 20px 0 6px;
+        padding-top: 12px;
+        border-top: 1px solid var(--rule);
+        color: var(--muted);
+      }
+      .entry {
+        display: flex;
+        text-align: left;
+        width: 100%;
+        gap: 13px;
+        align-items: center;
+        padding: 11px 12px;
+      }
+      .entry span {
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+        color: #687e80;
+      }
+      .entry[aria-current='true'] {
+        background: var(--text);
+        color: white;
+      }
+      .entry[aria-current='true'] span {
+        color: var(--gold);
+      }
+      .step {
+        gap: 5px;
+      }
+      .step button {
+        display: grid;
+        place-items: center;
+        border: 1px solid #bdc9c5;
+        min-width: 44px;
+        padding: 0;
+        font-size: 23px;
+      }
+      .bar {
+        margin: 0 0 14px;
+      }
+      .count {
+        display: block;
+        margin-bottom: 3px;
+      }
+      #caption {
+        max-width: 74ch;
+        font-size: 16px;
+        line-height: 1.5;
+        margin: 12px 0 4px;
+      }
+      #frame {
+        position: relative;
+        overflow: hidden;
+        border-radius: 14px;
+        background: #e4e6de;
+        aspect-ratio: 16/9;
+        isolation: isolate;
+        --drag: 36%;
+      }
+      #frame img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #frame[data-type='pair'] #past {
+        clip-path: inset(0 calc(100% - var(--drag)) 0 0);
+      }
+      .tag {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        color: white;
+        background: #0c202ae3;
+        padding: 6px 11px;
+        border-radius: 6px;
+        letter-spacing: 0.06em;
+      }
+      #new {
+        left: auto;
+        right: 15px;
+        background: #ffc36f;
+        color: #142930;
+      }
+      #track {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #rail {
+        position: absolute;
+        left: var(--drag);
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        transform: translateX(-50%);
+        background: var(--white);
+        box-shadow: 0 0 6px #05161c70;
+      }
+      #rail span {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        display: grid;
+        place-items: center;
+        background: var(--white);
+        border-radius: 100%;
+        box-shadow: 0 2px 10px #172e3550;
+        width: 45px;
+        height: 45px;
+      }
+      #drag {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: ew-resize;
+        touch-action: pan-y;
+      }
+      #frame:focus-within {
+        outline: 3px solid #337dc8;
+        outline-offset: 3px;
+      }
+      #frame[data-type='mobile'] {
+        aspect-ratio: auto;
+        height: min(75vh, 844px);
+        background: #193840;
+      }
+      #frame[data-type='desktop'] {
+        aspect-ratio: 1366/768;
+      }
+      #info {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .stats {
+        margin: 10px 0;
+        flex-wrap: wrap;
+      }
+      .actions {
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .actions a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #e8ebe4;
+        text-decoration: none;
+      }
+      .actions a::after {
+        content: '';
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        background: currentColor;
+        clip-path: polygon(
+          15% 0,
+          100% 0,
+          100% 85%,
+          86% 85%,
+          86% 24%,
+          10% 100%,
+          0 90%,
+          76% 14%,
+          15% 14%
+        );
+      }
+      footer {
+        padding: 18px 0;
+        border-top: 1px solid var(--rule);
+        color: var(--muted);
+        font-size: 12px;
+        flex-wrap: wrap;
+      }
+      footer a {
+        white-space: nowrap;
+      }
+      #error {
+        background: #ffe5c5;
+        color: #6b2b05;
+        padding: 12px;
+        border-radius: 10px;
+      }
+      #picker {
+        display: none;
+        width: 100%;
+        background: #fff;
+        border: 1px solid var(--rule);
+      }
+      @media (max-width: 890px) {
+        main {
+          display: block;
+          padding: 18px 0;
+        }
+        #list,
+        aside h1,
+        aside .eyebrow {
+          display: none;
+        }
+        #picker {
+          display: block;
+          margin-bottom: 14px;
+        }
+        #caption {
+          font-size: 15px;
+        }
+        .inner {
+          padding: 10px 0;
+        }
+        .brand {
+          font-size: 16px;
+        }
+        .brand svg {
+          width: 32px;
+          height: 32px;
+          padding: 5px;
+        }
+      }
+      @media (max-width: 580px) {
+        .inner {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .switch {
+          width: 100%;
+        }
+        .switch button {
+          flex: 1;
+          padding: 8px 3px;
+          min-height: 39px;
+          font-size: 13px;
+        }
+        h2 {
+          font-size: 22px;
+        }
+        .tag {
+          top: 8px;
+          left: 8px;
+          font-size: 10px;
+          padding: 4px 6px;
+        }
+        #new {
+          right: 8px;
+        }
+        #rail span {
+          height: 36px;
+          width: 36px;
+        }
+        #frame {
+          border-radius: 9px;
+        }
+        .step button {
+          min-width: 38px;
+          min-height: 40px;
+        }
+        .actions a {
+          min-height: 40px;
+          padding: 9px 12px;
+          font-size: 13px;
+        }
+        .stats {
+          gap: 8px;
+        }
+        #info {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="inner">
+        <div class="brand">
+          <svg
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M2 28h28M6 28V12h20v16M4 12h24M6 12c0-6 7-3 7-8h6c0 5 7 2 7 8M16 4V0M11 28v-6a5 5 0 0 1 10 0v6M16 17v11M7 16h3m12 0h3"
+            /></svg
+          ><strong>Getafe <b>/ Centro</b></strong>
+        </div>
+        <nav class="switch" aria-label="Tipo de vista">
+          <button data-mode="pair">Comparar</button><button data-mode="desktop">Escritorio</button
+          ><button data-mode="mobile">Móvil</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <div class="eyebrow" id="series"></div>
+        <h1 id="cover"></h1>
+        <nav id="list" aria-label="Perspectivas"></nav>
+        <select id="picker" aria-label="Elegir una vista"></select>
+      </aside>
+      <section aria-label="Vista seleccionada">
+        <div class="bar">
+          <div aria-live="polite">
+            <span class="count" id="count"></span>
+            <h2 id="title"></h2>
+          </div>
+          <div class="step">
+            <button id="prev" aria-label="Vista anterior">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="M17 10H3m6-6-6 6 6 6" />
+              </svg></button
+            ><button id="next" aria-label="Vista siguiente">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="M3 10h14m-6-6 6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <noscript>Activa JavaScript o abre las carpetas Antes, Blender y Visor.</noscript>
+        <div id="frame" data-type="pair">
+          <img id="now" alt="" />
+          <img id="past" alt="" />
+          <div id="track">
+            <span id="old" class="tag">Antes · alpha.1</span
+            ><span id="new" class="tag">Ahora · alpha.2</span>
+            <div id="rail">
+              <span
+                ><svg
+                  width="25"
+                  height="22"
+                  viewBox="0 0 25 22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  aria-hidden="true"
+                >
+                  <path d="m9 5-6 6 6 6m7-12 6 6-6 6" /></svg
+              ></span>
+            </div>
+          </div>
+          <input
+            id="drag"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="36"
+            aria-label="Parte visible de la primera versión"
+          />
+        </div>
+        <p id="error" hidden>
+          Extrae el ZIP completo y abre Comparar.html junto a las carpetas Antes, Blender y Visor.
+        </p>
+        <p id="caption"></p>
+        <div class="stats">
+          <div id="info"></div>
+          <div class="actions">
+            <a id="open-old" target="_blank" rel="noopener">Ver antes</a
+            ><a id="open-new" target="_blank" rel="noopener">Ver ahora</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span
+        >© OpenStreetMap contributors · ODbL 1.0 · Obra derivada de MDT05-cob1 2008-2015 CC-BY 4.0
+        scne.es</span
+      >
+      <span
+        ><a href="VISTAS.md">Método y límites</a> · <a href="evidencia.json">Datos de las tomas</a> ·
+        <a href="THIRD_PARTY_NOTICES.md">Créditos</a></span
+      >
+    </footer>
+    <script>
+      const pairs = [
+        [
+          'portada',
+          'Hospitalillo de San José',
+          'La portada',
+          'Al llegar desde calle Madrid, el arco de ladrillo, la puerta y el balcón aparecen en el frente corto. Desliza la línea para ver la pared que había en la primera versión.',
+        ],
+        [
+          'esquina',
+          'Hospitalillo de San José',
+          'La esquina',
+          'La fachada de acceso y el ala larga se encuentran en la esquina. El ancho del frente se ajusta al segmento de 5,42 m del contorno del edificio.',
+        ],
+        [
+          'lateral',
+          'Hospitalillo de San José',
+          'El ala larga',
+          'La puerta desaparece del lateral, que sigue el quiebro del edificio. La posición de los huecos y los acabados aún es aproximada.',
+        ],
+        [
+          'eje',
+          'Calle Madrid',
+          'El eje peatonal',
+          'La franja de pavimento sigue el eje peatonal hacia el cruce. Las farolas y las terrazas dejan libre un paso central de tres metros en el modelo.',
+        ],
+        [
+          'hacia-plaza',
+          'Calle Madrid',
+          'Hacia la plaza',
+          'El recorrido cambia de sentido para ver la continuidad del pavimento y los bajos, ahora ajustados a la altura de la acera. Los comercios son ficticios.',
+        ],
+        [
+          'cruce',
+          'Calle Madrid',
+          'Cruce con Leganés',
+          'En la esquina se distinguen los dos frentes del edificio, el mirador y el remate de la cubierta.',
+        ],
+        [
+          'soportales',
+          'Plaza de la Constitución',
+          'El Ayuntamiento',
+          'Bajo la marquesina se aprecia el paso entre las columnas de la entrada, junto al volumen de vidrio azul.',
+        ],
+        [
+          'jardines',
+          'Plaza de la Constitución',
+          'Fuente y jardines',
+          'La vista aérea permite comparar la forma de los dos jardines, el vaso cuadrado de la fuente y el paso hacia el Ayuntamiento.',
+        ],
+      ];
+      const shots = [
+        [
+          'plaza',
+          'El paseo',
+          'Plaza de la Constitución',
+          'El paseo comienza frente al Ayuntamiento. El visor usa la malla de alpha.2.',
+        ],
+        [
+          'madrid',
+          'El paseo',
+          'Calle Madrid',
+          'La segunda parada mira hacia el cruce con Leganés y la calle del Hospital de San José.',
+        ],
+        [
+          'hospitalillo',
+          'El paseo',
+          'Hospitalillo de San José',
+          'La tercera parada queda orientada hacia el portal. Pulsa V durante el paseo para verlo en primera persona.',
+        ],
+        [
+          'catedral',
+          'El paseo',
+          'Catedral de la Magdalena',
+          'La vista occidental muestra la portada y la torre. Las molduras son provisionales.',
+        ],
+        [
+          'teatro',
+          'El paseo',
+          'Teatro García Lorca',
+          'La última parada está en la calle Ramón y Cajal. Queda por contrastar el estado actual de las puertas y la piedra.',
+        ],
+        [
+          'ruta',
+          'Controles',
+          'Ruta guiada',
+          'Al pulsar R aparece el itinerario. El camino entre postales se recorre a pie.',
+        ],
+        [
+          'mapa',
+          'Controles',
+          'Mapa',
+          'El mapa permite elegir destino. En exploración libre puedes viajar a una parada directamente.',
+        ],
+        [
+          'pausa',
+          'Controles',
+          'Pausa y ajustes',
+          'El menú permite ajustar calidad, hora del día y sonido. El guardado depende del almacenamiento del navegador.',
+        ],
+        [
+          'aerea',
+          'Controles',
+          'Vista aérea',
+          'Con B se pasa a la vista aérea para orientarse dentro del kilómetro cuadrado del piloto.',
+        ],
+      ];
+      const el = (id) => document.getElementById(id);
+      const modes = document.querySelectorAll('[data-mode]');
+      const pad = (n) => String(n).padStart(2, '0');
+      let mode,
+        items,
+        index = 0,
+        generation = 0;
+      function split() {
+        const n = el('drag').valueAsNumber;
+        el('frame').style.setProperty('--drag', n + '%');
+        el('drag').setAttribute('aria-valuetext', n + ' % antes y ' + (100 - n) + ' % ahora');
+        el('old').hidden = n < 30;
+        el('new').hidden = n > 70;
+      }
+      function show(next) {
+        index = (next + items.length) % items.length;
+        const [name, group, title, caption] = items[index],
+          compare = mode === 'pair';
+        el('count').textContent = pad(index + 1) + ' / ' + pad(items.length) + ' · ' + group;
+        el('title').textContent = title;
+        el('caption').textContent = caption;
+        el('picker').selectedIndex = index;
+        el('list')
+          .querySelectorAll('button')
+          .forEach((b, i) => b.setAttribute('aria-current', String(i === index)));
+        const src = compare
+          ? 'Blender/' + name + '.png'
+          : 'Visor/' + (mode === 'mobile' ? 'mobile-' : '') + name + '.png';
+        el('error').hidden = true;
+        const token = ++generation;
+        const ready = [];
+        for (const [id, file, prefix] of [
+          ['now', src, compare ? 'Ahora' : 'Visor'],
+          ['past', 'Antes/' + name + '.png', 'Antes'],
+        ]) {
+          const img = el(id);
+          img.hidden = true;
+          if (id === 'past' && !compare) continue;
+          img.alt = prefix + ' · ' + title;
+          img.src = file;
+          ready.push(img.decode());
+        }
+        Promise.all(ready)
+          .then(() => {
+            if (token !== generation) return;
+            el('now').hidden = false;
+            el('past').hidden = !compare;
+          })
+          .catch(() => {
+            if (token === generation) el('error').hidden = false;
+          });
+        el('open-old').href = 'Antes/' + name + '.png';
+        el('open-new').href = src;
+        el('open-new').textContent = compare ? 'Ver ahora' : 'Abrir captura';
+      }
+
+      function choose(next) {
+        const compare = next === 'pair';
+        if (compare !== (mode === 'pair')) index = 0;
+        mode = next;
+        items = compare ? pairs : shots;
+        modes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+        el('series').textContent = compare ? 'Blender · Cycles' : 'Visor WebGL · alpha.2';
+        el('cover').textContent = compare ? 'Del Ayuntamiento al Hospitalillo' : 'Postales del Centro';
+        el('info').textContent = compare
+          ? 'Arrastra o usa las flechas del control · Misma cámara y luz'
+          : mode === 'desktop'
+            ? 'Chromium · Escritorio · 1366 × 768'
+            : 'Chromium · Emulación móvil · 390 × 844';
+        el('frame').dataset.type = mode;
+        for (const id of ['open-old', 'track', 'drag']) el(id).hidden = !compare;
+        el('list').replaceChildren();
+        el('picker').replaceChildren();
+        items.forEach(([, group, title], i) => {
+          if (!i || items[i - 1][1] !== group) {
+            const label = document.createElement('div');
+            label.textContent = group;
+            label.className = 'group';
+            el('list').append(label);
+          }
+          const btn = document.createElement('button'),
+            pos = document.createElement('span');
+          btn.className = 'entry';
+          pos.textContent = pad(i + 1);
+          btn.append(pos, title);
+          btn.onclick = () => show(i);
+          el('list').append(btn);
+          el('picker').add(new Option(pad(i + 1) + ' · ' + title, String(i)));
+        });
+        show(index);
+      }
+      for (const b of modes) b.onclick = () => choose(b.dataset.mode);
+      el('drag').oninput = split;
+      el('picker').onchange = (e) => show(e.target.selectedIndex);
+      el('next').onclick = () => show(index + 1);
+      el('prev').onclick = () => show(index - 1);
+      choose('pair');
+      split();
+    </script>
+  </body>
+</html>

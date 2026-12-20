@@ -4,9 +4,10 @@ import argparse
 import json
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
-from Tools.Packaging.getafe import DEFAULT_TAG, REPO, inspect_dir, require, sha
+from Tools.Packaging.getafe import DEFAULT_TAG, PREVIEWS, REPO, inspect_dir, require, sha
 
 ROOT = Path(__file__).resolve().parents[2]
 TAG = DEFAULT_TAG
@@ -62,12 +63,44 @@ def main_checks(commit):
     return pr["html_url"], checks[".github/workflows/ci.yml"], result[".github/workflows/world.yml"]
 
 
+def check_comparison(manifest, comparison):
+    files = manifest["files"]
+    pictures = files["Getafe-Vistas.zip"]["members"]
+    png = {k: v for k, v in pictures.items() if k.endswith(".png")}
+    require(
+        len(png) == 34
+        and comparison["images"] == png
+        and comparison["version"] == manifest["version"] == TAG
+        and comparison["glb"] == files["Getafe-Mapa.zip"]["members"]["scene.glb"]
+        and comparison["html"] == files["Getafe-Centro.html"]["sha256"]
+        and comparison["credits"] == manifest["credits"],
+        "Las vistas deben corresponder al GLB y al HTML de esta entrega",
+    )
+    for asset, path in (PREVIEWS | {"Getafe-Centro.png": "Visor/hospitalillo.png"}).items():
+        require(files[asset]["sha256"] == png[path], "La vista previa difiere de la galería")
+    sessions = comparison["browser"]
+    require(
+        len(sessions) == 2 and sessions[0] == manifest["checks"]["browser"], "Falta la prueba de escritorio"
+    )
+    for mode, proof in enumerate(sessions):
+        require(
+            proof["direct_file"] is True
+            and proof["offline"] is True
+            and proof["mobile_emulation"] is bool(mode)
+            and proof["full_test"] is True
+            and proof["html"] == comparison["html"]
+            and proof["network_requests"] == 0
+            and proof["page_errors"] == 0,
+            "Falta apertura directa sin conexión en ambas sesiones",
+        )
+
+
 def notes(manifest, files, evidence):
     pr, ci, pilot = evidence
     url = f"https://github.com/{REPO}"
     base = f"{url}/releases/download/{TAG}"
     revision = manifest["commit"]
-    gallery = f" · [22 vistas]({base}/Getafe-Vistas.zip)" if "Getafe-Vistas.zip" in files else ""
+    gallery = f" · [Comparador y 34 vistas]({base}/Getafe-Vistas.zip)"
     return f"""### Pasea por un kilómetro cuadrado del centro de Getafe
 
 **Versión técnica** del generador geográfico y del visor 3D. La compilación de Unreal Engine para Windows x64 sigue pendiente.
@@ -76,8 +109,18 @@ def notes(manifest, files, evidence):
 
 Guarda el HTML y ábrelo en un navegador de escritorio actual con WebGL 2. Usa WASD para caminar, arrastra para mirar, V para cambiar de cámara y M para abrir el mapa. Pulsa R para iniciar la ruta por la plaza de la Constitución, calle Madrid, Hospitalillo, catedral y teatro. El documento funciona sin conexión. El guardado depende del almacenamiento del navegador.
 
+**Del Ayuntamiento al Hospitalillo.** Desde la plaza, pulsa M en exploración libre, selecciona Hospitalillo y viaja al arco. Ahora se ve de frente al llegar desde calle Madrid. También se han revisado el mirador del cruce de Leganés, el paseo, la fuente y el acceso al Ayuntamiento. [Captura del visor]({base}/Getafe-Centro.png).
+
+Extrae todo el ZIP de vistas y abre Comparar.html. Ocho parejas de Blender mantienen la misma cámara y luz. Las otras 18 imágenes proceden del visor de escritorio y de emulación móvil.
+
+| Lugar | Alpha.1 | Alpha.2 |
+|---|---|---|
+| Hospitalillo | [Antes]({base}/Hospitalillo-antes.png) | [Ahora]({base}/Hospitalillo-ahora.png) |
+| Calle Madrid | [Antes]({base}/Calle-Madrid-antes.png) | [Ahora]({base}/Calle-Madrid-ahora.png) |
+| Ayuntamiento | [Antes]({base}/Ayuntamiento-antes.png) | [Ahora]({base}/Ayuntamiento-ahora.png) |
+
 - 1.511 huellas, 432 tramos y 124 puntos comerciales de OSM. Cuatro exteriores específicos provisionales y escaparates ficticios. El recorrido es virtual. La mayoría de las alturas y anchuras están estimadas.
-- [Instalación, requisitos y recuperación]({url}/blob/{revision}/Tools/Packaging/INSTRUCCIONES.md) · [Informe de fidelidad]({url}/blob/{revision}/Docs/Mapping/FidelityReports/CENTRO.md) · [Limitaciones]({url}/blob/{revision}/Docs/Development/KNOWN_ISSUES.md)
+- [Instalación, requisitos y recuperación]({url}/blob/{revision}/Tools/Packaging/INSTRUCCIONES.md) · [Informe de fidelidad]({url}/blob/{revision}/Docs/Mapping/FidelityReports/PORTADA.md) · [Limitaciones]({url}/blob/{revision}/Docs/Development/KNOWN_ISSUES.md)
 - [Commit]({url}/commit/{revision}) · [Integración]({pr}) · [Verificación]({ci}) · [Reproducción completa del piloto]({pilot}) · [Cambios]({url}/blob/{revision}/CHANGELOG.md)
 - SHA-256 de manifest.json · `{files["manifest.json"][1]}`
 - SHA-256 de Getafe-Centro.html · `{files["Getafe-Centro.html"][1]}`
@@ -114,6 +157,10 @@ def compare_release(release, commit, files, *, draft=True, complete=True):
 
 def promote(command, folder):
     m = inspect_dir(folder, TAG)
+    require("Getafe-Vistas.zip" in m["files"], "Adjunta la galería revisada para publicar")
+    with zipfile.ZipFile(folder / "Getafe-Vistas.zip") as views:
+        require(views.getinfo("evidencia.json").file_size < 512000, "Registro de vistas demasiado grande")
+        check_comparison(m, json.loads(views.read("evidencia.json")))
     files = {n: (row["bytes"], row["sha256"]) for n, row in m["files"].items()}
     for n in ("manifest.json", "SHA256SUMS.txt"):
         files[n] = ((folder / n).stat().st_size, sha(folder / n))
@@ -170,5 +217,12 @@ if __name__ == "__main__":
     args = cli.parse_args()
     try:
         print(promote(args.command, args.dir.resolve()))
-    except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as err:
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        zipfile.BadZipFile,
+        subprocess.SubprocessError,
+    ) as err:
         sys.exit(f"Publicación interrumpida. {err}")

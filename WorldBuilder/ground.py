@@ -9,11 +9,21 @@ from shapely import Point
 
 from .geo import FOOT, VEHICLES, pieces
 from .mesh import WHITE, Mesh, triangulate
+from .streetscape import Promenade
 
 # El orden resuelve las intersecciones. Nunca se apilan superficies coplanares.
 SURFACES = [
     ("water", "solid", "5c9ca3", 1),
+    ("garden", "grass", "d7ebbb", 3),
+    ("walkway", "paving", "daa498", 2),
+    ("civic", "paving", "fffdf9", 4),
     ("square", "plaza", WHITE, 4),
+    ("channel", "adoquin", "9ea2a1", 2.16),
+    ("crossband", "adoquin", "bdbeb8", 2.56),
+    ("pavers", "adoquin", "eeedeb", 3.2),
+    ("terracotta", "adoquin", "ffc2b3", 3.2),
+    ("service", "adoquin", "b6b7b2", 2.56),
+    ("sides", "adoquin", "fbf2df", 2.56),
     ("avenue", "madrid", WHITE, 4),
     ("asphalt", "asphalt", WHITE, 5),
     ("pedestrian", "plaza", "eddece", 4),
@@ -42,7 +52,7 @@ def material(f):
 
 
 class Ground:
-    def __init__(self, world, terrain):
+    def __init__(self, world, terrain, manual=None):
         self.terrain = terrain
         self.roads = world.of("road")
         self.network = sh.STRtree([r.shape for r in self.roads])
@@ -53,8 +63,23 @@ class Ground:
             self.names.append(kind)
             shapes.append(g)
 
+        plaza = (manual or {}).get("plaza", {})
         for f in world.of("square", "green", "water", "parking"):
-            add(material(f), f.shape)
+            if f.kind == "green" and f.id in plaza.get("gardens", []):
+                add("garden", f.shape)
+            elif f.kind == "square" and f.id == plaza.get("id"):
+                # Los paseos de adoquín se recortan por la plaza sin cubrir la zona del pórtico.
+                for path in self.roads:
+                    if path.id in plaza["walks"]:
+                        add("walkway", f.shape.intersection(path.shape.buffer(2.6)))
+                add("civic", f.shape)
+            else:
+                add(material(f), f.shape)
+        self.axis = None
+        if plan := (manual or {}).get("promenade"):
+            self.axis = Promenade(self.roads, plan)
+            for name, g in self.axis.strips():
+                add(name, g)
         for f in self.roads:
             width = f.attrs["width_m"] / 2
             g = f.shape.buffer(width, quad_segs=3, join_style="round")
@@ -107,7 +132,16 @@ class Ground:
                 continue
             z = self.terrain.sample(tris[:, :, 0], tris[:, :, 1])
             pts = np.concatenate((tris, z[:, :, None]), axis=2)
-            uv = tris / scale
+            if mat == "adoquin":
+                uv = self.axis.coordinates(tris)
+                if name in {"sides", "service"}:
+                    uv = uv[:, :, [1, 0]]
+                elif name == "channel":
+                    # Centrar una sola hilera a ambos lados del eje en cada celda.
+                    uv[:, :, 0] += 0.135
+                uv = uv / scale
+            else:
+                uv = tris / scale
             batch = result.batches[mat]
             for p, t in zip(pts, uv, strict=True):
                 batch.add(p, t, color)

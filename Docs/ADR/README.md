@@ -33,3 +33,9 @@ El punto de partida es la versión estable 5.9 de Epic. Se ha evaluado 5.8 como 
 ## ADR-008 · Aceptada · Recuperación verificable
 
 Una conversación puede agotarse mientras siguen ejecutándose acciones externas. Mantener el contrato de producto en PROJECT_SPEC, objetivos en GOALS, cronología CP en PROJECT_STATUS y el siguiente paso en NEXT_STEPS. Contrastar el inventario en vez de copiar estados antiguos. Los hashes, SHA y enlaces inmutables hacen posible evitar trabajo duplicado. El registro del repositorio y el Goal del hilo son independientes.
+
+## ADR-009 · Aceptada · Comparaciones por versión
+
+Mover la cámara con la fachada ocultaría un error de orientación. A partir de alpha.2, [las ocho vistas](../Mapping/FidelityReports/PORTADA.md) usan posiciones en metros independientes del modelo. Contrastar el GLB actual con la descarga de la versión anterior fijada por SHA-256. Mantener el mismo relieve, cámara, objetivo, iluminación y muestreo. Cotejar el recibo de cada imagen. La plataforma de render puede cambiar píxeles individuales y tiempos. Las sumas se publican por entrega.
+
+La muestra histórica de alpha.1 se conserva. Los binarios nuevos se incluyen en Releases. La comparación funciona sin servidor, con archivos relativos en un ZIP. Sus controles verifican ambos GLB y sus vistas por separado de las pruebas de navegación del visor. Las sesiones de validación local con intercepción se identifican en los registros. Para publicar se exige además apertura directa desde disco en el runner estándar. No se distribuye Blender.
