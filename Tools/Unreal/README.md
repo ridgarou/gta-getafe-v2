@@ -25,6 +25,39 @@ El script de solo lectura consulta las clases locales de Windows y las carpetas 
 
 Para comentar el resultado basta con el modelo de GPU, su memoria dedicada, el espacio libre y las versiones detectadas. Omitir rutas, capturas del escritorio, cuentas, identificadores, claves y credenciales. Mantener el equipo personal fuera de GitHub Actions. Una prueba local, iniciada por el titular sobre una revisión examinada, es independiente de la [alternativa de infraestructura privada](../../Docs/Infrastructure/README.md).
 
+## Lote de intercambio de Getafe Centro
+
+Partir de la región pública descomprimida en `.world/output/getafe-centro` o indicar la carpeta `Getafe-Mapa` de la instalación con `--map`. Usar [las herramientas fijadas de World Builder](../../CONTRIBUTING.md). La comprobación coteja los diez archivos de la región, el manifiesto interior de alpha.3, el código, los créditos y las dos fuentes. Una caché privada, una exportación parcial y una revisión distinta se rechazan.
+
+```bash
+python -m Tools.Unreal prepare
+python -m Tools.Unreal verify
+node Tools/Unreal/check_walk.mjs
+```
+
+`prepare` crea `.world/interop/centro` con un plan JSON, un GLB y una rejilla por celda y los avisos. Repetir el comando verifica los bytes existentes sin modificarlos. Una diferencia, un enlace o un archivo añadido abortan la operación. Para otra revisión escoger un destino nuevo bajo `.world` con `--output`. `verify` exige el directorio ya creado. Ninguno genera archivos de Unreal. La prueba Node admite las carpetas del lote y del mapa como argumentos posicionales, en ese orden.
+
+El eje de selección une la aparición y los puntos del visor en plaza, calle Madrid y Hospitalillo, con un margen de 25 m. Se incluyen celdas completas de 100 m que cortan esa franja. El límite identifica la celda responsable de cada edificio, sin cortar sus voladizos. Las capas `buildings`, `details` y `ground` mantienen nombres estables, materiales por nombre, colores de vértice, UV, texturas, índices y normales. Cada GLB se puede revisar por separado con `node Viewer/validate.mjs <celda.glb>`. Contraste independiente con el entorno de [Blender fijado](../Blender/requirements.txt) y la escena completa, usando un proceso nuevo de Blender sin trabajo abierto.
+
+```bash
+python Tools/Blender/check_cells.py -- .world/output/getafe-centro/scene.glb .world/interop/centro
+```
+
+### Del GLB a posiciones de control
+
+Los vértices están en metros respecto al centro horizontal de la celda. La cota cero sigue siendo la de la región. Aplicar [D01](../../Docs/Mapping/PILOT.md) una vez. Para posición cruda glTF `(x,y,z)`, la posición mundial es `location_cm + 100 × (−z,x,y)`. La normal usa la misma permutación sin traslación ni escala. La reflexión cambia el sentido de las caras. Si el importador ya cambió las convenciones, contrastar sus resultados antes de aplicar otra transformación. Verificar los dos ejes horizontales y la dirección vertical. Un visor con caras a doble lado puede ocultar un error de orientación.
+
+La rejilla de paso conserva muestras de 50 cm en 200 filas de norte a sur y 200 columnas de oeste a este. Cada byte cero bloquea el paso. La comparación recompone las celdas y recorre el tramo con el controlador JavaScript. Esta referencia es bidimensional. La colisión tridimensional debe crearse y ensayarse en el motor.
+
+`feet_cm` apunta al suelo real de la malla, obtenido por intersección vertical con las caras ascendentes de `ground`. Difiere de la altura interpolada del MDT. La cápsula se sitúa con su base en ese apoyo y debe comprobarse contra la colisión del motor. El tercer número de `route.spawn` es un rumbo en radianes. El plan lo pasa a grados como `yaw_deg`.
+
+| Control | X norte cm | Y este cm | Z apoyo cm | Z terreno cm |
+|---|---:|---:|---:|---:|
+| Aparición | −10350 | 650 | −200,7737 | −205,25 |
+| Plaza | −9600 | −1300 | −193,5114 | −188 |
+| Calle Madrid | −4100 | 4100 | −200 | −194 |
+| Hospitalillo | 520 | 10380 | −100 | −100 |
+
 ## Prueba pendiente en el editor
 
 - Tras autorizar el equipo y las instalaciones, confirmar licencia y versiones exactas en `Build.version` y los registros de UnrealBuildTool. Usar la versión fijada en [ADR-007](../../Docs/ADR/README.md).

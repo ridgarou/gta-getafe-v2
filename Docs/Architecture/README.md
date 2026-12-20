@@ -16,7 +16,8 @@ flowchart TD
   H --> J[Blender y validador]
   H --> K[Visor local]
   I --> K
-  H -.-> L[Importación UE]
+  H --> R[Plan de celdas y puntos de apoyo]
+  R -.-> L[Importación UE]
   E --> M[Base derivada ODbL]
   M --> N[Paquete técnico]
   K --> N
@@ -40,6 +41,10 @@ flowchart TD
 | Escena verificada | `Tools/Blender`, `Viewer` | Vistas de control con cámara estable y documento autocontenido. Inspección en UE, cooking y ejecución constituyen puertas adicionales |
 
 El contrato completo de coordenadas y manejo de caché figura en [PILOT](../Mapping/PILOT.md). Los usuarios de GLB deben conservar COLOR_0, UV, texturas, índices y normales. El consumidor comprueba los hashes antes de abrir. Los límites de celda son de generación. La futura decisión de tamaño de streaming depende de mediciones.
+
+## Intercambio con el editor
+
+El [lote de Getafe Centro](../../Tools/Unreal/README.md) deriva de la exportación técnica íntegra. Reúne por nombre estable las capas del GLB y los costes de paso de cada celda. El plan identifica la posición en centímetros de los pivotes y los pies, separa alturas de malla y MDT y conserva los hashes. El comprobador de Blender vuelve a colocar las mallas y contrasta polígonos, posiciones, UV y colores con la escena original. Los archivos de intercambio quedan fuera de Git y del contenido manual.
 
 ## Evolución prevista del motor
 
