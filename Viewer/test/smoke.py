@@ -7,6 +7,7 @@ import shutil
 import time
 from pathlib import Path
 
+from offline import local_resource
 from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser()
@@ -55,9 +56,7 @@ with sync_playwright() as pw:
         )
     page.on(
         "request",
-        lambda req: (
-            external.append(req.url[:160]) if req.url.startswith("http") and req.url != start_url else None
-        ),
+        lambda req: external.append(req.url[:160]) if not local_resource(start_url, req.url) else None,
     )
     started = time.monotonic()
     page.goto(start_url, wait_until="domcontentloaded", timeout=90000)
