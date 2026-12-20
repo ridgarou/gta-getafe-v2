@@ -1,3 +1,7 @@
+import base64
+import gzip
+import hashlib
+import html
 import json
 import shutil
 import unittest
@@ -13,11 +17,13 @@ from Scripts.checkpoint import (
     VIEWS,
     check_download,
     check_published,
+    compare_cache,
     github_state,
     inspect_docs,
     read_release,
     verify_cache,
 )
+from Tools.Packaging.package import EMBED
 
 
 class CheckpointTests(unittest.TestCase):
@@ -62,6 +68,76 @@ class CheckpointTests(unittest.TestCase):
         result = verify_cache(self.root)
         self.assertEqual(result["sources"]["missing"], ["file"])
         self.assertEqual(result["sources"]["mismatches"], ["../unsafe"])
+
+    def test_partial_cache_is_distinct_from_a_new_checkout(self):
+        manifest = self.root / "WorldData/manifests/getafe-centro.lock.json"
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text(json.dumps({"sha256": {"osm.json": "1" * 64, "mdt.tif": "2" * 64}}))
+        self.assertNotIn("incomplete", verify_cache(self.root)["sources"])
+        target = self.root / ".world/sources/getafe-centro"
+        target.mkdir(parents=True)
+        partial = verify_cache(self.root)["sources"]
+        self.assertTrue(partial["incomplete"])
+        self.assertNotIn("manifest_sha256", partial)
+        self.assertEqual(partial["missing"], ["osm.json", "mdt.tif"])
+
+    def test_partial_region_without_its_manifest_requires_review(self):
+        path = self.root / ".world/output/getafe-centro"
+        (path / "cells").mkdir(parents=True)
+        self.assertEqual(verify_cache(self.root)["model"], "ausente")
+        (path / "scene.glb").write_bytes(b"partial")
+        with self.assertRaisesRegex(ValueError, "manifiesto"):
+            verify_cache(self.root)
+
+    def test_cached_viewer_is_compared_to_the_export_even_without_any_release(self):
+        path = self.root / ".world/output/getafe-centro"
+        viewer = self.root / ".world/viewer/Getafe-Centro.html"
+        path.mkdir(parents=True)
+        viewer.parent.mkdir(parents=True)
+        notice = (ROOT / "Assets/Licenses/three-MIT.txt").read_text(encoding="utf-8")
+        page = ["default-src 'none'", "script-src 'unsafe-inline'", html.escape(notice, quote=False)]
+        hashes = {}
+        for name in sorted(EMBED):
+            blob = name.encode()
+            (path / name).write_bytes(blob)
+            checksum = hashlib.sha256(blob).hexdigest()
+            hashes[name] = checksum
+            encoded = base64.b64encode(gzip.compress(blob)).decode()
+            page.append(
+                f'<script type="application/octet-stream" id="{name}" data-sha="{checksum}">{encoded}</script>'
+            )
+        viewer.write_bytes("\n".join(page).encode("utf-8"))
+        region = path / "manifest.json"
+        region.write_text(json.dumps({"files": hashes}))
+        result = verify_cache(self.root)
+        self.assertEqual(result["viewer_check"]["glb_sha256"], hashes["scene.glb"])
+        self.assertEqual(set(result["viewer_check"]["embedded"]), EMBED)
+        (path / "scene.glb").write_bytes(b"new")
+        hashes["scene.glb"] = hashlib.sha256(b"new").hexdigest()
+        region.write_text(json.dumps({"files": hashes}))
+        with self.assertRaisesRegex(ValueError, "visor"):
+            verify_cache(self.root)
+
+    def test_comparison_identifies_a_candidate_without_rejecting_it(self):
+        manifest = {
+            "files": {
+                "Getafe-Fuentes.zip": {"members": {"getafe-centro.lock.json": "1" * 64}},
+                "Getafe-Mapa.zip": {"members": {"manifest.json": "2" * 64, "scene.glb": "3" * 64}},
+                "Getafe-Centro.html": {"sha256": "4" * 64},
+            }
+        }
+        local = {
+            "sources": {"manifest_sha256": "1" * 64},
+            "model": {"manifest_sha256": "2" * 64},
+            "glb_sha256": "3" * 64,
+            "html_sha256": "4" * 64,
+        }
+        self.assertEqual(set(compare_cache(local, manifest).values()), {"coincide"})
+        candidate = local | {"html_sha256": "5" * 64, "model": "ausente"}
+        self.assertEqual(
+            compare_cache(candidate, manifest),
+            {"sources": "coincide", "model": "sin verificar", "glb": "coincide", "html": "distinto"},
+        )
 
     def test_only_one_active_goal(self):
         path = self.root / "GOALS.md"

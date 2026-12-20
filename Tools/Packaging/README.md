@@ -16,6 +16,12 @@ python -m Tools.Packaging.publish verify
 
 `plan` comprueba la integridad del directorio, el SHA local y remoto, la PR correspondiente, sus tres comprobaciones y CI de main. Muestra las notas. `stage` prepara el borrador y carga solo los archivos revisados ausentes. Si se corta, inspeccionar el borrador y repetir stage cuando proceda. Una discrepancia de digest, etiqueta, SHA, estado o nombre detiene el proceso. `publish` exige el mismo borrador con todos los adjuntos y sumas en GitHub. `verify` comprueba el inventario publicado y el destino del tag. Si cambia un fichero ya público, investigar y preparar una nueva versión con trazabilidad.
 
+## Comprobar el mapa de una sesión anterior
+
+`python -m Tools.Packaging check-viewer` comprueba la política del HTML local, el aviso de Three.js y las sumas del GLB, relieve, mapa, hitos y datos de marcha incrustados. Los compara con el manifiesto de la región generada sin abrir el navegador. La opción `--work` permite comprobar un directorio diferente sin mover sus archivos.
+
+`python Scripts/checkpoint.py --verify` incluye esta comprobación cuando encuentra juntos visor y región. Una caché ausente es normal en una copia nueva. Ante un conjunto incompleto o incoherente, conservar los archivos y comprobar las rutas y versiones antes de reconstruir. Con la descarga íntegra en `.world/downloads/<versión>`, el campo `release.cache_comparison` indica si coinciden los manifiestos de entradas y región, el GLB y el visor. Una rama con cambios propios puede dar `distinto` aun siendo coherente. `sin verificar` indica que falta evidencia local.
+
 ## Comparación y prueba local
 
 En Linux x86_64 con Python 3.12 y 3.13, desde la raíz y con la región pública, paquetes y HTML generados en `.world`, ejecutar lo siguiente.
