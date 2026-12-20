@@ -49,6 +49,6 @@ python -m WorldBuilder download --work .world/restore --offline --sources "$inst
 python -m WorldBuilder verify --folder "$installed/Getafe-Mapa"
 cmp "$installed/Getafe-Centro.html" .world/viewer/Getafe-Centro.html
 cmp "$installed/Getafe-Mapa/scene.glb" .world/output/getafe-centro/scene.glb
-node Viewer/test/walk.mjs "$installed/Getafe-Mapa"
+python Viewer/test/postcards.py "$installed" --file
 python Viewer/test/compare.py "$installed/Getafe-Vistas" --file
 echo "::endgroup::"
