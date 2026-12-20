@@ -18,6 +18,7 @@ echo "::endgroup::"
 echo "::group::Validación de malla y navegación"
 npm run validate --prefix Viewer
 npm run walk --prefix Viewer
+node Viewer/test/north.mjs
 npm run build --prefix Viewer
 echo "::endgroup::"
 

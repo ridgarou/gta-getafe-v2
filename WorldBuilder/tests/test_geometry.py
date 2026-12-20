@@ -2,6 +2,7 @@ import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import numpy as np
@@ -11,7 +12,7 @@ from WorldBuilder.core import ROOT, Invalid, canonical, digest
 from WorldBuilder.generate import dependency_index, generate, validate_export
 from WorldBuilder.glb import GLB, unpack, verify
 from WorldBuilder.ground import Ground
-from WorldBuilder.landmarks import RECIPES
+from WorldBuilder.landmarks import RECIPES, create
 from WorldBuilder.materials import textures
 from WorldBuilder.mesh import Frame, Mesh, triangulate
 from WorldBuilder.network import build
@@ -80,7 +81,7 @@ class Geometry(unittest.TestCase):
                 for key in ["author", "date", "license", "confidence", "use", "notes"]:
                     self.assertTrue(record[key])
             m = Mesh()
-            RECIPES[spec["recipe"]](Frame(m, (0, 0)))
+            create(m, SimpleNamespace(at=lambda x, y: 0.0), spec)
             self.assertGreater(sum(len(batch["indices"]) for batch in m.freeze().values()), 100)
 
     def test_model_invalidation(self):

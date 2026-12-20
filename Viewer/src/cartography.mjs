@@ -93,6 +93,7 @@ function arrow(c, [x, y], angle, size = 10) {
 
 export function makeMaps(data, mini, big, route) {
   const { img, xy, s } = district(data);
+  const markers = [...route.stops, ...route.places];
   const recent = new Set();
   const labels = data.roads
     .filter((r) => r.name && r.class !== 'footway')
@@ -205,13 +206,13 @@ export function makeMaps(data, mini, big, route) {
       c.strokeStyle = accent;
       c.stroke();
     }
-    route.stops.forEach((item, i) => {
+    markers.forEach((item, i) => {
       const p = pos(item.xy);
       if (large || stop?.id === item.id)
         pin(
           c,
           p,
-          String(i + 1),
+          i < route.stops.length ? String(i + 1) : 'T',
           done.includes(item.id) ? '#79ddbc' : stop?.id === item.id ? accent : '#fcf1de',
           large,
         );
@@ -236,10 +237,13 @@ export function makeMaps(data, mini, big, route) {
       c.fillRect(18, h - 22, scale * k, 2);
     }
   }
-  function zoom(ratio, player) {
+  function focus(point) {
+    if (overview.zoom > 1) overview.center = point.slice();
+  }
+  function zoom(ratio, anchor) {
     overview.zoom = clamp(overview.zoom * ratio, 1, 6);
     if (overview.zoom === 1) overview.center = center;
-    else if (overview.center === center) overview.center = player.xy.slice();
+    else if (overview.center === center) overview.center = anchor.xy.slice();
   }
   function pan(dx, dy) {
     if (!inverse || overview.zoom === 1) return;
@@ -252,15 +256,27 @@ export function makeMaps(data, mini, big, route) {
   }
   function pick(x, y) {
     if (!inverse) return null;
-    const near = route.stops.find((s) => {
-      const [u, v] = project(s.xy);
-      return Math.hypot(x - u, y - v) < 17;
-    });
+    let near = null,
+      radius = 17;
+    for (const point of markers) {
+      const [u, v] = project(point.xy);
+      const d = Math.hypot(x - u, y - v);
+      if (d < radius) {
+        near = point;
+        radius = d;
+      }
+    }
     if (near) return near;
     const p = inverse(x, y);
     return p[0] >= a && p[0] < u && p[1] >= b && p[1] < v
       ? { id: 'cursor', xy: p, name: 'Punto del mapa', radius: 2.3 }
       : null;
   }
-  return { zoom, pan, pick, draw: (large, ...state) => paint(large ? big : mini, large, ...state) };
+  return {
+    zoom,
+    pan,
+    pick,
+    focus,
+    draw: (large, ...state) => paint(large ? big : mini, large, ...state),
+  };
 }

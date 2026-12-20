@@ -2,6 +2,7 @@
 
 import math
 
+from . import ramon_y_cajal as cultural
 from .mesh import WHITE, Frame
 from .streetscape import topiary
 
@@ -334,7 +335,7 @@ def cathedral(f):
     f.box(12.45, 1.24, 23.32, 1.27, 0.25, 0.19, IVORY)
 
 
-def theatre(f):
+def auditorium(f):
     f.box(15, 1, -1.3, 30, 2.64, 16.6, "e5cead", "stone", 7.3)
     f.box(24.4, 3, 14.65, 11.3, 7.3, 4.24, "eedab8", "stone", 8)
     for h in [14.55, 14.8, 15.13]:
@@ -357,15 +358,75 @@ def theatre(f):
     f.box(15, 0, -0.5, 30, 1.82, 5.78, "b3ada3", "stone", 6)
     for h in range(1, 10):
         f.front(15, -0.926, h * 0.48, 30, 0.043, "6b594f")
-    f.front(9.7, -0.94, 0.04, 6.7, 3.96, "37454f")
-    for x in [6.9, 8.2, 9.58, 10.94, 12.32]:
-        f.box(x, -1, 0.1, 0.11, 0.08, 4.01, "a8b1aa")
-    f.box(23.3, -0.66, -0.3, 12.13, 2.74, 6.12, "c3b9ab", "stone", 8)
-    f.front(23.3, -2.051, 2.84, 11.95, 2.85, WHITE, "theatre")
-    f.box(23.3, -0.67, 5.82, 12.33, 2.93, 0.14, "cfc6ba")
-    flags(f, 20, -1.14, 5.98, 3)
-    for i in range(4):
-        f.box(9.6, -2.83 + i * 0.43, -0.29, 8.7, 0.52, 0.45 + i * 0.14, "bdb6a9")
+    # El rótulo se lee en la pieza de granito curva. El público entra por el bloque de ladrillo.
+    for x in (2.37, 8.86):
+        for h in (6.62, 9.81):
+            f.front(x, -0.65, h, 1.08, 1.27 if x < 4 else 0.54, "354453")
+            f.box(x, -0.696, h - 0.085, 1.17, 0.22, 0.1, "dbc8a7")
+    f.front(15, -0.966, 1.15, 1.42, 2.4, "494c4a")
+    f.disc(15, -0.99, 3.8, 0.11, IRON, 12)
+    for i in range(8):
+        f.box(15.06, -2.974 + i * 0.239, -0.43, 2.91, 0.255, 0.57 + i * 0.145, "c6bfb7")
+    f.box(15.06, -1.11, 1.1, 2.92, 0.31, 0.17, "ccc3b3")
+    for x in [13.72, 16.33]:
+        cultural.tube(f, x, -3.04, 1.09, x, -1.26, 2.12, 0.035)
+        for k in (0, 3, 7):
+            f.cylinder(x, -2.973 + k * 0.24, 0.11 + k * 0.145, 0.032, 1.02, IRON, n=7)
+    for x in (1.73, 3.75, 5.77, 7.79, 9.81, 11.83):
+        f.cylinder(x, -1.09, 0, 0.03, 1.12, IRON, n=8)
+        f.box(x + 1.01, -1.09, 1.08, 2.06, 0.059, 0.064, IRON)
+        f.box(x + 1.01, -1.09, 0.17, 2.06, 0.06, 0.055, IRON)
+        for s in (-1, 1):
+            f.bar(x + 1.01, -1.13, 0.61, 2.18, 0.039, s * 0.416, IRON)
+    for h in (18.43, 18.64, 18.84):
+        f.box(24.37, 2.89, h, 11.45, 7.53, 0.11, "d9bfa4")
+    for x in (21.5, 26.8):
+        f.front(x, -0.71, 16.62, 1.93, 1.45, "bba283")
+        f.front(x, -0.72, 16.72, 1.73, 1.27, "ead7bf")
+
+    # Arco muy tendido. UV continuas, sin replicar marcas del edificio.
+    def face(t, z):
+        return f.p(23.01 + 6.46 * t, -2.72 + 0.97 * t * t, z)
+
+    for i in range(18):
+        a, b = i / 9 - 1, (i + 1) / 9 - 1
+        for z, h, c in [(-0.75, 6.65, "c3b9ab"), (5.9, 0.185, "b3ada3")]:
+            f.mesh.quad(face(a, z), face(b, z), face(b, z + h), face(a, z + h), c)
+        for k in range(1, 11):
+            z = k * 0.52
+            f.mesh.quad(
+                *(
+                    tuple(s + d for s, d in zip(face(t, v), (f.dy * 0.012, -f.dx * 0.012, 0), strict=True))
+                    for t, v in ((a, z), (b, z), (b, z + 0.034), (a, z + 0.034))
+                ),
+                "886e63",
+            )
+
+        def cap(t):
+            return f.p(23.01 + 6.46 * t, 0.32, 6.085)
+
+        f.mesh.quad(face(a, 6.085), face(b, 6.085), cap(b), cap(a), "cfc6ba")
+        if 2 <= i <= 15:
+
+            def sign(t, h):
+                x, y, z = face(t, h)
+                return x + f.dy * 0.034, y - f.dx * 0.034, z
+
+            f.mesh.quad(
+                sign(a, 3.34),
+                sign(b, 3.34),
+                sign(b, 5.71),
+                sign(a, 5.71),
+                WHITE,
+                "theatre",
+                (1 / 14, 1),
+                ((i - 2) / 14, 0),
+            )
+    for t in (-1, 1):
+        a, b = face(t, -0.75), f.p(23.01 + 6.46 * t, 0.32, -0.75)
+        ends = [a, b, f.p(23.01 + 6.46 * t, 0.32, 6.085), face(t, 6.085)]
+        f.mesh.quad(*ends[::t], "c3b9ab")
+    flags(f, 20.11, -1.09, 6.085, 3)
 
 
 # El tramo libre de r13844099 mide 5,42 m entre la esquina y w405341898.
@@ -542,12 +603,26 @@ def hospital_wing(mesh, terrain, model):
                 f.front(span - width / 2, -0.085, 1.01 + j * 0.1, width, 0.082, "a3583f")
 
 
-RECIPES = {"townhall": townhall, "cathedral": cathedral, "theatre": theatre, "hospital": hospital}
+RECIPES = {
+    "townhall": townhall,
+    "cathedral": cathedral,
+    "theatre": cultural.culture,
+    "station": cultural.station,
+    "hospital": hospital,
+}
 
 
 def create(mesh, terrain, model, *, mass=None):
     point = model["anchor"]
     f = Frame(mesh, point, model["right"], terrain.at(*point))
+    if model["recipe"] == "theatre":
+        cultural.culture(Frame(mass or mesh, point, model["right"], f.z), terrain, model, mesh)
+        a, b = model["auditorium"]
+        auditorium(cultural.between(mass or mesh, a, b, terrain.at(*a)))
+        return
+    if model["recipe"] == "station":
+        cultural.station(Frame(mass or mesh, point, model["right"], f.z), model)
+        return
     if mass is not None and model["recipe"] in ("townhall", "hospital"):
         RECIPES[model["recipe"]](Frame(mass, point, model["right"], f.z))
     else:

@@ -1,6 +1,6 @@
 {
   "name": "getafe-inspector",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "private": true,
   "type": "module",
   "description": "Visor local y explorador de control de Getafe World Builder",

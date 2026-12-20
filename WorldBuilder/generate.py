@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import shapely as sh
 
-from . import VERSION, cadastre
+from . import VERSION, cadastre, ramon_y_cajal
 from .buildings import Buildings
 from .core import IGN_CREDIT, OSM_CREDIT, ROOT, Invalid, canonical, digest, log, read, save, sha, write
 from .geo import pieces
@@ -28,6 +28,7 @@ MODULES = [
     "ground",
     "height",
     "landmarks",
+    "ramon_y_cajal",
     "materials",
     "mesh",
     "street",
@@ -114,6 +115,9 @@ def catalog(world, models):
             "state": "modelo estimado",
         }
         if model:
+            if "name" in model:
+                record["source_name"] = record["name"]
+                record["name"] = model["name"]
             record["view"] = model["view"]
             record["base_height_m"] = model["height"]
         result.append(record)
@@ -169,6 +173,9 @@ def dependency_index(world, terrain, manual):
     areas = {}
     if plaza := manual.get("plaza"):
         areas[plaza["id"]] = plaza
+    if walk := manual.get("culture_walk"):
+        for key in ("road", "square"):
+            areas[walk[key]] = walk
     if axis := manual.get("promenade"):
         for key in ("id", "end", "across", "start"):
             areas[axis[key]] = axis
@@ -180,7 +187,11 @@ def dependency_index(world, terrain, manual):
         )
         for f in fs
     ]
-    recipes = {k: v for k, v in manual.items() if k not in ("models", "frontages", "plaza", "promenade")}
+    recipes = {
+        k: v
+        for k, v in manual.items()
+        if k not in ("models", "frontages", "plaza", "promenade", "culture_walk")
+    }
     r = world.region
     key = digest(
         canonical(
@@ -314,7 +325,9 @@ def generate(world, terrain, graph, report, work, study=False, cell=None, rebuil
         files.update(
             {
                 "map.json": canonical(mapdata(world, models)),
-                "terrain.json": canonical(terrain.heightmap()),
+                "terrain.json": canonical(
+                    terrain.heightmap() | {"stairs": ramon_y_cajal.surfaces(terrain, models)}
+                ),
                 "graph.json": canonical(graph),
                 "streets.json": canonical([f.serial() for f in world.of("road")]),
             }

@@ -13,9 +13,19 @@ export function terrainHeight(t, east, north) {
     v = y - j,
     row = t.values[j],
     next = t.values[j + 1];
-  return (
-    ((row[i] * (1 - u) + row[i + 1] * u) * (1 - v) + (next[i] * (1 - u) + next[i + 1] * u) * v) / 100
-  );
+  let height =
+    ((row[i] * (1 - u) + row[i + 1] * u) * (1 - v) + (next[i] * (1 - u) + next[i + 1] * u) * v) / 100;
+  // El MDT conserva sus centros de muestreo. Las escaleras locales proceden de la misma receta que el GLB.
+  for (const s of t.stairs ?? []) {
+    const a = east - s.anchor[0],
+      b = north - s.anchor[1];
+    const along = a * s.axis[0] + b * s.axis[1],
+      inside = b * s.axis[0] - a * s.axis[1];
+    if (along < s.x[0] || along > s.x[1] || inside < s.y[0] || inside > s.y[1]) continue;
+    const steps = Math.min(s.count - 1, Math.floor((inside - s.y[0]) / s.tread));
+    height = Math.max(height, s.top - (s.count - 1 - steps) * s.rise);
+  }
+  return height;
 }
 
 class Heap {
@@ -209,10 +219,29 @@ export class Grid {
   }
 }
 
-export function nearestStreet(roads, point) {
+function containsPoint(ring, x, y) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [a, b] = ring[i],
+      [c, d] = ring[j];
+    if (b > y !== d > y && x < a + ((c - a) * (y - b)) / (d - b)) inside = !inside;
+  }
+  return inside;
+}
+
+export function nearestStreet(roads, point, places = []) {
   let nearest = Infinity,
     name = '';
   const [x, y] = point;
+  // Prefer the actual square to a nearby connecting road. Interior rings are holes.
+  for (const place of places) {
+    if (place.kind !== 'square' || !place.name || !place.rings.length) continue;
+    if (
+      containsPoint(place.rings[0], x, y) &&
+      !place.rings.slice(1).some((ring) => containsPoint(ring, x, y))
+    )
+      return place.name;
+  }
   for (const road of roads) {
     if (!road.name) continue;
     for (let i = 1; i < road.points.length; ++i) {
