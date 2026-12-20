@@ -125,6 +125,10 @@ def street_camera(x, y, u, v, h, lens):
 
 views.update(
     {
+        "acceso-teatro": street_camera(-45, 413, -43.7145, 433.5365, 5.32, 21),
+        "auditorio": street_camera(-31, 409.1, -14.4, 422.5, 7.45, 16),
+        "cultura": street_camera(-74.7, 426.5, -53.1, 434.4, 5.18, 19),
+        "estacion": street_camera(-111, 423, -156.91, 420.026, 4.36, 24),
         "portada": street_camera(103.8, 5.2, 115.43, -0.73, 4.65, 20),
         "esquina": street_camera(106, 9.6, 117.3, 0.1, 4.2, 21),
         "lateral": street_camera(124, 5.3, 116.53, 1.75, 4.1, 17),
@@ -159,6 +163,10 @@ for view in args.views:
     cam.data.lens = lens
     light = Vector((-8, -6, 9) if view == "magdalena" else (7, -6, 9))
     comparison = view in {
+        "acceso-teatro",
+        "auditorio",
+        "cultura",
+        "estacion",
         "portada",
         "esquina",
         "lateral",

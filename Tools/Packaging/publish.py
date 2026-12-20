@@ -7,7 +7,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from Tools.Packaging.getafe import DEFAULT_TAG, PREVIEWS, REPO, inspect_dir, require, sha
+from Tools.Packaging.getafe import DEFAULT_TAG, PAIRS, PREVIEWS, REPO, SHOTS, inspect_dir, require, sha
 
 ROOT = Path(__file__).resolve().parents[2]
 TAG = DEFAULT_TAG
@@ -68,7 +68,7 @@ def check_comparison(manifest, comparison):
     pictures = files["Getafe-Vistas.zip"]["members"]
     png = {k: v for k, v in pictures.items() if k.endswith(".png")}
     require(
-        len(png) == 34
+        len(png) == 2 * (len(PAIRS) + len(SHOTS))
         and comparison["images"] == png
         and comparison["version"] == manifest["version"] == TAG
         and comparison["glb"] == files["Getafe-Mapa.zip"]["members"]["scene.glb"]
@@ -100,7 +100,7 @@ def notes(manifest, files, evidence):
     url = f"https://github.com/{REPO}"
     base = f"{url}/releases/download/{TAG}"
     revision = manifest["commit"]
-    gallery = f" · [Comparador y 34 vistas]({base}/Getafe-Vistas.zip)"
+    gallery = f" · [Comparador y 44 vistas]({base}/Getafe-Vistas.zip)"
     return f"""### Pasea por un kilómetro cuadrado del centro de Getafe
 
 **Versión técnica** del generador geográfico y del visor 3D. La compilación de Unreal Engine para Windows x64 sigue pendiente.
@@ -111,15 +111,19 @@ Guarda el HTML y ábrelo en un navegador de escritorio actual con WebGL 2. Usa W
 
 **Del Ayuntamiento al Hospitalillo.** Desde la plaza, pulsa M en exploración libre, selecciona Hospitalillo y viaja al arco. Ahora se ve de frente al llegar desde calle Madrid. También se han revisado el mirador del cruce de Leganés, el paseo, la fuente y el acceso al Ayuntamiento. [Captura del visor]({base}/Getafe-Centro.png).
 
-Extrae todo el ZIP de vistas y abre Comparar.html. Ocho parejas de Blender mantienen la misma cámara y luz. Las otras 18 imágenes proceden del visor de escritorio y de emulación móvil.
+**Del teatro a Getafe Central.** Pulsa M, elige El teatro e Ir al lugar. Sube la escalinata hacia las cancelas del frente de ladrillo. El rótulo del auditorio queda en el cuerpo claro. El destino T lleva a la plaza de la Unesco, frente a la estación. Es una visita libre, separada de las cinco postales.
 
-| Lugar | Alpha.1 | Alpha.2 |
+Extrae todo el ZIP de vistas y abre Comparar.html. Doce parejas de Blender mantienen la misma cámara y luz. Las otras 20 imágenes proceden del visor de escritorio y de emulación móvil.
+
+| Lugar | Alpha.1 | Alpha.3 |
 |---|---|---|
 | Hospitalillo | [Antes]({base}/Hospitalillo-antes.png) | [Ahora]({base}/Hospitalillo-ahora.png) |
 | Calle Madrid | [Antes]({base}/Calle-Madrid-antes.png) | [Ahora]({base}/Calle-Madrid-ahora.png) |
 | Ayuntamiento | [Antes]({base}/Ayuntamiento-antes.png) | [Ahora]({base}/Ayuntamiento-ahora.png) |
+| Teatro | [Antes]({base}/Teatro-antes.png) | [Ahora]({base}/Teatro-ahora.png) |
+| Getafe Central | [Antes]({base}/Getafe-Central-antes.png) | [Ahora]({base}/Getafe-Central-ahora.png) |
 
-- 1.511 huellas, 432 tramos y 124 puntos comerciales de OSM. Cuatro exteriores específicos provisionales y escaparates ficticios. El recorrido es virtual. La mayoría de las alturas y anchuras están estimadas.
+- 1.511 huellas, 432 tramos y 124 puntos comerciales de OSM. Cinco exteriores específicos provisionales y escaparates ficticios. El recorrido es virtual. La mayoría de las alturas y anchuras están estimadas.
 - [Instalación, requisitos y recuperación]({url}/blob/{revision}/Tools/Packaging/INSTRUCCIONES.md) · [Informe de fidelidad]({url}/blob/{revision}/Docs/Mapping/FidelityReports/PORTADA.md) · [Limitaciones]({url}/blob/{revision}/Docs/Development/KNOWN_ISSUES.md)
 - [Commit]({url}/commit/{revision}) · [Integración]({pr}) · [Verificación]({ci}) · [Reproducción completa del piloto]({pilot}) · [Cambios]({url}/blob/{revision}/CHANGELOG.md)
 - SHA-256 de manifest.json · `{files["manifest.json"][1]}`

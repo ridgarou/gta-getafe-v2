@@ -12,7 +12,7 @@ from shapely import LineString, Point, Polygon, box
 from shapely.ops import substring
 
 from Tests.centro import FIXTURE, canonical_input, encode, prepare
-from WorldBuilder import landmarks
+from WorldBuilder import landmarks, ramon_y_cajal
 from WorldBuilder.buildings import Buildings
 from WorldBuilder.core import ROOT, Invalid, Region, read
 from WorldBuilder.generate import dependency_index
@@ -238,6 +238,112 @@ class Centro(unittest.TestCase):
             landmarks.create(detail, terrain, self.manual["models"][key], mass=shell)
             self.assertTrue(detail.freeze())
             self.assertGreater(max(row["p"][:, 1].max() for row in shell.freeze().values()), height)
+
+    def test_culture_and_central_viewpoints(self):
+        front = Point(*self.r.xy(-3.732527, 40.309914))
+        square = Point(*self.r.xy(-3.733305, 40.309999))
+        self.assertLess(front.distance(Point(-45, 413)), 0.1)
+        self.assertLess(square.distance(Point(-111, 423)), 0.1)
+        road = next(f for f in self.world.of("road") if f.id == "w28095295")
+        plaza = next(f for f in self.world.of("square") if f.id == "w386161209")
+        self.assertAlmostEqual(road.shape.distance(front), 6.16, delta=0.08)
+        self.assertTrue(plaza.shape.contains(square))
+        self.assertEqual(len(self.route["stops"]), 5)
+        for id, key, view in (("lorca", "w413620446", front), ("central", "w118461531", square)):
+            spot = next(s for s in self.route["stops"] + self.route["places"] if s["id"] == id)
+            model = self.manual["models"][key]
+            self.assertLess(view.distance(Point(*spot["xy"])), 0.1)
+            self.assertEqual(spot["xy"], model["view"][:2])
+            self.assertEqual(spot["look"], model["view"][3:])
+            sight = LineString([spot["xy"], spot["look"][:2]])
+            self.assertFalse(
+                any(
+                    f.shape.intersects(substring(sight, 0, sight.length - 0.1))
+                    for f in self.world.of("building")
+                )
+            )
+
+    def test_iron_gate_and_sign_are_on_different_walls(self):
+        # Contornos independientes del alzado, procedentes de la instantánea OSM.
+        brick = LineString([(-55.93, 433.554), (-31.499, 433.519)])
+        cream = LineString([(-31.226, 422.305), (-1.727, 422.616)])
+        model = self.manual["models"]["w413620446"]
+        entry = self.route["stops"][-1]
+        mesh = Mesh()
+        landmarks.create(mesh, self.ground, model)
+        batches = mesh.freeze()
+        for mat, edge, offset in [("entrance", brick, 0.2), ("theatre", cream, 2.8)]:
+            p = batches[mat]["p"][:, [0, 2]] * [1, -1]
+            self.assertLess(max(edge.distance(Point(*a)) for a in p), offset)
+            self.assertTrue(np.all(batches[mat]["n"][:, 2] > 0.95))
+        face = batches["solid"]
+        mask = (face["color"] == linear("292435")).all(axis=1)
+        doors = face["p"][mask][:, [0, 2]] * [1, -1]
+        gates = np.array([a for a in doors if brick.distance(Point(*a)) < 0.2])
+        self.assertGreaterEqual(len(gates), 6 * 4)
+        self.assertGreater(min(cream.distance(Point(*a)) for a in gates), 10)
+        principal = gates[np.abs(gates[:, 0] - entry["look"][0]) < 1.38]
+        self.assertGreater(np.ptp(principal[:, 0]), 2.2)
+        self.assertLess(math.dist(principal.mean(axis=0), entry["look"][:2]), 0.16)
+        # Peldaños visibles y transitables comparten su cota y su desarrollo.
+        floor = SimpleNamespace(at=lambda x, y: 7.0 if y < 424 else 8.0)
+        record = ramon_y_cajal.stair_record(floor, model)
+        stairs = Mesh()
+        ramon_y_cajal.stairs(Frame(stairs, model["anchor"], model["right"], 8.0), record)
+        heights = stairs.freeze()["paving"]["p"][:, 1]
+        self.assertEqual(record["count"], 7)
+        for i in range(7):
+            self.assertTrue(np.isclose(heights, record["top"] - record["rise"] * i).any())
+        for wrong in (
+            {"right": [29.499, 0.311]},
+            {"anchor": [-31.226, 422.305]},
+            {"wing": [[-86, 445], *model["wing"][1:]]},
+        ):
+            with self.assertRaises(Invalid):
+                Buildings(self.world, self.ground, {"w413620446": model | wrong})
+
+    def test_free_approach_to_theatre_and_station(self):
+        blocked = list(obstacles(self.world, Decor(self.world, self.ground, self.manual), self.manual))
+        sight = LineString([(-45, 413), (-41.7, 432.4)])
+        self.assertGreater(min(g.distance(sight) for g in blocked), 0.41)
+        for x, y in [(-41.7, 433.3), (-49.3, 425), (-37.93, 425), (-7, 421.4)]:
+            self.assertTrue(any(g.distance(Point(x, y)) < 0.1 for g in blocked))
+        model = self.manual["models"]["w118461531"]
+        station = next(f for f in self.world.of("building") if f.id == "w118461531")
+        self.assertEqual(station.tags["name"], "Getafe Centro")
+        self.assertEqual(model["name"], "Getafe Central")
+        self.assertEqual(station.attrs["height_m"], model["height"])
+        f = Frame(None, model["anchor"], model["right"])
+        for x in (44.6, 55.4):
+            self.assertTrue(any(g.covers(Point(*f.p(x, -1.7, 0)[:2])) for g in blocked))
+        self.assertGreater(min(g.distance(Point(*f.p(50, -1.7, 0)[:2])) for g in blocked), 0.41)
+        mesh = Mesh()
+        landmarks.create(mesh, self.ground, model)
+        batch = mesh.freeze()["central"]
+        self.assertTrue(np.all(batch["n"][:, 0] > 0.9))
+        xy = batch["p"][:, [0, 2]] * [1, -1]
+        self.assertLess(math.dist(xy.mean(axis=0), self.route["places"][0]["look"][:2]), 0.35)
+        for wrong in ({"end": [-146.1, 444]}, {"height": 13}, {"right": [0, 58.49]}):
+            with self.assertRaises(Invalid):
+                Buildings(self.world, self.ground, {"w118461531": model | wrong})
+
+    def test_culture_walk_uses_square_and_paving_stones(self):
+        plan = self.manual["culture_walk"]
+        strips = list(ramon_y_cajal.paving(self.world, plan))
+        plaza = next(f for f in self.world.of("square") if f.id == plan["square"])
+        rings = [g for n, g in strips if n.endswith("_ring")]
+        self.assertEqual(len(rings), 5)
+        self.assertTrue(all(plaza.shape.buffer(0.001).covers(g) for g in rings))
+        self.assertAlmostEqual(sum(g.area for g in rings), math.pi * 13.7**2, delta=0.55)
+        self.assertTrue(next(g for n, g in strips if n == "granite").covers(Point(-33.883, 417.565)))
+        for key in ["road", "square"]:
+            with self.assertRaises(Invalid):
+                list(ramon_y_cajal.paving(self.world, plan | {key: "w1"}))
+        terrain = SimpleNamespace(at=lambda x, y: 0.0, grid=np.zeros((3, 3)))
+        orig = dependency_index(self.world, terrain, self.manual)
+        new = dependency_index(self.world, terrain, self.manual | {"culture_walk": plan | {"trees": []}})
+        self.assertEqual(orig(box(0, -100, 100, 0)), new(box(0, -100, 100, 0)))
+        self.assertNotEqual(orig(box(-100, 400, 0, 500)), new(box(-100, 400, 0, 500)))
 
     def test_preserve_local_osm(self):
         with TemporaryDirectory() as d:

@@ -844,15 +844,15 @@ progress::-moz-progress-bar {
   #map {
     height: 91dvh;
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(210px, 1fr) auto;
+    grid-template-rows: minmax(110px, 1fr) auto;
   }
   .atlas {
     grid-row: 1;
   }
   aside {
     grid-row: 2;
-    max-height: 43dvh;
-    padding: 14px 16px;
+    max-height: 52dvh;
+    padding: 12px;
   }
   aside h2,
   aside .eyebrow,
@@ -860,16 +860,15 @@ progress::-moz-progress-bar {
     display: none;
   }
   #stops {
-    display: flex;
-    overflow: auto;
-    scrollbar-width: thin;
-    padding-bottom: 3px;
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    gap: 5px;
   }
   #stops button {
-    flex: none;
-    white-space: nowrap;
+    gap: 5px;
+    padding: 6px 7px;
     font-size: 12px;
-    min-height: 36px;
+    line-height: 1.15;
+    min-height: 42px;
   }
   #selection {
     margin: 8px 0;
@@ -888,6 +887,11 @@ progress::-moz-progress-bar {
   }
   #time {
     display: none;
+  }
+}
+@media (min-width: 430px) and (max-width: 650px) {
+  #stops {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-height: 500px) {

@@ -34,7 +34,7 @@ for (const name of [
 const grid = new Grid(JSON.parse(embedded['walk.json']), embedded['walk.bin']);
 const route = JSON.parse(await src('route.json'));
 let last = route.spawn.slice(0, 2);
-for (const stop of route.stops) {
+for (const stop of [...route.stops, ...route.places]) {
   const track = grid.route(last, stop.xy);
   if (
     !track.length ||

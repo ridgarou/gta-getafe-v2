@@ -97,6 +97,13 @@ with sync_playwright() as pw:
             click("#minimap")
             assert page.is_visible("#map")
             assert page.is_disabled("#travel")
+            assert page.locator("#stops button").count() == 6
+            assert page.locator("#stops").evaluate("el => el.scrollWidth <= el.clientWidth")
+            if args.mobile:
+                assert page.locator("#map aside").evaluate("el => el.scrollHeight <= el.clientHeight")
+            assert page.locator("#dots i").count() == 5
+            click("#stops button[data-id=central]")
+            assert page.is_disabled("#travel")
             page.locator("#stops button").nth(3).click()
             click("#plus")
             shot("mapa")
@@ -104,7 +111,8 @@ with sync_playwright() as pw:
             for key, name, xy in (
                 ("madrid", "madrid", [41, -41]),
                 ("hospital", "hospitalillo", [103.8, 5.2]),
-                ("lorca", "teatro", [-22, 410]),
+                ("lorca", "teatro", [-45, 413]),
+                ("central", "estacion", [-111, 423]),
                 ("magdalena", "catedral", [181, -249]),
             ):
                 click("#minimap")
@@ -118,6 +126,8 @@ with sync_playwright() as pw:
                 page.evaluate(
                     "() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => ok(true))))"
                 )
+                if key == "central":
+                    assert "Unesco" in page.text_content("#street")
                 visited[name] = state()["xy"]
                 shot(name)
             assert "Magdalena" in page.text_content("#street")

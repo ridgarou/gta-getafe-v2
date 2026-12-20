@@ -1,5 +1,13 @@
 # Estado verificable del proyecto
 
+## CP-021 · 20 de diciembre de 2026, 11:47 UTC
+
+G05.1 activo en `fix/teatro-y-estacion`. Punto de partida [#22](https://github.com/ridgarou/gta-getafe-v2/pull/22) en [79cacc9](https://github.com/ridgarou/gta-getafe-v2/commit/79cacc9c994b53035e9610407690adf8c292554e) tras [CI](https://github.com/ridgarou/gta-getafe-v2/actions/runs/50618405089). El código y las pruebas de [385d710](https://github.com/ridgarou/gta-getafe-v2/commit/385d7100e02435306c4c633cbb0cc2a39c7954c6) están en GitHub. [VR-0004 y VR-0005](../Mapping/VISUAL_REFERENCE_REQUESTS.md) se aplicaron sobre la huella de cada edificio con referencias independientes. Se retiró el falso acceso bajo el rótulo claro. Se revisó el hastial que en el primer ensayo quedaba separado del tejado. El controlador sube siete peldaños y recorre el tramo hasta el exterior de Getafe Central.
+
+Comprobadas 101 pruebas de Python y 13 de Node, Ruff, Prettier, el catálogo y las dos celdas principales por separado. Tras completar las 100 celdas, 97 archivos NPZ coinciden con la revisión anterior. Cambian `e437600_n4462400`, `e437700_n4462400` y solo suelo en `e437800_n4462400`. GLB de 936.134 triángulos, 20 materiales, 1.374 llamadas en la malla, SHA-256 `7c0be08c64308f343721c9f2e31dce6434f155eddb4b130dbcad01c70a0c1c4c`. Khronos sin errores ni avisos. Cinco etapas de 1.510,13 m. El HTML de prueba entregado al usuario se conserva separado de las mejoras de interfaz posteriores. La estación es un destino libre.
+
+Continuar en `.world/alpha3b`. Comprobar `node Viewer/test/north.mjs .world/alpha3b/output/getafe-centro`, los recibos de `shots-final` y `comparison/Blender/render.json`. La composición de doce pares de imágenes está en marcha. Preparar el instalador y el flujo de publicación de alpha.3 antes de la PR. Sigue vigente el inventario público de alpha.1.
+
 ## CP-020 · 20 de diciembre de 2026, 11:19 UTC
 
 G05.1 reanudado en el hilo. Se recuperó CP-019 sin cambios pendientes en `feature/prueba-postales`, [70e42e7](https://github.com/ridgarou/gta-getafe-v2/commit/70e42e73fc34799fe081582730c8ac8f19284bff). El comprobador cotejó el HTML con la malla, las dos entradas originales, las diez salidas y la descarga de alpha.1. El ensayo negativo rechazó un visor de otra edición. Pasaron 97 pruebas de Python, 11 de Node y las comprobaciones de formato.

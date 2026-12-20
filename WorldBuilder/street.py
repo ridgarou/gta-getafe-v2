@@ -6,7 +6,7 @@ import random
 import shapely as sh
 from shapely import Point
 
-from . import streetscape
+from . import ramon_y_cajal, streetscape
 from .core import Invalid, digest
 from .mesh import Frame
 
@@ -175,6 +175,8 @@ class Decor:
                     self.props.append((q, tags, s * 10 + side, "design"))
         if plaza:
             self.place_square(world, plaza)
+        if plan := manual.get("culture_walk"):
+            self.props.extend(ramon_y_cajal.furnishings(world, plan, self.hulls))
         self.tree = sh.STRtree([p[0] for p in self.props])
 
     def place_promenade(self, axis):
@@ -222,7 +224,13 @@ class Decor:
             if p.x == rect.bounds[2] or p.y == rect.bounds[3]:
                 continue
             f = Frame(m, (p.x, p.y), z=self.terrain.at(p.x, p.y))
-            if source in ("trim", "prunus"):
+            if source == "culture_seats":
+                bench(f.sub(0, 0, turn=t["turn"]))
+            elif source == "culture_signals":
+                street_prop(f.sub(0, 0, turn=t["turn"]), {"highway": "traffic_signals"}, seed)
+            elif source.startswith("culture_") and source != "culture_trees":
+                ramon_y_cajal.outdoor(f.sub(0, 0, turn=t.get("turn", 0)), source, seed)
+            elif source in ("trim", "prunus", "culture_trees"):
                 streetscape.street_tree(f, seed, source == "prunus")
             elif source == "lantern":
                 streetscape.lantern(f.sub(0, 0, turn=t["turn"]), seed % 3 != 1)

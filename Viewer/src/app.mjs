@@ -339,15 +339,20 @@ async function start() {
       }, 6000);
   }
   restore();
-  for (const [i, s] of itinerary.stops.entries()) {
+  for (const [i, s] of [...itinerary.stops, ...itinerary.places].entries()) {
     const btn = document.createElement('button');
     btn.dataset.id = s.id;
     const badge = document.createElement('span');
-    badge.textContent = stamp(i + 1);
+    const onTour = i < itinerary.stops.length;
+    badge.textContent = onTour ? stamp(i + 1) : 'T';
+    if (!onTour) btn.title = 'Destino de exploración libre';
     btn.append(badge, s.short);
-    btn.onclick = () => choose(s);
+    btn.onclick = () => {
+      maps.focus(s.xy);
+      choose(s);
+    };
     el('stops').append(btn);
-    el('dots').append(document.createElement('i'));
+    if (onTour) el('dots').append(document.createElement('i'));
   }
   for (const btn of document.querySelectorAll('[data-panel]'))
     btn.onclick = () => showPanel(btn.dataset.panel);
@@ -399,7 +404,7 @@ async function start() {
     resume();
   });
   function zoom(k) {
-    maps.zoom(k, player);
+    maps.zoom(k, selected ?? player);
     drawMap(true);
   }
   on('plus', () => zoom(1.55));
@@ -569,7 +574,7 @@ async function start() {
       lastMap = time;
       if (!lastPosition || dist(lastPosition, player.xy) > 1.1) {
         lastPosition = player.xy;
-        text('street', nearestStreet(data.roads, player.xy));
+        text('street', nearestStreet(data.roads, player.xy, data.places));
         session.progress();
       }
       drawMap();

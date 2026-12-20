@@ -103,9 +103,57 @@
     "date": "2014-08-01",
     "license": "CC-BY-SA-4.0",
     "use": "Solo observación de arquitectura y enlace. Sin copias, texturas, fotogrametría ni entrenamiento.",
-    "notes": "Volumen saliente de acceso, zona de rótulo y mástiles. No se calcan distintivos.",
+    "notes": "Cuerpo claro con rótulo y mástiles. El rótulo identifica el auditorio. La entrada pública queda en el frente de ladrillo contiguo.",
     "confidence": "alta",
     "checked": "2026-12-19"
+  },
+  {
+    "id": "cultura-ladrillo",
+    "subject": "Acceso al Teatro Federico García Lorca y Delegación de Cultura",
+    "url": "https://commons.wikimedia.org/wiki/File:Getafe_-_Delegaci%C3%B3n_Municipal_de_Cultura_1.jpg",
+    "author": "Zarateman",
+    "date": "2014-08-01",
+    "license": "CC0-1.0",
+    "use": "Solo observación de arquitectura y enlace. Sin copias, texturas, fotogrametría ni entrenamiento.",
+    "notes": "Fachada retranqueada de ladrillo con puertas de forja en arco rebajado, zócalo de piedra, dos pisos de ventanas y carteleras.",
+    "confidence": "alta",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "cultura-oeste",
+    "subject": "Ala occidental de la Delegación de Cultura",
+    "url": "https://commons.wikimedia.org/wiki/File:Getafe_-_Delegaci%C3%B3n_Municipal_de_Cultura_2.jpg",
+    "author": "Zarateman",
+    "date": "2014-08-01",
+    "license": "CC0-1.0",
+    "use": "Solo observación de arquitectura y enlace. Sin copias, texturas, fotogrametría ni entrenamiento.",
+    "notes": "Cuerpo ocre bajo con recercados de ladrillo, torre y galería acristalada curva.",
+    "confidence": "alta",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "central-frente",
+    "subject": "Exterior de Getafe Central desde Ramón y Cajal",
+    "url": "https://commons.wikimedia.org/wiki/File:Getafecentral.JPG",
+    "author": "Jorgegetafe",
+    "date": "2005-08-24",
+    "license": "CC-BY-SA-3.0",
+    "use": "Solo observación de arquitectura y enlace. Sin copias, texturas, fotogrametría ni entrenamiento.",
+    "notes": "Paño acristalado al sur, paneles de color ocre, cubierta metálica y marquesina con soportes.",
+    "confidence": "alta",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "central-calle",
+    "subject": "Exterior de Getafe Central desde la calle Ferrocarril",
+    "url": "https://commons.wikimedia.org/wiki/File:Panoramica_estaci%C3%B3n_cercanias_-_Getafe_Central.jpg",
+    "author": "Hari Seldon",
+    "date": "2010-08-26",
+    "license": "CC-BY-SA-4.0",
+    "use": "Solo observación de arquitectura y enlace. Sin copias, texturas, fotogrametría ni entrenamiento.",
+    "notes": "Relación del acceso con la calzada, encuentro de la visera y la esquina, carpintería del muro cortina.",
+    "confidence": "alta",
+    "checked": "2026-12-20"
   },
   {
     "id": "hospitalillo-2005",

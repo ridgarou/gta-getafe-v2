@@ -7,7 +7,7 @@ from itertools import pairwise
 import shapely as sh
 from shapely import LineString, Point
 
-from . import landmarks
+from . import landmarks, ramon_y_cajal
 from .core import Invalid, digest
 from .geo import FOOT, pieces
 from .materials import SHOP_ROWS
@@ -86,6 +86,8 @@ class Buildings:
             if (model := self.manual.get(f.id)) and f.shape.distance(Point(model["anchor"])) > 2:
                 raise Invalid(f"Revisar el anclaje manual de {model['id']}. La geometría ha cambiado")
 
+            if model and model["recipe"] in ("station", "theatre"):
+                ramon_y_cajal.validate(model, f)
             if model and model["recipe"] == "hospital":
                 # Una esquina próxima no basta. Puerta y muro han de seguir lados
                 # distintos del contorno y la normal del portal debe mirar al exterior.
@@ -167,6 +169,9 @@ class Buildings:
 
     def block(self, mesh, detail, f, poly, model=None):
         poly = sh.orient_polygons(poly)
+        if model and model["recipe"] in ("station", "theatre"):
+            ramon_y_cajal.envelope(mesh, self.terrain, poly, model)
+            return
         rng = self.seed(f.id)
         zbase = self.terrain.at(*poly.representative_point().coords[0])
         coords = list(poly.exterior.coords)
@@ -190,7 +195,7 @@ class Buildings:
             zbase = self.terrain.at(*model["anchor"])
             ztop = zbase + model["height"]
             levels = model["levels"]
-            style = "stone" if model["recipe"] in ("townhall", "theatre") else "masonry"
+            style = "stone" if model["recipe"] == "townhall" else "masonry"
             body = "f6edde"
             tint = WHITE
         override = self.frontages.get(f.id)

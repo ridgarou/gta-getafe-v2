@@ -23,7 +23,7 @@ python3.13 -m venv "$root/env"
 renderer="$root/env/bin/python"
 "$renderer" -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r Tools/Blender/requirements.txt
 "$renderer" -m pip check
-views=(portada esquina lateral cruce eje hacia-plaza soportales jardines)
+views=(portada esquina lateral cruce eje hacia-plaza soportales jardines acceso-teatro auditorio cultura estacion)
 settings=(--width 1440 --samples 14 --views "${views[@]}")
 "$renderer" -u Tools/Blender/inspect_scene.py -- "$previous" --out "$root/Antes" "${settings[@]}"
 "$renderer" -u Tools/Blender/inspect_scene.py -- "$now" --out "$root/Blender" "${settings[@]}"

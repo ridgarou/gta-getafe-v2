@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "region": "getafe-centro",
-  "generator": "0.1.0-alpha.2",
+  "generator": "0.1.0-alpha.3",
   "assets": [
     {
       "id": "osm-centro",
@@ -25,12 +25,12 @@
     },
     {
       "id": "hitos-centro",
-      "version": "0.1.0-alpha.2",
+      "version": "0.1.0-alpha.3",
       "license": "LicenseRef-Project",
       "mode": "original",
       "origin": "https://github.com/ridgarou/gta-getafe-v2",
       "path": "Assets/Original/getafe-centro.json",
-      "sha256": "9dc37f3e8e501c912845c61cfa32bd52984032543f1b8e5cc29e5d53f714401b",
+      "sha256": "b3762f35ae84ac8b42d0c80c92b6cca593517ee3e61e72a8f227ca9cbca60562",
       "requires": [
         "osm-centro",
         "mdt05-centro"
@@ -38,12 +38,12 @@
     },
     {
       "id": "postales-centro",
-      "version": "0.1.0-alpha.2",
+      "version": "0.1.0-alpha.3",
       "license": "LicenseRef-Project",
       "mode": "original",
       "origin": "https://github.com/ridgarou/gta-getafe-v2",
       "path": "Viewer/route.json",
-      "sha256": "7126a63fcef561d1b22eb548bf407e334e78cd98b3221cdab750ce7e3039036a",
+      "sha256": "b0f2b7ecf69e8c7228a3a307b9b84005d13ece560495b08b21b4b13f5aadac1b",
       "requires": [
         "hitos-centro"
       ]

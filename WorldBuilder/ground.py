@@ -7,6 +7,7 @@ import numpy as np
 import shapely as sh
 from shapely import Point
 
+from . import ramon_y_cajal
 from .geo import FOOT, VEHICLES, pieces
 from .mesh import WHITE, Mesh, triangulate
 from .streetscape import Promenade
@@ -17,7 +18,13 @@ SURFACES = [
     ("garden", "grass", "d7ebbb", 3),
     ("walkway", "paving", "daa498", 2),
     ("civic", "paving", "fffdf9", 4),
+    ("rose_ring", "adoquin", "ecc4a7", 2.4),
+    ("slate_ring", "adoquin", "9a9ca4", 2.4),
     ("square", "plaza", WHITE, 4),
+    ("granite", "adoquin", "ccc9c5", 2.6),
+    ("brick_edge", "adoquin", "dc9f8c", 2.6),
+    ("kerb", "adoquin", "dedad5", 2.6),
+    ("cultural_walk", "paving", "e5dacf", 2.7),
     ("channel", "adoquin", "9ea2a1", 2.16),
     ("crossband", "adoquin", "bdbeb8", 2.56),
     ("pavers", "adoquin", "eeedeb", 3.2),
@@ -75,6 +82,9 @@ class Ground:
                 add("civic", f.shape)
             else:
                 add(material(f), f.shape)
+        if plan := (manual or {}).get("culture_walk"):
+            for name, g in ramon_y_cajal.paving(world, plan):
+                add(name, g)
         self.axis = None
         if plan := (manual or {}).get("promenade"):
             self.axis = Promenade(self.roads, plan)
@@ -132,7 +142,14 @@ class Ground:
                 continue
             z = self.terrain.sample(tris[:, :, 0], tris[:, :, 1])
             pts = np.concatenate((tris, z[:, :, None]), axis=2)
-            if mat == "adoquin":
+            if mat == "adoquin" and name in {
+                "pavers",
+                "channel",
+                "crossband",
+                "terracotta",
+                "service",
+                "sides",
+            }:
                 uv = self.axis.coordinates(tris)
                 if name in {"sides", "service"}:
                     uv = uv[:, :, [1, 0]]
